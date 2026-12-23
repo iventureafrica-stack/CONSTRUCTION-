@@ -1,0 +1,143 @@
+import { FormEvent, useState } from 'react';
+import { ArrowUp, Check } from 'lucide-react';
+
+interface FooterProps {
+  onNotify: (text: string, tone?: 'success' | 'info') => void;
+}
+
+export function Footer({ onNotify }: FooterProps) {
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState<'idle' | 'error' | 'success'>('idle');
+
+  const handleSubscribe = (e: FormEvent) => {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setStatus('error');
+      return;
+    }
+    setStatus('success');
+    setEmail('');
+    onNotify('Subscribed to quarterly engineering briefings.', 'success');
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <footer className="bg-[#1F1C22] text-white pt-16 pb-10 border-t border-white/10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+          {/* Brand summary */}
+          <div className="lg:col-span-4">
+            <a
+              href="#top"
+              className="text-xl font-extrabold tracking-[0.16em] uppercase text-white inline-flex min-h-[44px] items-center"
+            >
+              Elevonic
+            </a>
+            <p className="mt-3 text-sm leading-[1.65] text-white/65 max-w-sm">
+              Passenger and freight elevator installation, structural steel hoistways, modernization, and preventive fleet maintenance.
+            </p>
+          </div>
+
+          {/* Quick links */}
+          <div className="lg:col-span-2">
+            <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[#F3BF4C] mb-4">
+              Navigation
+            </h3>
+            <ul className="space-y-1 text-sm text-white/70">
+              {[
+                { label: 'Estimate', href: '#contact' },
+                { label: 'Services', href: '#services' },
+                { label: 'About', href: '#about' },
+                { label: 'Work', href: '#projects' },
+                { label: 'Team', href: '#team' },
+              ].map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className="inline-flex items-center min-h-[36px] hover:text-[#F3BF4C] transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact */}
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[#F3BF4C] mb-4">
+              Direct Inquiries
+            </h3>
+            <div className="space-y-2 text-sm text-white/70 leading-relaxed">
+              <p>CEO: Bob Asiimwe</p>
+              <p>Use the shaft estimator or project inquiry form above to request drawings review or a site survey.</p>
+              <a
+                href="#contact"
+                className="inline-flex items-center min-h-[36px] text-xs font-semibold text-[#F3BF4C] hover:text-white transition-colors"
+              >
+                Open Inquiry Form
+              </a>
+            </div>
+          </div>
+
+          {/* Newsletter */}
+          <div className="lg:col-span-3">
+            <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[#F3BF4C] mb-4">
+              Technical Briefings
+            </h3>
+            <p className="text-sm text-white/65 mb-4 leading-relaxed">
+              Quarterly maintenance checklists and lift safety standards updates.
+            </p>
+            <form onSubmit={handleSubscribe} noValidate className="flex">
+              <input
+                type="email"
+                aria-label="Email address for technical briefings"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (status !== 'idle') setStatus('idle');
+                }}
+                placeholder="Email address"
+                className="flex-1 min-w-0 min-h-[44px] px-3.5 text-sm bg-white/10 text-white placeholder:text-white/45 border border-white/15 focus:border-[#F3BF4C] focus:outline-none rounded-l-[4px]"
+              />
+              <button
+                type="submit"
+                className="min-h-[44px] px-4 text-xs font-bold bg-[#6B587C] hover:bg-[#F3BF4C] hover:text-[#2C2830] text-white cursor-pointer shrink-0 rounded-r-[4px] btn-tactile"
+              >
+                Join
+              </button>
+            </form>
+            {status === 'error' && (
+              <p className="mt-2 text-xs text-[#F3BF4C]" role="alert">
+                Enter a valid email address.
+              </p>
+            )}
+            {status === 'success' && (
+              <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#F3BF4C]">
+                <Check className="w-3.5 h-3.5" /> Subscribed.
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-white/55">
+            © {new Date().getFullYear()} Elevonic Vertical Engineering. All rights reserved.
+          </p>
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Scroll back to top"
+            className="w-11 h-11 inline-flex items-center justify-center bg-[#F3BF4C] hover:bg-[#E5AF36] text-[#2C2830] rounded-[4px] cursor-pointer btn-tactile"
+          >
+            <ArrowUp className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
+    </footer>
+  );
+}
