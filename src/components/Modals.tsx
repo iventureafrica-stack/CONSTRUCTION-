@@ -1,8 +1,14 @@
-import { FormEvent, ReactNode, useEffect, useState } from 'react';
-import { Check, CheckCircle2, X } from 'lucide-react';
+import { FormEvent, lazy, ReactNode, Suspense, useEffect, useState } from 'react';
+import { Box, Check, CheckCircle2, Image as ImageIcon, X } from 'lucide-react';
 import { InsightItem, ProjectItem, ServiceItem } from '../data/siteData';
 import { SafeImage } from './SafeImage';
 import { SavedInquiry } from './ContactEstimatorSection';
+import { ElevatorLoader } from './ElevatorLoader';
+import { isWebGLAvailable } from '../three/textures';
+
+const LazyModalServiceScene3D = lazy(() =>
+  import('./ServiceScene3D').then((m) => ({ default: m.ServiceScene3D }))
+);
 
 interface ModalShellProps {
   onClose: () => void;
@@ -26,7 +32,7 @@ function ModalShell({ onClose, title, children }: ModalShellProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#1F1C22]/80 backdrop-enter"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 bg-[#1F1C22]/80 backdrop-enter"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -34,7 +40,11 @@ function ModalShell({ onClose, title, children }: ModalShellProps) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal-enter relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-white text-[#2C2830] rounded-[6px] shadow-[var(--shadow-modal)] border-t-4 border-[#F3BF4C]">
+      <div className="modal-enter relative w-full max-w-2xl max-h-[92dvh] sm:max-h-[90dvh] overflow-y-auto overscroll-contain bg-white text-[#2C2830] rounded-t-[16px] sm:rounded-[6px] shadow-[var(--shadow-modal)] border-t-4 border-[#F3BF4C] pb-[env(safe-area-inset-bottom)]">
+        <div
+          aria-hidden="true"
+          className="sm:hidden w-10 h-1 rounded-full bg-[#D7D0DF] mx-auto mt-2.5 mb-1"
+        />
         <button
           type="button"
           onClick={onClose}
@@ -130,15 +140,58 @@ export function ProjectModal({
   onClose: () => void;
   onRequestQuote: (context: string) => void;
 }) {
+  const [mediaMode, setMediaMode] = useState<'photo' | '3d'>('photo');
+  const sceneMode =
+    project.category === 'Shaft Works'
+      ? 'shaft-steelwork'
+      : project.category === 'Modernization'
+      ? 'modernization'
+      : project.category === 'Maintenance'
+      ? 'alignment-maintenance'
+      : 'passenger-commercial';
+
   return (
     <ModalShell title={project.title} onClose={onClose}>
-      <div className="aspect-[16/9] w-full bg-[#2C2830] overflow-hidden">
-        <SafeImage
-          src={project.image}
-          alt={project.imageAlt}
-          className="w-full h-full object-cover object-center"
-          fallbackTitle={project.title}
-        />
+      <div className="relative aspect-[16/9] w-full bg-[#19171E] overflow-hidden">
+        {mediaMode === '3d' && isWebGLAvailable() ? (
+          <Suspense fallback={<ElevatorLoader floor="3D" label="Loading Concept View" />}>
+            <LazyModalServiceScene3D mode={sceneMode} />
+          </Suspense>
+        ) : (
+          <SafeImage
+            src={project.image}
+            alt={project.imageAlt}
+            className="w-full h-full object-cover object-center"
+            fallbackTitle={project.title}
+          />
+        )}
+
+        {isWebGLAvailable() && (
+          <div className="absolute bottom-3 left-3 z-10 flex items-center bg-[#141217]/92 border border-white/15 rounded-[4px] p-0.5">
+            <button
+              type="button"
+              aria-pressed={mediaMode === 'photo'}
+              onClick={() => setMediaMode('photo')}
+              className={`min-h-[40px] sm:min-h-[32px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold rounded-[3px] cursor-pointer ${
+                mediaMode === 'photo' ? 'bg-[#F3BF4C] text-[#1F1C22]' : 'text-white/75 hover:text-white'
+              }`}
+            >
+              <ImageIcon className="w-3.5 h-3.5" />
+              Photo
+            </button>
+            <button
+              type="button"
+              aria-pressed={mediaMode === '3d'}
+              onClick={() => setMediaMode('3d')}
+              className={`min-h-[40px] sm:min-h-[32px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold rounded-[3px] cursor-pointer ${
+                mediaMode === '3d' ? 'bg-[#F3BF4C] text-[#1F1C22]' : 'text-white/75 hover:text-white'
+              }`}
+            >
+              <Box className="w-3.5 h-3.5" />
+              3D Concept
+            </button>
+          </div>
+        )}
       </div>
       <div className="p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-2 text-xs text-[#6E6775] mb-1.5">
@@ -180,7 +233,7 @@ export function ProjectModal({
               onClose();
               onRequestQuote(`Similar scope: ${project.title}`);
             }}
-            className="min-h-[46px] px-6 text-sm font-semibold text-[#2C2830] bg-[#F3BF4C] hover:bg-[#E5AF36] rounded-[4px] cursor-pointer btn-tactile"
+            className="btn-amber-sweep min-h-[46px] px-6 text-sm font-semibold text-[#2C2830] bg-[#F3BF4C] hover:bg-[#E5AF36] rounded-[4px] cursor-pointer btn-tactile"
           >
             Request Similar Scope
           </button>
@@ -334,13 +387,16 @@ export function QuoteModal({
                 <input
                   id="m-name"
                   type="text"
+                  autoComplete="name"
+                  autoCapitalize="words"
+                  enterKeyHint="next"
                   value={name}
                   aria-invalid={Boolean(errors.name)}
                   onChange={(e) => {
                     setName(e.target.value);
                     if (errors.name) setErrors((p) => ({ ...p, name: undefined }));
                   }}
-                  className={`w-full min-h-[44px] px-3.5 text-sm bg-[#FAF9FB] border rounded-[4px] focus:outline-none ${
+                  className={`w-full min-h-[48px] sm:min-h-[46px] px-3.5 text-base sm:text-sm bg-[#FAF9FB] border rounded-[4px] focus:outline-none ${
                     errors.name ? 'border-[#A52E46]' : 'border-[#D7D0DF] focus:border-[#6B587C]'
                   }`}
                 />
@@ -357,13 +413,16 @@ export function QuoteModal({
                 <input
                   id="m-phone"
                   type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  enterKeyHint="next"
                   value={phone}
                   aria-invalid={Boolean(errors.phone)}
                   onChange={(e) => {
                     setPhone(e.target.value);
                     if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
                   }}
-                  className={`w-full min-h-[44px] px-3.5 text-sm bg-[#FAF9FB] border rounded-[4px] focus:outline-none ${
+                  className={`w-full min-h-[48px] sm:min-h-[46px] px-3.5 text-base sm:text-sm bg-[#FAF9FB] border rounded-[4px] focus:outline-none ${
                     errors.phone ? 'border-[#A52E46]' : 'border-[#D7D0DF] focus:border-[#6B587C]'
                   }`}
                 />
@@ -383,13 +442,19 @@ export function QuoteModal({
                 <input
                   id="m-email"
                   type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
+                  enterKeyHint="next"
                   value={email}
                   aria-invalid={Boolean(errors.email)}
                   onChange={(e) => {
                     setEmail(e.target.value);
                     if (errors.email) setErrors((p) => ({ ...p, email: undefined }));
                   }}
-                  className={`w-full min-h-[44px] px-3.5 text-sm bg-[#FAF9FB] border rounded-[4px] focus:outline-none ${
+                  className={`w-full min-h-[48px] sm:min-h-[46px] px-3.5 text-base sm:text-sm bg-[#FAF9FB] border rounded-[4px] focus:outline-none ${
                     errors.email ? 'border-[#A52E46]' : 'border-[#D7D0DF] focus:border-[#6B587C]'
                   }`}
                 />
@@ -406,11 +471,13 @@ export function QuoteModal({
                 <input
                   id="m-floors"
                   type="number"
+                  inputMode="numeric"
+                  enterKeyHint="done"
                   min={2}
                   max={60}
                   value={floors}
                   onChange={(e) => setFloors(Math.max(2, Number(e.target.value) || 2))}
-                  className="w-full min-h-[44px] px-3.5 text-sm bg-[#FAF9FB] border border-[#D7D0DF] focus:border-[#6B587C] focus:outline-none rounded-[4px] tabular-nums"
+                  className="w-full min-h-[48px] sm:min-h-[46px] px-3.5 text-base sm:text-sm bg-[#FAF9FB] border border-[#D7D0DF] focus:border-[#6B587C] focus:outline-none rounded-[4px] tabular-nums"
                 />
               </div>
             </div>
@@ -425,7 +492,7 @@ export function QuoteModal({
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="City, shaft status, or preferred call window..."
-                className="w-full px-3.5 py-2.5 text-sm bg-[#FAF9FB] border border-[#D7D0DF] focus:border-[#6B587C] focus:outline-none rounded-[4px] resize-y"
+                className="w-full px-3.5 py-2.5 text-base sm:text-sm bg-[#FAF9FB] border border-[#D7D0DF] focus:border-[#6B587C] focus:outline-none rounded-[4px] resize-y"
               />
             </div>
 

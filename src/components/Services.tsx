@@ -1,8 +1,15 @@
-import { useState } from 'react';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Box, Check, Image as ImageIcon } from 'lucide-react';
 import { SERVICES, ServiceItem } from '../data/siteData';
 import { SafeImage } from './SafeImage';
 import { Reveal } from './Reveal';
+import { ElevatorLoader } from './ElevatorLoader';
+import { isWebGLAvailable } from '../three/textures';
+import type { ServiceSceneMode } from './ServiceScene3D';
+
+const LazyServiceScene3D = lazy(() =>
+  import('./ServiceScene3D').then((m) => ({ default: m.ServiceScene3D }))
+);
 
 interface ServicesProps {
   onSelectService: (service: ServiceItem) => void;
@@ -11,10 +18,41 @@ interface ServicesProps {
 
 export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
   const [activeId, setActiveId] = useState<string>(SERVICES[0].id);
+  const [viewMode, setViewMode] = useState<'3d' | 'photo'>('3d');
+  const [webglOk, setWebglOk] = useState(true);
+  const [inView, setInView] = useState(true);
+  const [pageVisible, setPageVisible] = useState(true);
+  const sectionRef = useRef<HTMLElement>(null);
   const activeService = SERVICES.find((s) => s.id === activeId) ?? SERVICES[0];
 
+  useEffect(() => {
+    const capable = isWebGLAvailable();
+    setWebglOk(capable);
+    if (!capable) setViewMode('photo');
+  }, []);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(
+      (entries) => setInView(entries.some((entry) => entry.isIntersecting)),
+      { threshold: 0.05 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onVis = () => setPageVisible(!document.hidden);
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, []);
+
+  const pauseDrift = !inView || !pageVisible;
+  const show3D = viewMode === '3d' && webglOk;
+
   return (
-    <section id="services" className="py-20 lg:py-24 bg-white border-b border-[#E3DEE8]">
+    <section ref={sectionRef} id="services" className="py-20 lg:py-24 bg-white border-b border-[#E3DEE8]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 border-b border-[#E3DEE8]">
@@ -30,12 +68,12 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
               </h2>
             </div>
             <p className="lg:col-span-5 text-sm sm:text-[15px] text-[#5A5461] leading-[1.618]">
-              Select a discipline to review technical scope, typical delivery timeline, and key deliverables included in our contracts.
+              Select a discipline to animate its 3D engineering system or switch to field photography at any time.
             </p>
           </div>
         </Reveal>
 
-        {/* Golden-ratio asymmetric selector + live detail viewport (replaces repetitive 3-col cards) */}
+        {/* Golden-ratio asymmetric selector + live detail viewport */}
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left: Interactive numbered ledger (5 columns ≈ 38.2%) */}
           <div
@@ -93,20 +131,63 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
 
           {/* Right: Golden-ratio spotlight frame (7 columns ≈ 61.8%) */}
           <div
-            key={activeService.id}
             role="tabpanel"
-            className="lg:col-span-7 panel-enter bg-[#FAF9FB] border border-[#E3DEE8] rounded-[4px] overflow-hidden"
+            className="lg:col-span-7 bg-[#FAF9FB] border border-[#E3DEE8] rounded-[4px] overflow-hidden"
           >
-            <div className="relative aspect-[16/10] w-full bg-[#2C2830] overflow-hidden">
-              <SafeImage
-                src={activeService.image}
-                alt={activeService.imageAlt}
-                className="w-full h-full object-cover object-center"
-                fallbackTitle={activeService.title}
-              />
+            {/* Media Viewport with 3D System / Site Photo switch */}
+            <div className="relative aspect-[16/10] w-full bg-[#19171E] overflow-hidden">
+              {show3D ? (
+                <Suspense
+                  fallback={
+                    <ElevatorLoader
+                      floor={activeService.number}
+                      label="Loading Engineering System"
+                    />
+                  }
+                >
+                  <LazyServiceScene3D mode={activeService.id as ServiceSceneMode} />
+                </Suspense>
+              ) : (
+                <SafeImage
+                  key={activeService.id}
+                  src={activeService.image}
+                  alt={activeService.imageAlt}
+                  className={`w-full h-full object-cover object-center kb-editorial ${
+                    pauseDrift ? 'kb-paused' : ''
+                  }`}
+                  fallbackTitle={activeService.title}
+                />
+              )}
+
+              {webglOk && (
+                <div className="absolute top-3 right-3 z-10 flex items-center bg-[#141217]/92 border border-white/15 rounded-[4px] p-0.5">
+                  <button
+                    type="button"
+                    aria-pressed={show3D}
+                    onClick={() => setViewMode('3d')}
+                    className={`min-h-[40px] sm:min-h-[32px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold rounded-[3px] cursor-pointer ${
+                      show3D ? 'bg-[#F3BF4C] text-[#1F1C22]' : 'text-white/75 hover:text-white'
+                    }`}
+                  >
+                    <Box className="w-3.5 h-3.5" />
+                    3D
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={!show3D}
+                    onClick={() => setViewMode('photo')}
+                    className={`min-h-[40px] sm:min-h-[32px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold rounded-[3px] cursor-pointer ${
+                      !show3D ? 'bg-[#F3BF4C] text-[#1F1C22]' : 'text-white/75 hover:text-white'
+                    }`}
+                  >
+                    <ImageIcon className="w-3.5 h-3.5" />
+                    Photo
+                  </button>
+                </div>
+              )}
             </div>
 
-            <div className="p-6 sm:p-8">
+            <div key={activeService.id} className="p-6 sm:p-8 panel-enter">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[#6B587C] mb-2">
                 <span className="tabular-nums font-semibold">
                   Discipline {activeService.number}
@@ -119,7 +200,11 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
                 className="font-bold text-[#2C2830] tracking-[-0.015em] leading-tight"
                 style={{ fontSize: 'var(--text-h3)' }}
               >
-                {activeService.title}
+                <span className="mask-line">
+                  <span className="mask-reveal-text" style={{ animationDelay: '60ms' }}>
+                    {activeService.title}
+                  </span>
+                </span>
               </h3>
 
               <p className="mt-3 text-sm sm:text-[15px] text-[#5A5461] leading-[1.65]">
@@ -150,7 +235,7 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
                   <button
                     type="button"
                     onClick={() => onOpenQuote(activeService.title)}
-                    className="min-h-[44px] px-5 text-xs sm:text-sm font-semibold text-[#2C2830] bg-[#F3BF4C] hover:bg-[#E5AF36] rounded-[4px] cursor-pointer btn-tactile"
+                    className="btn-amber-sweep min-h-[44px] px-5 text-xs sm:text-sm font-semibold text-[#2C2830] bg-[#F3BF4C] hover:bg-[#E5AF36] rounded-[4px] cursor-pointer btn-tactile"
                   >
                     Request Proposal
                   </button>

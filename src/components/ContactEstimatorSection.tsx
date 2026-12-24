@@ -1,6 +1,21 @@
-import { FormEvent, useMemo, useState } from 'react';
-import { Check, CheckCircle2, Copy, Send } from 'lucide-react';
+import { FormEvent, lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import {
+  Box,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  RotateCcw,
+  Send,
+} from 'lucide-react';
 import { Reveal } from './Reveal';
+import { ElevatorLoader } from './ElevatorLoader';
+import type { ShaftDimensions } from '../three/elevatorModel';
+
+const LazyShaftTwin3D = lazy(() =>
+  import('./ShaftTwin3D').then((m) => ({ default: m.ShaftTwin3D }))
+);
 
 type BuildingType =
   | 'Commercial Office'
@@ -38,11 +53,24 @@ export function ContactEstimatorSection({
   onInquirySaved,
   onNotify,
 }: ContactEstimatorSectionProps) {
+  // Existing validated estimator inputs (preserved verbatim)
   const [buildingType, setBuildingType] = useState<BuildingType>('Commercial Office');
   const [floors, setFloors] = useState<number>(8);
   const [capacityKg, setCapacityKg] = useState<number>(1000);
   const [copied, setCopied] = useState(false);
 
+  // Additional visual-only 3D shaft twin parameters (do NOT modify validated formulas)
+  const [customDims, setCustomDims] = useState<{
+    widthMm: number;
+    depthMm: number;
+    pitDepthMm: number;
+    overheadMm: number;
+    floorHeightMm: number;
+  } | null>(null);
+  const [showMobileTwin, setShowMobileTwin] = useState(true);
+  const [showFineTuning, setShowFineTuning] = useState(false);
+
+  // Existing inquiry form state (preserved verbatim)
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -54,6 +82,7 @@ export function ContactEstimatorSection({
   }>({});
   const [submitted, setSubmitted] = useState<SavedInquiry | null>(null);
 
+  // Existing validated sizing calculation (preserved verbatim!)
   const recommendation = useMemo(() => {
     const isFreight = buildingType === 'Industrial Freight';
     const isHospital = buildingType === 'Hospital / Clinical';
@@ -71,25 +100,67 @@ export function ContactEstimatorSection({
       speed = '1.75 m/s';
     }
 
-    const shaftW =
+    const shaftWNum =
       capacityKg >= 2500 || isFreight
-        ? '2,600 mm'
+        ? 2600
         : capacityKg >= 1600
-        ? '2,200 mm'
+        ? 2200
         : capacityKg >= 1000
-        ? '2,000 mm'
-        : '1,750 mm';
-    const shaftD = isHospital
-      ? '2,800 mm'
+        ? 2000
+        : 1750;
+    const shaftDNum = isHospital
+      ? 2800
       : capacityKg >= 2500 || isFreight
-      ? '2,900 mm'
+      ? 2900
       : capacityKg >= 1600
-      ? '2,350 mm'
-      : '2,100 mm';
-    const pitDepth = floors >= 18 ? '1,800 mm' : isFreight ? '1,650 mm' : '1,400 mm';
+      ? 2350
+      : 2100;
+    const pitDepthNum = floors >= 18 ? 1800 : isFreight ? 1650 : 1400;
+    const overheadNum = floors >= 18 ? 4400 : isFreight ? 4200 : 3800;
 
-    return { drive, speed, shaftSize: `${shaftW} × ${shaftD}`, pitDepth };
+    return {
+      drive,
+      speed,
+      shaftWNum,
+      shaftDNum,
+      pitDepthNum,
+      overheadNum,
+      shaftSize: `${shaftWNum.toLocaleString()} mm × ${shaftDNum.toLocaleString()} mm`,
+      pitDepth: `${pitDepthNum.toLocaleString()} mm`,
+    };
   }, [buildingType, floors, capacityKg]);
+
+  // Reset custom visual overrides when validated presets change so twin stays synchronized
+  useEffect(() => {
+    setCustomDims(null);
+  }, [buildingType, capacityKg, floors]);
+
+  // Active 3D twin dimensions derived directly from estimator defaults (plus optional user visual tuning)
+  const twinDimensions: ShaftDimensions = useMemo(
+    () => ({
+      widthMm: customDims?.widthMm ?? recommendation.shaftWNum,
+      depthMm: customDims?.depthMm ?? recommendation.shaftDNum,
+      pitDepthMm: customDims?.pitDepthMm ?? recommendation.pitDepthNum,
+      overheadMm: customDims?.overheadMm ?? recommendation.overheadNum,
+      floors,
+      floorHeightMm: customDims?.floorHeightMm ?? 3400,
+    }),
+    [customDims, recommendation, floors]
+  );
+
+  const updateVisualDim = (
+    key: 'widthMm' | 'depthMm' | 'pitDepthMm' | 'overheadMm' | 'floorHeightMm',
+    value: number
+  ) => {
+    setCustomDims((prev) => ({
+      widthMm: prev?.widthMm ?? recommendation.shaftWNum,
+      depthMm: prev?.depthMm ?? recommendation.shaftDNum,
+      pitDepthMm: prev?.pitDepthMm ?? recommendation.pitDepthNum,
+      overheadMm: prev?.overheadMm ?? recommendation.overheadNum,
+      floorHeightMm: prev?.floorHeightMm ?? 3400,
+      [key]: value,
+    }));
+  };
 
   const handleCopySpec = async () => {
     const text = `Elevonic Preliminary Shaft Estimate\nType: ${buildingType}\nStops: ${floors} floors\nCapacity: ${capacityKg} kg\nDrive: ${recommendation.drive}\nSpeed: ${recommendation.speed}\nEst. Clear Shaft: ${recommendation.shaftSize}\nMin. Pit Depth: ${recommendation.pitDepth}`;
@@ -155,23 +226,29 @@ export function ContactEstimatorSection({
     <section id="contact" className="py-20 lg:py-24 bg-[#FAF9FB]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <Reveal>
-          <div className="pb-10 border-b border-[#E3DEE8]">
-            <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#6B587C] mb-2.5">
-              Planning &amp; Quotes
+          <div className="pb-10 border-b border-[#E3DEE8] flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#6B587C] mb-2.5">
+                Planning &amp; Interactive Digital Twin
+              </p>
+              <h2
+                className="font-bold text-[#2C2830] leading-[1.1] tracking-[-0.02em]"
+                style={{ fontSize: 'var(--text-h2)' }}
+              >
+                Shaft Estimator &amp; Project Inquiry
+              </h2>
+            </div>
+            <p className="text-xs sm:text-sm text-[#5A5461] max-w-md leading-relaxed">
+              Changes to building use, stops, rated load, or optional geometry inputs update the conceptual 3D shaft model in real time.
             </p>
-            <h2
-              className="font-bold text-[#2C2830] leading-[1.1] tracking-[-0.02em]"
-              style={{ fontSize: 'var(--text-h2)' }}
-            >
-              Shaft Estimator &amp; Project Inquiry
-            </h2>
           </div>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        {/* Row 1: Validated Estimator Controls (5 cols) + Interactive 3D Shaft Twin (7 cols) */}
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Interactive Lift Spec Estimator (5 columns) */}
-          <Reveal className="lg:col-span-5 flex flex-col">
-            <div className="bg-[#2C2830] text-white rounded-[4px] p-7 sm:p-8 flex flex-col justify-between h-full">
+          <Reveal variant="pan-left" className="lg:col-span-5 flex flex-col">
+            <div className="bg-[#2C2830] text-white rounded-[4px] p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <h3 className="text-lg font-bold tracking-[-0.01em] text-white">
                   Preliminary Sizing Tool
@@ -181,7 +258,7 @@ export function ContactEstimatorSection({
                 </p>
 
                 {/* Building Type */}
-                <div className="mt-7">
+                <div className="mt-6">
                   <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#F3BF4C] mb-2.5">
                     Building Use
                   </span>
@@ -205,7 +282,7 @@ export function ContactEstimatorSection({
                 </div>
 
                 {/* Floors slider */}
-                <div className="mt-7">
+                <div className="mt-6">
                   <div className="flex items-center justify-between text-xs mb-3">
                     <label
                       htmlFor="floors-range"
@@ -234,9 +311,9 @@ export function ContactEstimatorSection({
                 </div>
 
                 {/* Capacity selector */}
-                <div className="mt-7">
+                <div className="mt-6">
                   <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#F3BF4C] mb-2.5">
-                    Rated Load
+                    Rated Load (kg)
                   </span>
                   <div className="grid grid-cols-4 gap-2">
                     {CAPACITY_OPTIONS.map((kg) => (
@@ -256,11 +333,145 @@ export function ContactEstimatorSection({
                     ))}
                   </div>
                 </div>
+
+                {/* Optional Visual Geometry Preview Sliders (never alter validated recommendation formulas) */}
+                <div className="mt-6 pt-5 border-t border-white/12">
+                  <button
+                    type="button"
+                    aria-expanded={showFineTuning}
+                    onClick={() => setShowFineTuning((v) => !v)}
+                    className="w-full flex items-center justify-between text-xs font-semibold text-white/85 hover:text-[#F3BF4C] cursor-pointer min-h-[44px]"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <Box className="w-3.5 h-3.5 text-[#F3BF4C]" />
+                      3D Geometry Preview Tuning
+                    </span>
+                    {showFineTuning ? (
+                      <ChevronUp className="w-4 h-4" />
+                    ) : (
+                      <ChevronDown className="w-4 h-4" />
+                    )}
+                  </button>
+
+                  {showFineTuning && (
+                    <div className="mt-3 space-y-3.5 panel-enter text-xs">
+                      <div className="flex items-center justify-between text-[11px] text-white/55">
+                        <span>Visual-only preview overrides</span>
+                        {customDims && (
+                          <button
+                            type="button"
+                            onClick={() => setCustomDims(null)}
+                            className="inline-flex items-center gap-1 text-[#F3BF4C] font-semibold cursor-pointer"
+                          >
+                            <RotateCcw className="w-3 h-3" />
+                            Reset
+                          </button>
+                        )}
+                      </div>
+
+                      <div>
+                        <div className="flex justify-between mb-1.5">
+                          <label htmlFor="twin-width" className="text-white/75">Shaft Width</label>
+                          <span className="tabular-nums font-semibold text-[#F3BF4C]">
+                            {twinDimensions.widthMm.toLocaleString()} mm
+                          </span>
+                        </div>
+                        <input
+                          id="twin-width"
+                          type="range"
+                          min={1500}
+                          max={3400}
+                          step={50}
+                          value={twinDimensions.widthMm}
+                          onChange={(e) => updateVisualDim('widthMm', Number(e.target.value))}
+                          className="w-full elevonic-range cursor-pointer"
+                        />
+                      </div>
+
+                      <div>
+                        <div className="flex justify-between mb-1.5">
+                          <label htmlFor="twin-depth" className="text-white/75">Shaft Depth</label>
+                          <span className="tabular-nums font-semibold text-[#F3BF4C]">
+                            {twinDimensions.depthMm.toLocaleString()} mm
+                          </span>
+                        </div>
+                        <input
+                          id="twin-depth"
+                          type="range"
+                          min={1600}
+                          max={3600}
+                          step={50}
+                          value={twinDimensions.depthMm}
+                          onChange={(e) => updateVisualDim('depthMm', Number(e.target.value))}
+                          className="w-full elevonic-range cursor-pointer"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <div className="flex justify-between mb-1.5">
+                            <label htmlFor="twin-pit" className="text-white/75">Pit Depth</label>
+                            <span className="tabular-nums font-semibold text-white">
+                              {twinDimensions.pitDepthMm} mm
+                            </span>
+                          </div>
+                          <input
+                            id="twin-pit"
+                            type="range"
+                            min={1050}
+                            max={2400}
+                            step={50}
+                            value={twinDimensions.pitDepthMm}
+                            onChange={(e) => updateVisualDim('pitDepthMm', Number(e.target.value))}
+                            className="w-full elevonic-range cursor-pointer"
+                          />
+                        </div>
+                        <div>
+                          <div className="flex justify-between mb-1.5">
+                            <label htmlFor="twin-oh" className="text-white/75">Overhead</label>
+                            <span className="tabular-nums font-semibold text-white">
+                              {twinDimensions.overheadMm} mm
+                            </span>
+                          </div>
+                          <input
+                            id="twin-oh"
+                            type="range"
+                            min={3000}
+                            max={5400}
+                            step={100}
+                            value={twinDimensions.overheadMm}
+                            onChange={(e) => updateVisualDim('overheadMm', Number(e.target.value))}
+                            className="w-full elevonic-range cursor-pointer"
+                          />
+                        </div>
+                      </div>
+
+                      <div>
+                        <div className="flex justify-between mb-1.5">
+                          <label htmlFor="twin-flh" className="text-white/75">Floor-to-Floor Height</label>
+                          <span className="tabular-nums font-semibold text-white">
+                            {(twinDimensions.floorHeightMm / 1000).toFixed(2)} m
+                          </span>
+                        </div>
+                        <input
+                          id="twin-flh"
+                          type="range"
+                          min={2800}
+                          max={4800}
+                          step={100}
+                          value={twinDimensions.floorHeightMm}
+                          onChange={(e) => updateVisualDim('floorHeightMm', Number(e.target.value))}
+                          className="w-full elevonic-range cursor-pointer"
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
 
-              {/* Live Recommendation Summary */}
-              <div className="mt-8 pt-6 border-t border-white/15">
-                <dl className="space-y-3 text-xs sm:text-sm" aria-live="polite">
+              {/* Live Validated Recommendation Summary */}
+              <div className="mt-6 pt-5 border-t border-white/15">
+                <dl className="space-y-2.5 text-xs sm:text-sm" aria-live="polite">
                   <div className="flex justify-between gap-4">
                     <dt className="text-white/60">Drive System</dt>
                     <dd className="text-right font-semibold text-white">
@@ -290,7 +501,7 @@ export function ContactEstimatorSection({
                 <button
                   type="button"
                   onClick={handleCopySpec}
-                  className="mt-6 w-full min-h-[44px] px-4 inline-flex items-center justify-center gap-2 text-xs font-semibold text-white border border-white/25 hover:border-[#F3BF4C] hover:text-[#F3BF4C] rounded-[4px] cursor-pointer btn-tactile"
+                  className="mt-5 w-full min-h-[44px] px-4 inline-flex items-center justify-center gap-2 text-xs font-semibold text-white border border-white/25 hover:border-[#F3BF4C] hover:text-[#F3BF4C] rounded-[4px] cursor-pointer btn-tactile"
                 >
                   {copied ? (
                     <>
@@ -308,111 +519,153 @@ export function ContactEstimatorSection({
             </div>
           </Reveal>
 
-          {/* Validated Lead Capture Form (7 columns) */}
-          <Reveal delayMs={70} className="lg:col-span-7 flex flex-col">
-            <div className="bg-white border border-[#E3DEE8] rounded-[4px] p-7 sm:p-9 flex flex-col justify-center h-full">
-              {submitted ? (
-                <div className="py-6 panel-enter">
-                  <div className="flex items-center gap-3 text-[#6B587C] mb-3">
-                    <CheckCircle2 className="w-6 h-6 shrink-0" />
-                    <h3 className="text-2xl font-bold text-[#2C2830] tracking-[-0.015em]">
-                      Request Recorded
-                    </h3>
+          {/* Right: Live 3D Shaft Twin (collapsible on mobile!) */}
+          <Reveal variant="pan-right" delayMs={60} className="lg:col-span-7 flex flex-col">
+            <div className="lg:hidden mb-3">
+              <button
+                type="button"
+                aria-expanded={showMobileTwin}
+                onClick={() => setShowMobileTwin((v) => !v)}
+                className="w-full min-h-[44px] px-4 flex items-center justify-between text-xs font-semibold bg-[#2C2830] text-white rounded-[4px] cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Box className="w-4 h-4 text-[#F3BF4C]" />
+                  Interactive 3D Shaft Visualization
+                </span>
+                {showMobileTwin ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </button>
+            </div>
+
+            <div className={`${showMobileTwin ? 'block' : 'hidden'} lg:block`}>
+              <Suspense
+                fallback={
+                  <div className="h-[380px] rounded-[4px] overflow-hidden border border-[#34303B]">
+                    <ElevatorLoader floor={String(floors).padStart(2, '0')} label="Building 3D Shaft Twin" />
                   </div>
-                  <p className="text-sm sm:text-[15px] text-[#5A5461] leading-[1.65] max-w-lg">
-                    Reference{' '}
-                    <span className="font-bold text-[#6B587C] tabular-nums">
-                      {submitted.id}
-                    </span>{' '}
-                    has been saved for{' '}
-                    <span className="font-semibold text-[#2C2830]">{submitted.name}</span>{' '}
-                    ({submitted.floors}-stop {submitted.buildingType},{' '}
-                    <span className="tabular-nums">{submitted.capacityKg} kg</span>). Our estimating desk responds within one business day.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setSubmitted(null)}
-                    className="mt-7 min-h-[46px] px-6 text-sm font-semibold text-[#2C2830] bg-[#F3BF4C] hover:bg-[#E5AF36] rounded-[4px] cursor-pointer btn-tactile"
-                  >
-                    Submit Another Inquiry
-                  </button>
+                }
+              >
+                <LazyShaftTwin3D
+                  dimensions={twinDimensions}
+                  configurationLabel={`${buildingType} · ${capacityKg} kg · ${floors} stops`}
+                />
+              </Suspense>
+            </div>
+          </Reveal>
+        </div>
+
+        {/* Row 2: Validated Lead Capture Form (preserved intact, full width card) */}
+        <Reveal variant="zoom" delayMs={80} className="mt-8">
+          <div className="bg-white border border-[#E3DEE8] rounded-[4px] p-7 sm:p-9">
+            {submitted ? (
+              <div className="py-4 panel-enter">
+                <div className="flex items-center gap-3 text-[#6B587C] mb-3">
+                  <CheckCircle2 className="w-6 h-6 shrink-0" />
+                  <h3 className="text-2xl font-bold text-[#2C2830] tracking-[-0.015em]">
+                    Request Recorded
+                  </h3>
                 </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                <p className="text-sm sm:text-[15px] text-[#5A5461] leading-[1.65] max-w-2xl">
+                  Reference{' '}
+                  <span className="font-bold text-[#6B587C] tabular-nums">
+                    {submitted.id}
+                  </span>{' '}
+                  has been saved for{' '}
+                  <span className="font-semibold text-[#2C2830]">{submitted.name}</span>{' '}
+                  ({submitted.floors}-stop {submitted.buildingType},{' '}
+                  <span className="tabular-nums">{submitted.capacityKg} kg</span>). Our estimating desk responds within one business day.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(null)}
+                  className="btn-amber-sweep mt-7 min-h-[46px] px-6 text-sm font-semibold text-[#2C2830] bg-[#F3BF4C] hover:bg-[#E5AF36] rounded-[4px] cursor-pointer btn-tactile"
+                >
+                  Submit Another Inquiry
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[#E3DEE8]">
                   <div>
                     <h3 className="text-xl font-bold text-[#2C2830] tracking-[-0.015em]">
                       Request Engineering Proposal
                     </h3>
                     <p className="mt-1 text-xs sm:text-sm text-[#5A5461]">
                       Attached configuration: {buildingType} · {floors} stops ·{' '}
-                      <span className="tabular-nums">{capacityKg} kg</span>
+                      <span className="tabular-nums">{capacityKg} kg</span> · {recommendation.shaftSize}
                     </p>
                   </div>
+                  <p className="text-xs text-[#6E6775]">Typical response: 1 business day</p>
+                </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="quote-name"
-                        className="block text-xs font-semibold text-[#2C2830] mb-1.5"
-                      >
-                        Full Name
-                      </label>
-                      <input
-                        id="quote-name"
-                        type="text"
-                        value={name}
-                        aria-invalid={Boolean(fieldErrors.name)}
-                        onChange={(e) => {
-                          setName(e.target.value);
-                          if (fieldErrors.name) {
-                            setFieldErrors((p) => ({ ...p, name: undefined }));
-                          }
-                        }}
-                        placeholder="Your full name"
-                        className={`w-full min-h-[44px] px-3.5 text-sm text-[#2C2830] bg-[#FAF9FB] border rounded-[4px] focus:outline-none focus:ring-2 transition-colors ${
-                          fieldErrors.name
-                            ? 'border-[#A52E46] focus:border-[#A52E46] focus:ring-[#A52E46]/15'
-                            : 'border-[#D7D0DF] focus:border-[#6B587C] focus:ring-[#6B587C]/15'
-                        }`}
-                      />
-                      {fieldErrors.name && (
-                        <p className="mt-1.5 text-xs font-medium text-[#A52E46]" role="alert">
-                          {fieldErrors.name}
-                        </p>
-                      )}
-                    </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  <div>
+                    <label
+                      htmlFor="quote-name"
+                      className="block text-xs font-semibold text-[#2C2830] mb-1.5"
+                    >
+                      Full Name
+                    </label>
+                    <input
+                      id="quote-name"
+                      type="text"
+                      autoComplete="name"
+                      autoCapitalize="words"
+                      enterKeyHint="next"
+                      value={name}
+                      aria-invalid={Boolean(fieldErrors.name)}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        if (fieldErrors.name) {
+                          setFieldErrors((p) => ({ ...p, name: undefined }));
+                        }
+                      }}
+                      placeholder="Your full name"
+                      className={`w-full min-h-[48px] sm:min-h-[46px] px-3.5 text-base sm:text-sm text-[#2C2830] bg-[#FAF9FB] border rounded-[4px] focus:outline-none focus:ring-2 transition-colors ${
+                        fieldErrors.name
+                          ? 'border-[#A52E46] focus:border-[#A52E46] focus:ring-[#A52E46]/15'
+                          : 'border-[#D7D0DF] focus:border-[#6B587C] focus:ring-[#6B587C]/15'
+                      }`}
+                    />
+                    {fieldErrors.name && (
+                      <p className="mt-1.5 text-xs font-medium text-[#A52E46]" role="alert">
+                        {fieldErrors.name}
+                      </p>
+                    )}
+                  </div>
 
-                    <div>
-                      <label
-                        htmlFor="quote-phone"
-                        className="block text-xs font-semibold text-[#2C2830] mb-1.5"
-                      >
-                        Phone Number
-                      </label>
-                      <input
-                        id="quote-phone"
-                        type="tel"
-                        value={phone}
-                        aria-invalid={Boolean(fieldErrors.phone)}
-                        onChange={(e) => {
-                          setPhone(e.target.value);
-                          if (fieldErrors.phone) {
-                            setFieldErrors((p) => ({ ...p, phone: undefined }));
-                          }
-                        }}
-                        placeholder="Your phone number"
-                        className={`w-full min-h-[44px] px-3.5 text-sm text-[#2C2830] bg-[#FAF9FB] border rounded-[4px] focus:outline-none focus:ring-2 transition-colors ${
-                          fieldErrors.phone
-                            ? 'border-[#A52E46] focus:border-[#A52E46] focus:ring-[#A52E46]/15'
-                            : 'border-[#D7D0DF] focus:border-[#6B587C] focus:ring-[#6B587C]/15'
-                        }`}
-                      />
-                      {fieldErrors.phone && (
-                        <p className="mt-1.5 text-xs font-medium text-[#A52E46]" role="alert">
-                          {fieldErrors.phone}
-                        </p>
-                      )}
-                    </div>
+                  <div>
+                    <label
+                      htmlFor="quote-phone"
+                      className="block text-xs font-semibold text-[#2C2830] mb-1.5"
+                    >
+                      Phone Number
+                    </label>
+                    <input
+                      id="quote-phone"
+                      type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      enterKeyHint="next"
+                      value={phone}
+                      aria-invalid={Boolean(fieldErrors.phone)}
+                      onChange={(e) => {
+                        setPhone(e.target.value);
+                        if (fieldErrors.phone) {
+                          setFieldErrors((p) => ({ ...p, phone: undefined }));
+                        }
+                      }}
+                      placeholder="Your phone number"
+                      className={`w-full min-h-[48px] sm:min-h-[46px] px-3.5 text-base sm:text-sm text-[#2C2830] bg-[#FAF9FB] border rounded-[4px] focus:outline-none focus:ring-2 transition-colors ${
+                        fieldErrors.phone
+                          ? 'border-[#A52E46] focus:border-[#A52E46] focus:ring-[#A52E46]/15'
+                          : 'border-[#D7D0DF] focus:border-[#6B587C] focus:ring-[#6B587C]/15'
+                      }`}
+                    />
+                    {fieldErrors.phone && (
+                      <p className="mt-1.5 text-xs font-medium text-[#A52E46]" role="alert">
+                        {fieldErrors.phone}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -425,6 +678,12 @@ export function ContactEstimatorSection({
                     <input
                       id="quote-email"
                       type="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      autoCapitalize="none"
+                      autoCorrect="off"
+                      spellCheck={false}
+                      enterKeyHint="next"
                       value={email}
                       aria-invalid={Boolean(fieldErrors.email)}
                       onChange={(e) => {
@@ -434,7 +693,7 @@ export function ContactEstimatorSection({
                         }
                       }}
                       placeholder="name@company.com"
-                      className={`w-full min-h-[44px] px-3.5 text-sm text-[#2C2830] bg-[#FAF9FB] border rounded-[4px] focus:outline-none focus:ring-2 transition-colors ${
+                      className={`w-full min-h-[48px] sm:min-h-[46px] px-3.5 text-base sm:text-sm text-[#2C2830] bg-[#FAF9FB] border rounded-[4px] focus:outline-none focus:ring-2 transition-colors ${
                         fieldErrors.email
                           ? 'border-[#A52E46] focus:border-[#A52E46] focus:ring-[#A52E46]/15'
                           : 'border-[#D7D0DF] focus:border-[#6B587C] focus:ring-[#6B587C]/15'
@@ -446,41 +705,41 @@ export function ContactEstimatorSection({
                       </p>
                     )}
                   </div>
+                </div>
 
-                  <div>
-                    <label
-                      htmlFor="quote-message"
-                      className="block text-xs font-semibold text-[#2C2830] mb-1.5"
-                    >
-                      Project Scope or Site Status
-                    </label>
-                    <textarea
-                      id="quote-message"
-                      rows={4}
-                      value={message}
-                      onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Share current shaft stage, target handover date, or existing lift modernization details..."
-                      className="w-full px-3.5 py-2.5 text-sm text-[#2C2830] bg-[#FAF9FB] border border-[#D7D0DF] focus:border-[#6B587C] focus:outline-none focus:ring-2 focus:ring-[#6B587C]/15 rounded-[4px] resize-y"
-                    />
-                  </div>
+                <div>
+                  <label
+                    htmlFor="quote-message"
+                    className="block text-xs font-semibold text-[#2C2830] mb-1.5"
+                  >
+                    Project Scope or Site Status
+                  </label>
+                  <textarea
+                    id="quote-message"
+                    rows={3}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Share current shaft stage, target handover date, or existing lift modernization details..."
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm text-[#2C2830] bg-[#FAF9FB] border border-[#D7D0DF] focus:border-[#6B587C] focus:outline-none focus:ring-2 focus:ring-[#6B587C]/15 rounded-[4px] resize-y"
+                  />
+                </div>
 
-                  <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-                    <button
-                      type="submit"
-                      className="inline-flex items-center gap-2.5 min-h-[48px] px-7 text-sm font-semibold text-[#2C2830] bg-[#F3BF4C] hover:bg-[#E5AF36] rounded-[4px] cursor-pointer btn-tactile whitespace-nowrap"
-                    >
-                      Submit Inquiry
-                      <Send className="w-4 h-4" />
-                    </button>
-                    <p className="text-xs text-[#6E6775]">
-                      Typical response: 1 business day
-                    </p>
-                  </div>
-                </form>
-              )}
-            </div>
-          </Reveal>
-        </div>
+                <div className="pt-1 flex flex-wrap items-center justify-between gap-4">
+                  <button
+                    type="submit"
+                    className="btn-amber-sweep inline-flex items-center gap-2.5 min-h-[48px] px-7 text-sm font-semibold text-[#2C2830] bg-[#F3BF4C] hover:bg-[#E5AF36] rounded-[4px] cursor-pointer btn-tactile whitespace-nowrap"
+                  >
+                    Submit Inquiry
+                    <Send className="w-4 h-4" />
+                  </button>
+                  <p className="text-[11px] text-[#6E6775]">
+                    Preliminary figures remain subject to licensed engineering verification.
+                  </p>
+                </div>
+              </form>
+            )}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

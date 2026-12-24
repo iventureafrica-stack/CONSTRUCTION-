@@ -1,0 +1,24 @@
+{
+  "name": "Elevonic — Elevator Engineering & Shaft Construction",
+  "short_name": "Elevonic",
+  "description": "Commercial and residential elevator installation, structural steel shaft construction, lift modernization, and preventive maintenance.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#2C2830",
+  "background_color": "#1F1C22",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='28' fill='%232C2830'/%3E%3Cpath d='M54 48h84v18H75v21h51v18H75v21h63v18H54V48z' fill='%23F3BF4C'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='72' fill='%232C2830'/%3E%3Cpath d='M144 128h224v48H200v56h136v48H200v56h168v48H144V128z' fill='%23F3BF4C'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

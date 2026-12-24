@@ -67,13 +67,13 @@ export function Header({ onOpenQuote }: HeaderProps) {
       </a>
 
       <header
-        className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
+        className={`sticky top-0 z-40 w-full safe-pt-header transition-colors duration-200 ${
           scrolled
             ? 'bg-[#2C2830] border-b border-white/10 shadow-[0_6px_20px_-14px_rgba(0,0,0,0.65)]'
             : 'bg-[#2C2830] border-b border-white/5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto safe-px sm:px-8 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Single text wordmark */}
           <a
             href="#top"
@@ -94,7 +94,7 @@ export function Header({ onOpenQuote }: HeaderProps) {
                   key={link.id}
                   href={link.href}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`relative min-h-[44px] inline-flex items-center whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3BF4C] rounded-[2px] ${
+                  className={`group relative min-h-[44px] inline-flex items-center whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3BF4C] rounded-[2px] ${
                     isActive ? 'text-white' : 'hover:text-white'
                   }`}
                 >
@@ -102,7 +102,7 @@ export function Header({ onOpenQuote }: HeaderProps) {
                   <span
                     aria-hidden="true"
                     className={`absolute left-0 right-0 bottom-2.5 h-[2px] bg-[#F3BF4C] transition-transform duration-200 origin-left ${
-                      isActive ? 'scale-x-100' : 'scale-x-0'
+                      isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   />
                 </a>
@@ -136,11 +136,11 @@ export function Header({ onOpenQuote }: HeaderProps) {
         {/* Mobile menu drawer */}
         <div
           id="mobile-nav-drawer"
-          className={`md:hidden overflow-hidden transition-[max-height,opacity] duration-250 ease-out bg-[#1F1C22] border-t border-white/10 ${
-            menuOpen ? 'max-h-[420px] opacity-100' : 'max-h-0 opacity-0 pointer-events-none'
+          className={`md:hidden overflow-y-auto overscroll-contain transition-[max-height,opacity] duration-200 ease-out bg-[#1F1C22] border-t border-white/10 ${
+            menuOpen ? 'max-h-[calc(100dvh-4rem)] opacity-100' : 'max-h-0 opacity-0 pointer-events-none'
           }`}
         >
-          <nav aria-label="Mobile navigation" className="px-5 py-4 flex flex-col">
+          <nav aria-label="Mobile navigation" className="safe-px pt-4 safe-pb-sheet flex flex-col">
             {NAV_LINKS.map((link) => {
               const isActive = activeId === link.id;
               return (

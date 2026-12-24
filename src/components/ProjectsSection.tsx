@@ -7,6 +7,7 @@ import {
   ProjectItem,
 } from '../data/siteData';
 import { SafeImage } from './SafeImage';
+import { ParallaxImage } from './ParallaxImage';
 import { Reveal } from './Reveal';
 
 interface ProjectsSectionProps {
@@ -67,18 +68,20 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
               />
               <input
                 type="search"
+                enterKeyHint="search"
+                autoComplete="off"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search scope or building type..."
                 aria-label="Search work examples"
-                className="w-full min-h-[44px] pl-10 pr-10 text-sm bg-[#FAF9FB] text-[#2C2830] placeholder:text-[#7D7588] border border-[#DDD7E4] focus:border-[#6B587C] focus:outline-none focus:ring-2 focus:ring-[#6B587C]/15 rounded-[4px] transition-colors"
+                className="w-full min-h-[44px] pl-10 pr-10 text-base sm:text-sm bg-[#FAF9FB] text-[#2C2830] placeholder:text-[#7D7588] border border-[#DDD7E4] focus:border-[#6B587C] focus:outline-none focus:ring-2 focus:ring-[#6B587C]/15 rounded-[4px] transition-colors"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery('')}
                   aria-label="Clear search"
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 inline-flex items-center justify-center text-[#7D7588] hover:text-[#2C2830] cursor-pointer"
+                  className="absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 inline-flex items-center justify-center text-[#7D7588] hover:text-[#2C2830] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -90,7 +93,7 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
             <div
               role="tablist"
               aria-label="Filter work by discipline"
-              className="flex items-center gap-1.5 overflow-x-auto pb-1 -mx-1 px-1"
+              className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1"
             >
               {PROJECT_CATEGORIES.map((category) => {
                 const isActive = activeCategory === category;
@@ -147,11 +150,14 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                 className="group w-full text-left grid grid-cols-1 lg:grid-cols-12 items-stretch bg-[#FAF9FB] border border-[#E3DEE8] hover:border-[#6B587C] rounded-[4px] overflow-hidden cursor-pointer transition-all duration-200 hover:shadow-[var(--shadow-card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B587C]"
               >
                 <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:min-h-[340px] bg-[#2C2830] overflow-hidden">
-                  <SafeImage
+                  <ParallaxImage
                     src={featured.image}
                     alt={featured.imageAlt}
-                    className="w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                    className="w-full h-full object-cover"
+                    hoverZoom
+                    objectPosition="50% 35%"
                     fallbackTitle={featured.title}
+                    strength={20}
                   />
                 </div>
                 <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between">
@@ -207,13 +213,14 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                     key={project.id}
                     type="button"
                     onClick={() => onSelectProject(project)}
-                    className={`${spanClass} group text-left flex flex-col bg-[#FAF9FB] border border-[#E3DEE8] hover:border-[#6B587C] rounded-[4px] overflow-hidden cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B587C]`}
+                    style={{ animationDelay: `${Math.min(idx, 5) * 55}ms` }}
+                    className={`${spanClass} card-stagger-in group text-left flex flex-col bg-[#FAF9FB] border border-[#E3DEE8] hover:border-[#6B587C] rounded-[4px] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B587C]`}
                   >
                     <div className="relative aspect-[16/10] w-full bg-[#2C2830] overflow-hidden">
                       <SafeImage
                         src={project.image}
                         alt={project.imageAlt}
-                        className="w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                        className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.045]"
                         fallbackTitle={project.title}
                       />
                     </div>

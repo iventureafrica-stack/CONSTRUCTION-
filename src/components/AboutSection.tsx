@@ -1,7 +1,15 @@
+import { lazy, Suspense } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { PHOTOS } from '../data/siteData';
-import { SafeImage } from './SafeImage';
+import { ParallaxImage } from './ParallaxImage';
 import { Reveal } from './Reveal';
+import { ElevatorLoader } from './ElevatorLoader';
+
+const LazyConstructionTimeline3D = lazy(() =>
+  import('./ConstructionTimeline3D').then((m) => ({
+    default: m.ConstructionTimeline3D,
+  }))
+);
 
 interface AboutSectionProps {
   onOpenQuote: (context?: string) => void;
@@ -27,7 +35,7 @@ export function AboutSection({ onOpenQuote }: AboutSectionProps) {
     <section id="about" className="py-20 lg:py-24 bg-[#FAF9FB] border-b border-[#E3DEE8]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
-          <Reveal className="lg:col-span-5 flex flex-col justify-between">
+          <Reveal variant="pan-left" className="lg:col-span-5 flex flex-col justify-between">
             <div>
               <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#6B587C] mb-2.5">
                 Company Profile
@@ -72,12 +80,13 @@ export function AboutSection({ onOpenQuote }: AboutSectionProps) {
             </div>
           </Reveal>
 
-          <Reveal delayMs={80} className="lg:col-span-7 flex flex-col">
+          <Reveal variant="pan-right" delayMs={80} className="lg:col-span-7 flex flex-col">
             <div className="relative flex-1 min-h-[300px] sm:min-h-[380px] aspect-[16/10] lg:aspect-auto w-full bg-[#2C2830] rounded-t-[4px] overflow-hidden">
-              <SafeImage
+              <ParallaxImage
                 src={PHOTOS.siteEngineers}
                 alt="Elevonic engineers reviewing structural plans and elevator shaft specifications on site"
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover"
+                objectPosition="50% 35%"
                 fallbackTitle="Elevonic Site Engineering"
               />
             </div>
@@ -111,6 +120,19 @@ export function AboutSection({ onOpenQuote }: AboutSectionProps) {
             </div>
           </Reveal>
         </div>
+
+        {/* Interactive 5-stage 3D Construction Timeline */}
+        <Reveal variant="zoom" delayMs={100}>
+          <Suspense
+            fallback={
+              <div className="mt-12 h-[320px] rounded-[4px] overflow-hidden border border-[#34303B]">
+                <ElevatorLoader floor="05" label="Loading 5-Stage Timeline" />
+              </div>
+            }
+          >
+            <LazyConstructionTimeline3D />
+          </Suspense>
+        </Reveal>
       </div>
     </section>
   );

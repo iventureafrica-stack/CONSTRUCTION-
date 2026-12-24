@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { INSIGHTS, InsightItem } from '../data/siteData';
-import { SafeImage } from './SafeImage';
+import { DitherPanImage } from './DitherPanImage';
 import { Reveal } from './Reveal';
 
 interface InsightsSectionProps {
@@ -9,7 +9,7 @@ interface InsightsSectionProps {
 
 export function InsightsSection({ onSelectInsight }: InsightsSectionProps) {
   return (
-    <section className="py-20 lg:py-24 bg-white border-b border-[#E3DEE8]">
+    <section id="briefings" className="py-20 lg:py-24 bg-white border-b border-[#E3DEE8]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <Reveal>
           <div className="pb-10 border-b border-[#E3DEE8] flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -32,13 +32,26 @@ export function InsightsSection({ onSelectInsight }: InsightsSectionProps) {
 
         <div className="mt-10 divide-y divide-[#E3DEE8] border-b border-[#E3DEE8]">
           {INSIGHTS.map((item, idx) => (
-            <Reveal key={item.id} delayMs={idx * 60}>
+            <Reveal
+              key={item.id}
+              variant={idx % 2 === 0 ? 'pan-left' : 'pan-right'}
+              delayMs={idx * 70}
+            >
               <article className="group py-8 first:pt-2 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
                 <div className="md:col-span-4 relative aspect-[16/10] w-full rounded-[4px] overflow-hidden bg-[#2C2830]">
-                  <SafeImage
+                  <DitherPanImage
                     src={item.image}
                     alt={item.imageAlt}
-                    className="w-full h-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                    panVariant={idx % 2 === 0 ? 'lr' : 'rl'}
+                    ditherMode="subtle"
+                    objectPosition={
+                      item.id === 'insight-blueprint-review'
+                        ? '58% 58%'
+                        : item.id === 'insight-rebar-coordination'
+                        ? '58% 46%'
+                        : '50% 45%'
+                    }
+                    className="w-full h-full"
                     fallbackTitle={item.title}
                   />
                 </div>

@@ -25,7 +25,7 @@ export function Footer({ onNotify }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#1F1C22] text-white pt-16 pb-10 border-t border-white/10">
+    <footer className="bg-[#1F1C22] text-white pt-16 safe-pb-footer border-t border-white/10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Brand summary */}
@@ -57,7 +57,7 @@ export function Footer({ onNotify }: FooterProps) {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="inline-flex items-center min-h-[36px] hover:text-[#F3BF4C] transition-colors"
+                    className="inline-flex items-center min-h-[44px] sm:min-h-[36px] hover:text-[#F3BF4C] transition-colors"
                   >
                     {link.label}
                   </a>
@@ -76,7 +76,7 @@ export function Footer({ onNotify }: FooterProps) {
               <p>Use the shaft estimator or project inquiry form above to request drawings review or a site survey.</p>
               <a
                 href="#contact"
-                className="inline-flex items-center min-h-[36px] text-xs font-semibold text-[#F3BF4C] hover:text-white transition-colors"
+                className="inline-flex items-center min-h-[44px] sm:min-h-[36px] text-xs font-semibold text-[#F3BF4C] hover:text-white transition-colors"
               >
                 Open Inquiry Form
               </a>
@@ -94,6 +94,12 @@ export function Footer({ onNotify }: FooterProps) {
             <form onSubmit={handleSubscribe} noValidate className="flex">
               <input
                 type="email"
+                inputMode="email"
+                autoComplete="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                enterKeyHint="send"
                 aria-label="Email address for technical briefings"
                 value={email}
                 onChange={(e) => {
@@ -101,11 +107,11 @@ export function Footer({ onNotify }: FooterProps) {
                   if (status !== 'idle') setStatus('idle');
                 }}
                 placeholder="Email address"
-                className="flex-1 min-w-0 min-h-[44px] px-3.5 text-sm bg-white/10 text-white placeholder:text-white/45 border border-white/15 focus:border-[#F3BF4C] focus:outline-none rounded-l-[4px]"
+                className="flex-1 min-w-0 min-h-[48px] sm:min-h-[46px] px-3.5 text-base sm:text-sm bg-white/10 text-white placeholder:text-white/45 border border-white/15 focus:border-[#F3BF4C] focus:outline-none rounded-l-[4px]"
               />
               <button
                 type="submit"
-                className="min-h-[44px] px-4 text-xs font-bold bg-[#6B587C] hover:bg-[#F3BF4C] hover:text-[#2C2830] text-white cursor-pointer shrink-0 rounded-r-[4px] btn-tactile"
+                className="min-h-[48px] sm:min-h-[46px] px-5 text-xs font-bold bg-[#6B587C] hover:bg-[#F3BF4C] hover:text-[#2C2830] text-white cursor-pointer shrink-0 rounded-r-[4px] btn-tactile"
               >
                 Join
               </button>

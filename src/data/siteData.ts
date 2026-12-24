@@ -61,6 +61,19 @@ export interface InsightItem {
   body: string[];
 }
 
+export interface FieldCraftItem {
+  id: string;
+  image: string;
+  alt: string;
+  discipline: string;
+  title: string;
+  caption: string;
+  objectPosition: string;
+  panVariant: 'lr' | 'rl' | 'up' | 'diag';
+  spanClass: string;
+  aspectClass: string;
+}
+
 export const PHOTOS = {
   cabServicing: '/assets/aistudio/images__14__0dfc0580.jpg',
   shaftAlignment: '/assets/aistudio/images__12__040bfc09.jpg',
@@ -68,17 +81,122 @@ export const PHOTOS = {
   brickRetrofit: '/assets/aistudio/images__13__aafc8e1a.jpg',
   steelWelding: '/assets/aistudio/images__8__75fbfd5c.jpg',
   siteEngineers: '/assets/aistudio/images__10__511281be.jpg',
-  ceoPortrait: '/assets/aistudio/images__7__27d6f5d1.jpg',
-  projectLeadPortrait: '/assets/aistudio/images__9__4f90eee7.jpg',
+  fieldEngineerPhoto: '/assets/aistudio/images__7__27d6f5d1.jpg',
+  siteCoordinatorPhoto: '/assets/aistudio/images__9__4f90eee7.jpg',
+  blueprintDesk:
+    '/assets/aistudio/hands-engineer-working-blueprint-construction-concept-engineering-tools-vintage-tone-retro-filter-effect-soft-focus-selective-focus_d46fc73c.jpg',
+  rebarTying: '/assets/aistudio/steel-bar-site-construction_2806c072.jpg',
+  glassBuildingCoord:
+    '/assets/aistudio/young-black-race-man-with-blueprint-stading-near-glass-building_ad585abe.jpg',
+  dramaticShaftUp: '/assets/aistudio/shaft-elevator-shot-from_6c59aeae.jpg',
+  excavationPit:
+    '/assets/aistudio/heavy-machines-construction-workers-working-building_9ce3d89a.jpg',
+  industrialSteelCore:
+    '/assets/aistudio/glommy-grunge-narrow-steel-room-concept_6f860285.jpg',
 } as const;
 
+export const FIELD_CRAFT_ITEMS: FieldCraftItem[] = [
+  {
+    id: 'craft-shaft-vertical',
+    image: PHOTOS.dramaticShaftUp,
+    alt: 'Low-angle view looking straight up a dark architectural steel elevator shaft toward a geometric skylight',
+    discipline: 'Hoistway Geometry',
+    title: 'Vertical Shaft Sightline',
+    caption:
+      'Continuous plumb clearances from pit base to skylight beam govern guide-rail alignment and ride smoothness.',
+    objectPosition: '46% 32%',
+    panVariant: 'up',
+    spanClass: 'lg:col-span-5 lg:row-span-2',
+    aspectClass: 'aspect-[4/5] lg:aspect-auto lg:h-full min-h-[340px] lg:min-h-[540px]',
+  },
+  {
+    id: 'craft-excavation-pit',
+    image: PHOTOS.excavationPit,
+    alt: 'Excavators and construction crew preparing a reinforced concrete foundation pit with steel rebar mat',
+    discipline: 'Civil Works',
+    title: 'Foundation Pit Excavation',
+    caption:
+      'Heavy excavation, dewatering checks, and bottom rebar mats prepared before core formwork rises.',
+    objectPosition: '50% 58%',
+    panVariant: 'lr',
+    spanClass: 'lg:col-span-7',
+    aspectClass: 'aspect-[16/10] sm:aspect-[16/9]',
+  },
+  {
+    id: 'craft-rebar-tying',
+    image: PHOTOS.rebarTying,
+    alt: 'Close-up of gloved construction worker tying structural steel reinforcement bar with yellow pliers',
+    discipline: 'Structural Core',
+    title: 'Reinforcement & Anchor Cage',
+    caption:
+      'Tied steel rebar cages establish structural load paths for pit walls, buffer mounts, and threshold beams.',
+    objectPosition: '58% 46%',
+    panVariant: 'rl',
+    spanClass: 'sm:col-span-1 lg:col-span-4',
+    aspectClass: 'aspect-[4/3]',
+  },
+  {
+    id: 'craft-blueprint-desk',
+    image: PHOTOS.blueprintDesk,
+    alt: 'Engineer hands reviewing architectural shaft blueprints with divider compass and white hard hat',
+    discipline: 'Design Review',
+    title: 'Hoistway Drawing Verification',
+    caption:
+      'Checking shaft width, pit depth, and overhead clearances on architectural drawings before fabrication.',
+    objectPosition: '58% 58%',
+    panVariant: 'diag',
+    spanClass: 'sm:col-span-1 lg:col-span-3',
+    aspectClass: 'aspect-[4/3]',
+  },
+  {
+    id: 'craft-steel-core',
+    image: PHOTOS.industrialSteelCore,
+    alt: 'Narrow steel-framed stairwell and hoistway enclosure illuminated by a warm amber work lamp',
+    discipline: 'Core Retrofit',
+    title: 'Legacy Steel Enclosure',
+    caption:
+      'Assessing existing steel framing and narrow clearances during occupied building modernization.',
+    objectPosition: '52% 40%',
+    panVariant: 'lr',
+    spanClass: 'lg:col-span-7',
+    aspectClass: 'aspect-[16/9]',
+  },
+  {
+    id: 'craft-facade-coord',
+    image: PHOTOS.glassBuildingCoord,
+    alt: 'Site coordinator wearing a white hard hat and high-visibility vest holding rolled blueprints outside a modern glass building',
+    discipline: 'Pre-Install Coordination',
+    title: 'Glass-Facade Core Walkthrough',
+    caption:
+      'Aligning architectural glazing lines, lobby access, and lift delivery sequences with site teams.',
+    objectPosition: '50% 22%',
+    panVariant: 'rl',
+    spanClass: 'lg:col-span-5',
+    aspectClass: 'aspect-[4/3] lg:aspect-auto lg:h-full min-h-[260px]',
+  },
+];
+
 export const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'slide-dramatic-shaft',
+    image: PHOTOS.dramaticShaftUp,
+    alt: 'Low-angle architectural view looking up a steel elevator shaft toward a bright geometric skylight',
+    tag: 'Hoistway Architecture',
+    caption: 'Vertical shaft framing and skylight-lit guide rail clearances',
+  },
   {
     id: 'slide-alignment',
     image: PHOTOS.shaftAlignment,
     alt: 'Elevonic engineers checking elevator landing door alignment with a laser level',
     tag: 'Shaft Alignment',
     caption: 'Optical landing frame verification prior to rail installation',
+  },
+  {
+    id: 'slide-excavation',
+    image: PHOTOS.excavationPit,
+    alt: 'Heavy excavators and crew preparing a deep reinforced concrete foundation pit with steel rebar',
+    tag: 'Pit & Civil Core',
+    caption: 'Excavation, drainage, and structural rebar mat preparation',
   },
   {
     id: 'slide-cab',
@@ -316,27 +434,35 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
   'Maintenance',
 ];
 
+export const CEO_PROFILE = {
+  name: 'Bob Asiimwe',
+  role: 'Chief Executive Officer',
+  summary:
+    'Leads Elevonic strategy, engineering standards, and project delivery across commercial elevator installation, structural shaft construction, and preventive maintenance.',
+  focus: 'Executive Leadership · Engineering Oversight · Client Delivery',
+};
+
 export const TEAM_ENTRIES: TeamEntry[] = [
   {
-    id: 'bob-asiimwe',
-    name: 'Bob Asiimwe',
-    role: 'Chief Executive Officer',
-    isNamedLeader: true,
-    image: PHOTOS.ceoPortrait,
+    id: 'field-engineering',
+    name: 'Field Engineering',
+    role: 'Site Inspection & Shaft Verification',
+    isNamedLeader: false,
+    image: PHOTOS.fieldEngineerPhoto,
     imageAlt:
-      'Bob Asiimwe, Chief Executive Officer of Elevonic, wearing a yellow hard hat and orange safety jacket',
-    bio: 'Leads Elevonic strategy, engineering standards, and client delivery across commercial elevator installation, structural shaft construction, and maintenance.',
-    focus: 'Executive Leadership · Engineering Oversight',
+      'Field engineer in yellow hard hat and high-visibility orange safety jacket at a construction site',
+    bio: 'On-site oversight of shaft readiness, safety compliance, and technical standards from foundation pit through commissioning.',
+    focus: 'Site Supervision · Safety Standards',
   },
   {
     id: 'project-delivery-team',
     name: 'Project Delivery',
-    role: 'Site Coordination & Commissioning',
+    role: 'Coordination & Commissioning',
     isNamedLeader: false,
-    image: PHOTOS.projectLeadPortrait,
+    image: PHOTOS.siteCoordinatorPhoto,
     imageAlt:
-      'Project delivery engineer wearing a white hard hat and high-visibility vest holding site documents',
-    bio: 'Coordinates architects, structural contractors, and lift crews from core handover through safety inspection and client sign-off.',
+      'Engineer in white hard hat and high-visibility vest holding site documentation',
+    bio: 'Coordinates architects, structural contractors, and lift crews from core handover through safety inspection and sign-off.',
     focus: 'Scheduling · Quality Assurance',
   },
   {
@@ -383,6 +509,38 @@ export const INSIGHTS: InsightItem[] = [
       'Frequent door faults or rough leveling do not always mean replacing every component in the shaft. Guide rails, counterweights, and structural car slings can often be retained after thorough inspection.',
       'Targeted upgrades—replacing legacy relay cabinets with modern drives, upgrading door operators, and refreshing cab lighting—improve reliability and ride comfort without tearing down the core.',
       'Full replacement is appropriate when existing shaft dimensions cannot accommodate required accessibility clearances or updated building capacity.',
+    ],
+  },
+  {
+    id: 'insight-blueprint-review',
+    category: 'Pre-Construction',
+    title: 'Checking Shaft Drawings Before Structural Framing',
+    excerpt:
+      'Early coordination of pit depth, overhead clearance, and structural beam loads avoids costly rework once concrete is poured.',
+    readTime: 'Planning note',
+    image: PHOTOS.blueprintDesk,
+    imageAlt:
+      'Engineer hands checking elevator shaft blueprints with drafting compass and hard hat',
+    body: [
+      'Confirming finished hoistway clear dimensions on architectural drawings before structural framing saves weeks of chipping or bracket fabrication later in the build.',
+      'Key items checked together with architects and structural engineers include pit waterproofing depth, clear overhead travel, landing sill pockets, and lifting-beam load ratings.',
+      'A joint drawing sign-off ensures electrical riser locations and machine-room-less controller alcoves line up cleanly with lobby finishes.',
+    ],
+  },
+  {
+    id: 'insight-rebar-coordination',
+    category: 'Civil & Core Works',
+    title: 'Coordinating Pit Rebar & Anchor Plates With Civil Teams',
+    excerpt:
+      'Setting reinforcement cages and embed plates accurately during excavation streamlines subsequent rail and buffer installation.',
+    readTime: 'Site note',
+    image: PHOTOS.rebarTying,
+    imageAlt:
+      'Gloved worker tying structural steel reinforcement bar cage with yellow pliers',
+    body: [
+      'Lift pits carry concentrated loads from hydraulic buffers, guide-rail columns, and landing sill frames. Tying reinforcement cleanly to drawing tolerances prevents drilling conflicts into primary bars.',
+      'Where steel embed plates are cast directly into concrete shaft walls, bracket mounting becomes faster and keeps noise and dust down during mechanical installation.',
+      'Photographing completed rebar cages and confirming datum levels prior to concrete pour provides a reliable reference for both structural and mechanical inspectors.',
     ],
   },
 ];
