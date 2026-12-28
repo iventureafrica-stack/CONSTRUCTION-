@@ -1,4 +1,5 @@
-import { CEO_PROFILE } from '../data/siteData';
+import { Phone } from 'lucide-react';
+import { CEO_PROFILE, COMPANY_PHONES } from '../data/siteData';
 import { Reveal } from './Reveal';
 
 export function TeamSection() {
@@ -42,6 +43,19 @@ export function TeamSection() {
               <p className="mt-3 text-xs font-medium text-[#E4B329]">
                 {CEO_PROFILE.focus}
               </p>
+              <div className="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-x-6 gap-y-2">
+                {COMPANY_PHONES.map((phone) => (
+                  <a
+                    key={phone.id}
+                    href={phone.href}
+                    className="inline-flex items-center gap-2 min-h-[44px] text-xs sm:text-sm text-white/85 hover:text-[#E4B329] transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 shrink-0 text-[#19ACE2]" />
+                    <span className="text-white/60">{phone.shortLabel}:</span>
+                    <span className="font-semibold tabular-nums">{phone.display}</span>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </Reveal>

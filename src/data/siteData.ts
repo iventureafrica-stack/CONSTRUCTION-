@@ -236,12 +236,29 @@ export const SERVICES: ServiceItem[] = [
 ];
 
 export const CEO_PROFILE = {
-  name: 'Bob Asiimwe',
+  name: 'Bob Joseph Asiimwe',
   role: 'Chief Executive Officer',
   summary:
     'Leads Nehemiah Consults Limited strategy, engineering standards, and project delivery across commercial elevator installation, structural shaft construction, and preventive maintenance.',
   focus: 'Executive Leadership · Engineering Oversight · Client Delivery',
 };
+
+export const COMPANY_PHONES = [
+  {
+    id: 'airtel',
+    label: 'Nehemiah Consults Ltd Airtel No.',
+    shortLabel: 'Airtel',
+    display: '+256 743 561729',
+    href: 'tel:+256743561729',
+  },
+  {
+    id: 'mtn',
+    label: 'Nehemiah Consults MTN No.',
+    shortLabel: 'MTN',
+    display: '+256 766 857825',
+    href: 'tel:+256766857825',
+  },
+] as const;
 
 export const PROCESS_PILLARS = [
   {

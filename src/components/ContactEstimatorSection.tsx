@@ -6,9 +6,11 @@ import {
   ChevronDown,
   ChevronUp,
   Copy,
+  Phone,
   RotateCcw,
   Send,
 } from 'lucide-react';
+import { COMPANY_PHONES } from '../data/siteData';
 import { Reveal } from './Reveal';
 import { ElevatorLoader } from './ElevatorLoader';
 import type { ShaftDimensions } from '../three/elevatorModel';
@@ -732,10 +734,25 @@ export function ContactEstimatorSection({
                     Submit Inquiry
                     <Send className="w-4 h-4" />
                   </button>
-                  <p className="text-[11px] text-[#5F6882]">
-                    Preliminary figures remain subject to licensed engineering verification.
-                  </p>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#4A5168]">
+                    {COMPANY_PHONES.map((phone) => (
+                      <a
+                        key={phone.id}
+                        href={phone.href}
+                        className="inline-flex items-center gap-1.5 min-h-[44px] sm:min-h-[36px] hover:text-[#0E7AA6] transition-colors"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-[#0E7AA6] shrink-0" />
+                        <span className="font-medium text-[#5F6882]">{phone.shortLabel}:</span>
+                        <span className="font-semibold text-[#1F2340] tabular-nums">
+                          {phone.display}
+                        </span>
+                      </a>
+                    ))}
+                  </div>
                 </div>
+                <p className="text-[11px] text-[#5F6882]">
+                  Preliminary figures remain subject to licensed engineering verification.
+                </p>
               </form>
             )}
           </div>

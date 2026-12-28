@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
-import { ArrowUp, Check } from 'lucide-react';
+import { ArrowUp, Check, Phone } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
+import { CEO_PROFILE, COMPANY_PHONES } from '../data/siteData';
 
 interface FooterProps {
   onNotify: (text: string, tone?: 'success' | 'info') => void;
@@ -71,9 +72,27 @@ export function Footer({ onNotify }: FooterProps) {
             <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[#E4B329] mb-4">
               Direct Inquiries
             </h3>
-            <div className="space-y-2 text-sm text-white/70 leading-relaxed">
-              <p>CEO: Bob Asiimwe</p>
-              <p>Use the shaft estimator or project inquiry form above to request drawings review or a site survey.</p>
+            <div className="space-y-2.5 text-sm text-white/75 leading-relaxed">
+              <p className="font-medium text-white">CEO: {CEO_PROFILE.name}</p>
+              <div className="space-y-1.5 pt-1">
+                {COMPANY_PHONES.map((phone) => (
+                  <a
+                    key={phone.id}
+                    href={phone.href}
+                    className="flex items-start gap-2 min-h-[44px] sm:min-h-[38px] text-white/80 hover:text-[#E4B329] transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 mt-1 shrink-0 text-[#19ACE2]" />
+                    <span className="leading-snug">
+                      <span className="block text-[11px] font-semibold uppercase tracking-[0.06em] text-white/55">
+                        {phone.shortLabel}
+                      </span>
+                      <span className="tabular-nums font-semibold text-sm">
+                        {phone.display}
+                      </span>
+                    </span>
+                  </a>
+                ))}
+              </div>
               <a
                 href="#contact"
                 className="inline-flex items-center min-h-[44px] sm:min-h-[36px] text-xs font-semibold text-[#E4B329] hover:text-white transition-colors"

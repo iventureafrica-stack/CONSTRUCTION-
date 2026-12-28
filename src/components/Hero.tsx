@@ -25,6 +25,7 @@ export function Hero() {
   const [phaseIdx, setPhaseIdx] = useState(0);
 
   const sectionRef = useRef<HTMLElement>(null);
+  const headlineRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
@@ -58,6 +59,49 @@ export function Hero() {
     document.addEventListener('visibilitychange', onVis);
     return () => document.removeEventListener('visibilitychange', onVis);
   }, []);
+
+  // Bidirectional scroll-linked fade-in / fade-out for "Commercial Elevators & Shaft Construction"
+  useEffect(() => {
+    const el = headlineRef.current;
+    const section = sectionRef.current;
+    if (!el || !section) return;
+
+    if (reducedMotion) {
+      el.style.opacity = '1';
+      el.style.transform = 'translate3d(0, 0, 0)';
+      return;
+    }
+
+    let rafId = 0;
+
+    const applyFade = () => {
+      rafId = 0;
+      const rect = section.getBoundingClientRect();
+      const total = Math.max(1, rect.height * 0.68);
+      // 0 when hero top is at/below viewport top, 1 once scrolled 68% past hero
+      const raw = Math.min(1, Math.max(0, -rect.top / total));
+      // Smooth ease-out opacity so text holds crisp at top then gracefully fades away and back in
+      const eased = 1 - Math.pow(raw, 1.35);
+      const lift = raw * -24;
+
+      el.style.opacity = eased.toFixed(3);
+      el.style.transform = `translate3d(0, ${lift.toFixed(1)}px, 0)`;
+    };
+
+    const onScrollOrResize = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(applyFade);
+    };
+
+    applyFade();
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+    };
+  }, [reducedMotion]);
 
   const show3DScene = use3D && webglCapable && !reducedMotion;
   const effectivelyPaused = paused || !inView || !pageVisible || reducedMotion;
@@ -201,24 +245,30 @@ export function Hero() {
             </p>
           </div>
 
-          <h1
-            className="font-bold text-white leading-[1.08] tracking-[-0.025em]"
-            style={{ fontSize: 'var(--text-hero)', textWrap: 'balance' }}
+          <div
+            ref={headlineRef}
+            className="will-change-[opacity,transform]"
+            style={{ opacity: 1, transform: 'translate3d(0, 0, 0)' }}
           >
-            <span className="mask-line">
-              <span className="mask-reveal-text">
-                Commercial Elevators
+            <h1
+              className="font-bold text-white leading-[1.08] tracking-[-0.025em]"
+              style={{ fontSize: 'var(--text-hero)', textWrap: 'balance' }}
+            >
+              <span className="mask-line">
+                <span className="mask-reveal-text">
+                  Commercial Elevators
+                </span>
               </span>
-            </span>
-            <span className="mask-line">
-              <span
-                className="mask-reveal-text"
-                style={{ animationDelay: '220ms' }}
-              >
-                &amp; Shaft Construction
+              <span className="mask-line">
+                <span
+                  className="mask-reveal-text"
+                  style={{ animationDelay: '220ms' }}
+                >
+                  &amp; Shaft Construction
+                </span>
               </span>
-            </span>
-          </h1>
+            </h1>
+          </div>
         </div>
       </div>
 
