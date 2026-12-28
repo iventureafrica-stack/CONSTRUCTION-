@@ -9,7 +9,7 @@ interface CalloutStatsBandProps {
 
 export function CalloutStatsBand({ onOpenQuote }: CalloutStatsBandProps) {
   return (
-    <section className="bg-[#2C2830]">
+    <section className="bg-[#1F2340]">
       <div className="relative overflow-hidden">
         <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
           <DitherPanImage
@@ -20,14 +20,14 @@ export function CalloutStatsBand({ onOpenQuote }: CalloutStatsBandProps) {
             objectPosition="52% 40%"
             className="w-full h-full opacity-45"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#232028]/92 via-[#232028]/80 to-[#232028]/68" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1D223E]/92 via-[#1D223E]/80 to-[#1D223E]/68" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-16 lg:py-20">
           <Reveal variant="depth">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8">
-                <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#F3BF4C] mb-2.5">
+                <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#E4B329] mb-2.5">
                   Start a Project
                 </p>
                 <h2
@@ -45,7 +45,7 @@ export function CalloutStatsBand({ onOpenQuote }: CalloutStatsBandProps) {
                 <button
                   type="button"
                   onClick={() => onOpenQuote('Preliminary Shaft Drawing Review')}
-                  className="btn-amber-sweep inline-flex items-center gap-2.5 min-h-[48px] px-7 text-sm font-semibold text-[#2C2830] bg-white hover:bg-[#F3BF4C] rounded-[4px] cursor-pointer btn-tactile whitespace-nowrap"
+                  className="btn-amber-sweep inline-flex items-center gap-2.5 min-h-[48px] px-7 text-sm font-semibold text-[#1F2340] bg-white hover:bg-[#E4B329] rounded-[4px] cursor-pointer btn-tactile whitespace-nowrap"
                 >
                   Schedule Technical Call
                   <ArrowRight className="w-4 h-4" />
@@ -57,17 +57,17 @@ export function CalloutStatsBand({ onOpenQuote }: CalloutStatsBandProps) {
       </div>
 
       {/* Flush Gold workflow strip (replaces fake statistics) */}
-      <div className="bg-[#F3BF4C] text-[#2C2830] border-t border-[#2C2830]/10">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#2C2830]/15">
+      <div className="bg-[#E4B329] text-[#1F2340] border-t border-[#1F2340]/10">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#1F2340]/15">
           {PROCESS_PILLARS.map((pillar) => (
             <div key={pillar.step} className="py-7 sm:py-8 sm:px-8 first:sm:pl-0 last:sm:pr-0">
-              <p className="text-xs font-extrabold tracking-[0.14em] tabular-nums text-[#2C2830]/65">
+              <p className="text-xs font-extrabold tracking-[0.14em] tabular-nums text-[#1F2340]/65">
                 STEP {pillar.step}
               </p>
-              <p className="mt-2 text-lg font-bold text-[#2C2830]">
+              <p className="mt-2 text-lg font-bold text-[#1F2340]">
                 {pillar.label}
               </p>
-              <p className="mt-1 text-xs sm:text-sm text-[#2C2830]/80 leading-relaxed">
+              <p className="mt-1 text-xs sm:text-sm text-[#1F2340]/80 leading-relaxed">
                 {pillar.sub}
               </p>
             </div>

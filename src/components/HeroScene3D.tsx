@@ -61,8 +61,8 @@ export function HeroScene3D({
     let bundle: ReturnType<typeof createStudioRenderer> | null = null;
     try {
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x141217);
-      scene.fog = new THREE.FogExp2(0x141217, 0.036);
+      scene.background = new THREE.Color(0x0e1122);
+      scene.fog = new THREE.FogExp2(0x0e1122, 0.036);
 
       bundle = createStudioRenderer(container, scene);
       const { renderer, isSoftwareGl, isMobile, maxAnisotropy } = bundle;
@@ -77,7 +77,7 @@ export function HeroScene3D({
       );
 
       // Studio 3-point lighting with warm/cool contrast
-      const hemi = new THREE.HemisphereLight(0xaab8d0, 0x262129, 0.72);
+      const hemi = new THREE.HemisphereLight(0xaab8d0, 0x1d223f, 0.72);
       scene.add(hemi);
 
       const keyLight = new THREE.DirectionalLight(0xffe7c2, 2.3);
@@ -110,7 +110,7 @@ export function HeroScene3D({
       }
 
       // Ground architectural drafting apron
-      const groundGrid = new THREE.GridHelper(60, 30, 0xf3bf4c, 0x35323c);
+      const groundGrid = new THREE.GridHelper(60, 30, 0xe4b329, 0x283052);
       groundGrid.position.y = -1.62;
       (groundGrid.material as THREE.Material).transparent = true;
       (groundGrid.material as THREE.Material).opacity = 0.22;
@@ -134,7 +134,7 @@ export function HeroScene3D({
 
       // Subtle neighboring architectural structural columns framing the hoistway
       const colMat = new THREE.MeshStandardMaterial({
-        color: 0x222027,
+        color: 0x1b2038,
         roughness: 0.78,
         metalness: 0.15,
       });

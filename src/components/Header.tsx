@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 interface HeaderProps {
   onOpenQuote: (context?: string) => void;
@@ -8,7 +9,6 @@ interface HeaderProps {
 const NAV_LINKS = [
   { id: 'contact', label: 'Estimate', href: '#contact' },
   { id: 'services', label: 'Services', href: '#services' },
-  { id: 'about', label: 'About', href: '#about' },
   { id: 'projects', label: 'Work', href: '#projects' },
   { id: 'team', label: 'Team', href: '#team' },
 ];
@@ -61,7 +61,7 @@ export function Header({ onOpenQuote }: HeaderProps) {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:bg-[#F3BF4C] focus:text-[#2C2830] focus:px-4 focus:py-2.5 focus:text-xs focus:font-bold focus:rounded-[4px]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[70] focus:bg-[#E4B329] focus:text-[#1F2340] focus:px-4 focus:py-2.5 focus:text-xs focus:font-bold focus:rounded-[4px]"
       >
         Skip to main content
       </a>
@@ -69,17 +69,18 @@ export function Header({ onOpenQuote }: HeaderProps) {
       <header
         className={`sticky top-0 z-40 w-full safe-pt-header transition-colors duration-200 ${
           scrolled
-            ? 'bg-[#2C2830] border-b border-white/10 shadow-[0_6px_20px_-14px_rgba(0,0,0,0.65)]'
-            : 'bg-[#2C2830] border-b border-white/5'
+            ? 'bg-[#1F2340] border-b border-white/10 shadow-[0_6px_20px_-14px_rgba(0,0,0,0.65)]'
+            : 'bg-[#1F2340] border-b border-white/5'
         }`}
       >
         <div className="max-w-7xl mx-auto safe-px sm:px-8 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Single text wordmark */}
+          {/* Zone 1: Transparent logo emblem + animated wordmark */}
           <a
             href="#top"
-            className="text-lg font-extrabold tracking-[0.16em] uppercase text-white whitespace-nowrap shrink-0 min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3BF4C] rounded-[2px]"
+            aria-label="Nehemiah Consults Limited — home"
+            className="whitespace-nowrap shrink-0 min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#19ACE2] rounded-[2px]"
           >
-            Elevonic
+            <BrandLogo variant="header" tone="dark" />
           </a>
 
           {/* Zone 2: Clean single-line navigation links */}
@@ -94,14 +95,14 @@ export function Header({ onOpenQuote }: HeaderProps) {
                   key={link.id}
                   href={link.href}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`group relative min-h-[44px] inline-flex items-center whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3BF4C] rounded-[2px] ${
+                  className={`group relative min-h-[44px] inline-flex items-center whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B329] rounded-[2px] ${
                     isActive ? 'text-white' : 'hover:text-white'
                   }`}
                 >
                   {link.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute left-0 right-0 bottom-2.5 h-[2px] bg-[#F3BF4C] transition-transform duration-200 origin-left ${
+                    className={`absolute left-0 right-0 bottom-2.5 h-[2px] bg-[#19ACE2] transition-transform duration-200 origin-left ${
                       isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`}
                   />
@@ -115,7 +116,7 @@ export function Header({ onOpenQuote }: HeaderProps) {
             <button
               type="button"
               onClick={() => onOpenQuote('General Elevator Inquiry')}
-              className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 text-[13px] font-semibold text-[#2C2830] bg-[#F3BF4C] hover:bg-[#E5AF36] rounded-[4px] whitespace-nowrap shrink-0 cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-5 text-[13px] font-semibold text-[#1F2340] bg-[#E4B329] hover:bg-[#CFA01B] rounded-[4px] whitespace-nowrap shrink-0 cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Request Quote
             </button>
@@ -126,7 +127,7 @@ export function Header({ onOpenQuote }: HeaderProps) {
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
               onClick={() => setMenuOpen((prev) => !prev)}
-              className="md:hidden inline-flex items-center justify-center w-11 h-11 text-white hover:bg-white/10 rounded-[4px] cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3BF4C]"
+              className="md:hidden inline-flex items-center justify-center w-11 h-11 text-white hover:bg-white/10 rounded-[4px] cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B329]"
             >
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -136,7 +137,7 @@ export function Header({ onOpenQuote }: HeaderProps) {
         {/* Mobile menu drawer */}
         <div
           id="mobile-nav-drawer"
-          className={`md:hidden overflow-y-auto overscroll-contain transition-[max-height,opacity] duration-200 ease-out bg-[#1F1C22] border-t border-white/10 ${
+          className={`md:hidden overflow-y-auto overscroll-contain transition-[max-height,opacity] duration-200 ease-out bg-[#16192F] border-t border-white/10 ${
             menuOpen ? 'max-h-[calc(100dvh-4rem)] opacity-100' : 'max-h-0 opacity-0 pointer-events-none'
           }`}
         >
@@ -149,12 +150,12 @@ export function Header({ onOpenQuote }: HeaderProps) {
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
                   className={`min-h-[46px] flex items-center justify-between text-sm font-medium border-b border-white/5 transition-colors ${
-                    isActive ? 'text-[#F3BF4C]' : 'text-white/90 hover:text-[#F3BF4C]'
+                    isActive ? 'text-[#E4B329]' : 'text-white/90 hover:text-[#E4B329]'
                   }`}
                 >
                   <span>{link.label}</span>
                   {isActive && (
-                    <span className="text-[11px] font-semibold text-[#F3BF4C]">
+                    <span className="text-[11px] font-semibold text-[#E4B329]">
                       Current
                     </span>
                   )}
@@ -167,7 +168,7 @@ export function Header({ onOpenQuote }: HeaderProps) {
                 setMenuOpen(false);
                 onOpenQuote('Mobile Quote Request');
               }}
-              className="mt-4 w-full min-h-[46px] px-4 text-sm font-semibold text-[#2C2830] bg-[#F3BF4C] hover:bg-[#E5AF36] rounded-[4px] cursor-pointer btn-tactile"
+              className="mt-4 w-full min-h-[46px] px-4 text-sm font-semibold text-[#1F2340] bg-[#E4B329] hover:bg-[#CFA01B] rounded-[4px] cursor-pointer btn-tactile"
             >
               Request Quote
             </button>

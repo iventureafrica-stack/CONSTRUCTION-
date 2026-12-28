@@ -11,11 +11,9 @@ const STOPS: JourneyStop[] = [
   { id: 'contact', label: 'Estimator' },
   { id: 'engineering-story', label: '3D Story' },
   { id: 'services', label: 'Services' },
-  { id: 'about', label: 'Profile' },
   { id: 'projects', label: 'Work' },
   { id: 'field-craft', label: 'Field Craft' },
   { id: 'team', label: 'Leadership' },
-  { id: 'briefings', label: 'Briefings' },
 ];
 
 export function JourneyBar() {
@@ -71,20 +69,20 @@ export function JourneyBar() {
       aria-label="Section journey controls"
       className="fixed safe-journey-pos left-1/2 -translate-x-1/2 z-30 max-w-[calc(100vw-1.5rem)]"
     >
-      <div className="flex items-center gap-1 sm:gap-2 px-1.5 sm:px-2 py-1 bg-[#1F1C22]/96 text-white border border-white/15 rounded-[6px] shadow-[0_14px_32px_-12px_rgba(0,0,0,0.55)]">
+      <div className="flex items-center gap-1 sm:gap-2 px-1.5 sm:px-2 py-1 bg-[#16192F]/96 text-white border border-white/15 rounded-[6px] shadow-[0_14px_32px_-12px_rgba(0,0,0,0.55)]">
         <button
           type="button"
           onClick={() => jumpTo(activeIdx - 1)}
           disabled={activeIdx === 0}
           aria-label="Previous section"
-          className="w-11 h-11 sm:w-9 sm:h-9 inline-flex items-center justify-center text-white/85 hover:text-[#F3BF4C] disabled:opacity-35 disabled:hover:text-white/85 rounded-[4px] cursor-pointer disabled:cursor-default btn-tactile"
+          className="w-11 h-11 sm:w-9 sm:h-9 inline-flex items-center justify-center text-white/85 hover:text-[#E4B329] disabled:opacity-35 disabled:hover:text-white/85 rounded-[4px] cursor-pointer disabled:cursor-default btn-tactile"
         >
           <ChevronLeft className="w-4 h-4" />
         </button>
 
         {/* Waypoint indicator + dots */}
         <div className="flex items-center gap-2 px-1.5 sm:px-2">
-          <span className="text-[11px] font-bold text-[#F3BF4C] tabular-nums shrink-0">
+          <span className="text-[11px] font-bold text-[#E4B329] tabular-nums shrink-0">
             0{activeIdx + 1}/0{STOPS.length}
           </span>
           <span className="text-xs font-semibold text-white whitespace-nowrap min-w-[72px] text-center sm:text-left">
@@ -100,7 +98,7 @@ export function JourneyBar() {
                 onClick={() => jumpTo(idx)}
                 className={`h-1.5 rounded-[1px] transition-all duration-200 cursor-pointer ${
                   idx === activeIdx
-                    ? 'w-5 bg-[#F3BF4C]'
+                    ? 'w-5 bg-[#E4B329]'
                     : 'w-2 bg-white/25 hover:bg-white/55'
                 }`}
               />
@@ -113,7 +111,7 @@ export function JourneyBar() {
           onClick={() => jumpTo(activeIdx + 1)}
           disabled={activeIdx === STOPS.length - 1}
           aria-label="Next section"
-          className="w-11 h-11 sm:w-9 sm:h-9 inline-flex items-center justify-center text-white/85 hover:text-[#F3BF4C] disabled:opacity-35 disabled:hover:text-white/85 rounded-[4px] cursor-pointer disabled:cursor-default btn-tactile"
+          className="w-11 h-11 sm:w-9 sm:h-9 inline-flex items-center justify-center text-white/85 hover:text-[#E4B329] disabled:opacity-35 disabled:hover:text-white/85 rounded-[4px] cursor-pointer disabled:cursor-default btn-tactile"
         >
           <ChevronRight className="w-4 h-4" />
         </button>

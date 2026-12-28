@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { ArrowUp, Check } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 interface FooterProps {
   onNotify: (text: string, tone?: 'success' | 'info') => void;
@@ -25,16 +26,17 @@ export function Footer({ onNotify }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#1F1C22] text-white pt-16 safe-pb-footer border-t border-white/10">
+    <footer className="bg-[#16192F] text-white pt-16 safe-pb-footer border-t border-white/10">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Brand summary */}
           <div className="lg:col-span-4">
             <a
               href="#top"
-              className="text-xl font-extrabold tracking-[0.16em] uppercase text-white inline-flex min-h-[44px] items-center"
+              aria-label="Nehemiah Consults Limited — back to top"
+              className="inline-flex min-h-[44px] items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#19ACE2] rounded-[2px]"
             >
-              Elevonic
+              <BrandLogo variant="footer" tone="dark" />
             </a>
             <p className="mt-3 text-sm leading-[1.65] text-white/65 max-w-sm">
               Passenger and freight elevator installation, structural steel hoistways, modernization, and preventive fleet maintenance.
@@ -43,21 +45,20 @@ export function Footer({ onNotify }: FooterProps) {
 
           {/* Quick links */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[#F3BF4C] mb-4">
+            <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[#E4B329] mb-4">
               Navigation
             </h3>
             <ul className="space-y-1 text-sm text-white/70">
               {[
                 { label: 'Estimate', href: '#contact' },
                 { label: 'Services', href: '#services' },
-                { label: 'About', href: '#about' },
                 { label: 'Work', href: '#projects' },
                 { label: 'Team', href: '#team' },
               ].map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="inline-flex items-center min-h-[44px] sm:min-h-[36px] hover:text-[#F3BF4C] transition-colors"
+                    className="inline-flex items-center min-h-[44px] sm:min-h-[36px] hover:text-[#E4B329] transition-colors"
                   >
                     {link.label}
                   </a>
@@ -68,7 +69,7 @@ export function Footer({ onNotify }: FooterProps) {
 
           {/* Contact */}
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[#F3BF4C] mb-4">
+            <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[#E4B329] mb-4">
               Direct Inquiries
             </h3>
             <div className="space-y-2 text-sm text-white/70 leading-relaxed">
@@ -76,7 +77,7 @@ export function Footer({ onNotify }: FooterProps) {
               <p>Use the shaft estimator or project inquiry form above to request drawings review or a site survey.</p>
               <a
                 href="#contact"
-                className="inline-flex items-center min-h-[44px] sm:min-h-[36px] text-xs font-semibold text-[#F3BF4C] hover:text-white transition-colors"
+                className="inline-flex items-center min-h-[44px] sm:min-h-[36px] text-xs font-semibold text-[#E4B329] hover:text-white transition-colors"
               >
                 Open Inquiry Form
               </a>
@@ -85,7 +86,7 @@ export function Footer({ onNotify }: FooterProps) {
 
           {/* Newsletter */}
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[#F3BF4C] mb-4">
+            <h3 className="text-xs font-bold uppercase tracking-[0.1em] text-[#E4B329] mb-4">
               Technical Briefings
             </h3>
             <p className="text-sm text-white/65 mb-4 leading-relaxed">
@@ -107,22 +108,22 @@ export function Footer({ onNotify }: FooterProps) {
                   if (status !== 'idle') setStatus('idle');
                 }}
                 placeholder="Email address"
-                className="flex-1 min-w-0 min-h-[48px] sm:min-h-[46px] px-3.5 text-base sm:text-sm bg-white/10 text-white placeholder:text-white/45 border border-white/15 focus:border-[#F3BF4C] focus:outline-none rounded-l-[4px]"
+                className="flex-1 min-w-0 min-h-[48px] sm:min-h-[46px] px-3.5 text-base sm:text-sm bg-white/10 text-white placeholder:text-white/45 border border-white/15 focus:border-[#E4B329] focus:outline-none rounded-l-[4px]"
               />
               <button
                 type="submit"
-                className="min-h-[48px] sm:min-h-[46px] px-5 text-xs font-bold bg-[#6B587C] hover:bg-[#F3BF4C] hover:text-[#2C2830] text-white cursor-pointer shrink-0 rounded-r-[4px] btn-tactile"
+                className="min-h-[48px] sm:min-h-[46px] px-5 text-xs font-bold bg-[#0E7AA6] hover:bg-[#E4B329] hover:text-[#1F2340] text-white cursor-pointer shrink-0 rounded-r-[4px] btn-tactile"
               >
                 Join
               </button>
             </form>
             {status === 'error' && (
-              <p className="mt-2 text-xs text-[#F3BF4C]" role="alert">
+              <p className="mt-2 text-xs text-[#E4B329]" role="alert">
                 Enter a valid email address.
               </p>
             )}
             {status === 'success' && (
-              <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#F3BF4C]">
+              <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#E4B329]">
                 <Check className="w-3.5 h-3.5" /> Subscribed.
               </p>
             )}
@@ -131,14 +132,14 @@ export function Footer({ onNotify }: FooterProps) {
 
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-white/55">
-            © {new Date().getFullYear()} Elevonic Vertical Engineering. All rights reserved.
+            © {new Date().getFullYear()} Nehemiah Consults Limited. All rights reserved.
           </p>
 
           <button
             type="button"
             onClick={scrollToTop}
             aria-label="Scroll back to top"
-            className="w-11 h-11 inline-flex items-center justify-center bg-[#F3BF4C] hover:bg-[#E5AF36] text-[#2C2830] rounded-[4px] cursor-pointer btn-tactile"
+            className="w-11 h-11 inline-flex items-center justify-center bg-[#E4B329] hover:bg-[#CFA01B] text-[#1F2340] rounded-[4px] cursor-pointer btn-tactile"
           >
             <ArrowUp className="w-4 h-4" />
           </button>

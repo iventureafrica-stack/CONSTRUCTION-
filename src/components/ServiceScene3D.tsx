@@ -58,8 +58,8 @@ export function ServiceScene3D({ mode }: ServiceScene3DProps) {
     let bundle: ReturnType<typeof createStudioRenderer> | null = null;
     try {
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x19171e);
-      scene.fog = new THREE.FogExp2(0x19171e, 0.03);
+      scene.background = new THREE.Color(0x14182c);
+      scene.fog = new THREE.FogExp2(0x14182c, 0.03);
 
       bundle = createStudioRenderer(container, scene);
       const { renderer, isSoftwareGl, isMobile, maxAnisotropy } = bundle;
@@ -72,7 +72,7 @@ export function ServiceScene3D({ mode }: ServiceScene3DProps) {
         100
       );
 
-      scene.add(new THREE.HemisphereLight(0xb2c0d8, 0x262129, 0.78));
+      scene.add(new THREE.HemisphereLight(0xb2c0d8, 0x1d223f, 0.78));
       const key = new THREE.DirectionalLight(0xffe6bf, 2.2);
       key.position.set(10, 16, 12);
       scene.add(key);
@@ -80,7 +80,7 @@ export function ServiceScene3D({ mode }: ServiceScene3DProps) {
       rim.position.set(-8, 10, -8);
       scene.add(rim);
 
-      const grid = new THREE.GridHelper(24, 24, 0xf3bf4c, 0x35323d);
+      const grid = new THREE.GridHelper(24, 24, 0xe4b329, 0x283052);
       grid.position.y = -1.55;
       (grid.material as THREE.Material).transparent = true;
       (grid.material as THREE.Material).opacity = 0.22;
@@ -246,11 +246,11 @@ export function ServiceScene3D({ mode }: ServiceScene3DProps) {
   if (!webglOk) return null;
 
   return (
-    <div className="relative w-full h-full bg-[#19171E] flex flex-col">
+    <div className="relative w-full h-full bg-[#14182C] flex flex-col">
       <div className="relative flex-1 min-h-[240px]">
         <div ref={mountRef} className="w-full h-full" />
-        <div className="absolute top-3 left-3 bg-[#141217]/90 border border-white/15 px-3 py-1.5 rounded-[3px] max-w-[calc(100%-1.5rem)]">
-          <p className="text-[11px] font-bold text-[#F3BF4C] leading-tight">
+        <div className="absolute top-3 left-3 bg-[#0E1122]/90 border border-white/15 px-3 py-1.5 rounded-[3px] max-w-[calc(100%-1.5rem)]">
+          <p className="text-[11px] font-bold text-[#E4B329] leading-tight">
             {MODE_LABELS[mode].title}
           </p>
           <p className="text-[10px] text-white/70 mt-0.5 leading-snug">
@@ -260,7 +260,7 @@ export function ServiceScene3D({ mode }: ServiceScene3DProps) {
       </div>
 
       {mode === 'modernization' && (
-        <div className="px-4 py-2.5 bg-[#1D1A22] border-t border-white/10 flex items-center gap-3 text-[11px] text-white">
+        <div className="px-4 py-2.5 bg-[#1B1F38] border-t border-white/10 flex items-center gap-3 text-[11px] text-white">
           <span className="font-semibold text-white/60 shrink-0">Legacy</span>
           <input
             type="range"
@@ -272,7 +272,7 @@ export function ServiceScene3D({ mode }: ServiceScene3DProps) {
             aria-label="Modernization before and after reveal slider"
             className="flex-1 elevonic-range cursor-pointer"
           />
-          <span className="font-semibold text-[#F3BF4C] shrink-0">Modernized</span>
+          <span className="font-semibold text-[#E4B329] shrink-0">Modernized</span>
         </div>
       )}
     </div>

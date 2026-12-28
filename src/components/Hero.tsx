@@ -4,6 +4,7 @@ import { HERO_SLIDES } from '../data/siteData';
 import { isWebGLAvailable } from '../three/textures';
 import { HERO_PHASES } from './HeroScene3D';
 import { ElevatorLoader } from './ElevatorLoader';
+import { BrandLogo } from './BrandLogo';
 
 const LazyHeroScene3D = lazy(() =>
   import('./HeroScene3D').then((m) => ({ default: m.HeroScene3D }))
@@ -113,7 +114,7 @@ export function Hero({ onOpenQuote }: HeroProps) {
       id="top"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative w-full min-h-[calc(100svh-4rem)] sm:min-h-[600px] lg:min-h-[680px] flex flex-col justify-between bg-[#141217] overflow-hidden"
+      className="relative w-full min-h-[calc(100svh-4rem)] sm:min-h-[600px] lg:min-h-[680px] flex flex-col justify-between bg-[#0E1122] overflow-hidden"
     >
       {/* Background: Interactive 3D Elevator Shaft OR Photographic Slideshow Fallback */}
       <div className="absolute inset-0 overflow-hidden">
@@ -183,22 +184,24 @@ export function Hero({ onOpenQuote }: HeroProps) {
           aria-hidden="true"
           className={`absolute inset-0 z-[3] pointer-events-none ${
             show3DScene
-              ? 'bg-gradient-to-r from-[#141217]/92 via-[#141217]/56 to-transparent'
-              : 'bg-gradient-to-r from-[#1F1C22]/90 via-[#1F1C22]/58 to-[#1F1C22]/35'
+              ? 'bg-gradient-to-r from-[#0E1122]/94 via-[#16192F]/68 to-transparent'
+              : 'bg-gradient-to-r from-[#0E1122]/92 via-[#16192F]/66 to-[#1F2340]/34'
           }`}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-28 z-[3] bg-gradient-to-t from-[#141217]/80 to-transparent pointer-events-none"
+          className="absolute inset-x-0 bottom-0 h-28 z-[3] bg-gradient-to-t from-[#0E1122]/85 to-transparent pointer-events-none"
         />
       </div>
 
-      {/* Masked editorial typography sequence */}
+      {/* Transparent logo lockup + masked editorial typography sequence */}
       <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-20 pb-12 lg:pt-28 lg:pb-16 flex-1 flex items-center pointer-events-none">
         <div className="max-w-xl pointer-events-auto">
-          <div className="mask-line mb-4">
-            <p className="hero-seq-1 text-xs font-semibold tracking-[0.14em] uppercase text-[#F3BF4C]">
-              Elevonic · Elevator Engineering &amp; Shaft Construction
+          <BrandLogo variant="hero" tone="dark" className="mb-5" />
+
+          <div className="mask-line mb-3">
+            <p className="hero-seq-1 text-xs font-semibold tracking-[0.14em] uppercase text-[#19ACE2]">
+              Elevator Engineering &amp; Shaft Construction
             </p>
           </div>
 
@@ -229,7 +232,7 @@ export function Hero({ onOpenQuote }: HeroProps) {
             <button
               type="button"
               onClick={() => onOpenQuote('New Site Survey & Shaft Assessment')}
-              className="btn-amber-sweep inline-flex items-center gap-2.5 min-h-[48px] px-7 text-sm font-semibold text-[#1F1C22] bg-[#F3BF4C] hover:bg-[#E5AF36] rounded-[4px] whitespace-nowrap shrink-0 cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="btn-amber-sweep inline-flex items-center gap-2.5 min-h-[48px] px-7 text-sm font-semibold text-[#16192F] bg-[#E4B329] hover:bg-[#CFA01B] rounded-[4px] whitespace-nowrap shrink-0 cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               Book a Shaft Survey
               <ArrowRight className="w-4 h-4" />
@@ -237,7 +240,7 @@ export function Hero({ onOpenQuote }: HeroProps) {
 
             <a
               href="#contact"
-              className="inline-flex items-center min-h-[48px] px-5 text-sm font-semibold text-white bg-[#1F1C22]/70 border border-white/30 hover:border-[#F3BF4C] hover:text-[#F3BF4C] rounded-[4px] whitespace-nowrap shrink-0 btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3BF4C]"
+              className="inline-flex items-center min-h-[48px] px-5 text-sm font-semibold text-white bg-[#16192F]/75 border border-[#19ACE2]/45 hover:border-[#19ACE2] hover:text-[#19ACE2] rounded-[4px] whitespace-nowrap shrink-0 btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#19ACE2]"
             >
               Launch 3D Estimator
             </a>
@@ -246,12 +249,12 @@ export function Hero({ onOpenQuote }: HeroProps) {
       </div>
 
       {/* Bottom control rail (solid translucent charcoal, NO backdrop-filter over WebGL) */}
-      <div className="relative z-10 border-t border-white/15 bg-[#141217]/92">
+      <div className="relative z-10 border-t border-white/15 bg-[#0E1122]/92">
         {!show3DScene && !reducedMotion && (
           <div className="absolute top-0 left-0 right-0 h-[2px] bg-white/10 overflow-hidden pointer-events-none">
             <div
               key={`progress-${activeIndex}`}
-              className={`h-full bg-[#F3BF4C] hero-progress-bar ${
+              className={`h-full bg-[#E4B329] hero-progress-bar ${
                 effectivelyPaused ? 'kb-paused' : ''
               }`}
             />
@@ -261,7 +264,7 @@ export function Hero({ onOpenQuote }: HeroProps) {
         <div className="max-w-7xl mx-auto px-5 sm:px-8 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {show3DScene ? (
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/85 min-w-0">
-              <span className="font-bold text-[#F3BF4C] tabular-nums">
+              <span className="font-bold text-[#E4B329] tabular-nums">
                 {currentPhase.timeRange}
               </span>
               <span aria-hidden="true" className="text-white/30">·</span>
@@ -276,7 +279,7 @@ export function Hero({ onOpenQuote }: HeroProps) {
               key={currentSlide.id}
               className="panel-enter flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-white/85 min-w-0"
             >
-              <span className="font-semibold text-[#F3BF4C] tabular-nums">
+              <span className="font-semibold text-[#E4B329] tabular-nums">
                 0{activeIndex + 1} / 0{HERO_SLIDES.length}
               </span>
               <span aria-hidden="true" className="text-white/35">·</span>
@@ -291,7 +294,7 @@ export function Hero({ onOpenQuote }: HeroProps) {
               <button
                 type="button"
                 onClick={() => setUse3D((v) => !v)}
-                className="min-h-[44px] sm:min-h-[38px] px-3.5 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold text-white/85 hover:text-[#F3BF4C] bg-white/8 hover:bg-white/14 border border-white/15 rounded-[4px] whitespace-nowrap shrink-0 cursor-pointer btn-tactile"
+                className="min-h-[44px] sm:min-h-[38px] px-3.5 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold text-white/85 hover:text-[#E4B329] bg-white/8 hover:bg-white/14 border border-white/15 rounded-[4px] whitespace-nowrap shrink-0 cursor-pointer btn-tactile"
               >
                 {show3DScene ? <ImageIcon className="w-3.5 h-3.5" /> : <Box className="w-3.5 h-3.5" />}
                 {show3DScene ? 'Site Photos' : '3D Shaft'}
@@ -302,7 +305,7 @@ export function Hero({ onOpenQuote }: HeroProps) {
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? 'Resume animation' : 'Pause animation'}
-              className="w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center text-white/80 hover:text-[#F3BF4C] hover:bg-white/10 rounded-[4px] cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3BF4C]"
+              className="w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center text-white/80 hover:text-[#E4B329] hover:bg-white/10 rounded-[4px] cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B329]"
             >
               {paused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
             </button>
@@ -313,7 +316,7 @@ export function Hero({ onOpenQuote }: HeroProps) {
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous featured site photo"
-                  className="w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center text-white/80 hover:text-[#F3BF4C] hover:bg-white/10 rounded-[4px] cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3BF4C]"
+                  className="w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center text-white/80 hover:text-[#E4B329] hover:bg-white/10 rounded-[4px] cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B329]"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -321,7 +324,7 @@ export function Hero({ onOpenQuote }: HeroProps) {
                   type="button"
                   onClick={handleNext}
                   aria-label="Next featured site photo"
-                  className="w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center text-white/80 hover:text-[#F3BF4C] hover:bg-white/10 rounded-[4px] cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3BF4C]"
+                  className="w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center text-white/80 hover:text-[#E4B329] hover:bg-white/10 rounded-[4px] cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B329]"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>

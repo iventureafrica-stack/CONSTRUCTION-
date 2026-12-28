@@ -138,8 +138,8 @@ export function ScrollEngineeringStory() {
     let bundle: ReturnType<typeof createStudioRenderer> | null = null;
     try {
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x18161c);
-      scene.fog = new THREE.FogExp2(0x18161c, 0.032);
+      scene.background = new THREE.Color(0x13172b);
+      scene.fog = new THREE.FogExp2(0x13172b, 0.032);
 
       bundle = createStudioRenderer(container, scene);
       const { renderer, isSoftwareGl, isMobile, maxAnisotropy } = bundle;
@@ -152,7 +152,7 @@ export function ScrollEngineeringStory() {
         120
       );
 
-      const hemi = new THREE.HemisphereLight(0xb2c0d8, 0x262129, 0.75);
+      const hemi = new THREE.HemisphereLight(0xb2c0d8, 0x1d223f, 0.75);
       scene.add(hemi);
 
       const key = new THREE.DirectionalLight(0xffe6bf, 2.2);
@@ -174,7 +174,7 @@ export function ScrollEngineeringStory() {
       rim.position.set(-9, 10, -8);
       scene.add(rim);
 
-      const grid = new THREE.GridHelper(28, 28, 0xf3bf4c, 0x35323d);
+      const grid = new THREE.GridHelper(28, 28, 0xe4b329, 0x283052);
       grid.position.y = -1.6;
       (grid.material as THREE.Material).transparent = true;
       (grid.material as THREE.Material).opacity = 0.25;
@@ -335,13 +335,13 @@ export function ScrollEngineeringStory() {
     <section
       ref={sectionRef}
       id="engineering-story"
-      className="relative bg-[#18161C] text-white border-y border-white/10"
+      className="relative bg-[#13172B] text-white border-y border-white/10"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-20 lg:py-24">
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-white/10">
             <div>
-              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#F3BF4C] mb-2.5 flex items-center gap-2">
+              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#E4B329] mb-2.5 flex items-center gap-2">
                 <Layers className="w-3.5 h-3.5" />
                 Scroll-Driven Engineering Sequence
               </p>
@@ -361,7 +361,7 @@ export function ScrollEngineeringStory() {
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Sticky 3D viewport (7 cols — golden ratio major) */}
           <div className="lg:col-span-7 lg:sticky lg:top-20">
-            <div className="relative aspect-[16/11] sm:aspect-[16/10] lg:aspect-[5/4] w-full rounded-[4px] overflow-hidden border border-white/12 bg-[#141217]">
+            <div className="relative aspect-[16/11] sm:aspect-[16/10] lg:aspect-[5/4] w-full rounded-[4px] overflow-hidden border border-white/12 bg-[#0E1122]">
               {webglOk ? (
                 <div ref={canvasMountRef} className="w-full h-full" />
               ) : (
@@ -376,8 +376,8 @@ export function ScrollEngineeringStory() {
               )}
 
               {/* Minimal top-left phase readout (no side clutter, no backdrop-filter over WebGL) */}
-              <div className="absolute top-3.5 left-3.5 bg-[#141217]/90 border border-white/15 px-3.5 py-2 rounded-[4px]">
-                <p className="text-[11px] font-bold tracking-[0.1em] text-[#F3BF4C] tabular-nums">
+              <div className="absolute top-3.5 left-3.5 bg-[#0E1122]/90 border border-white/15 px-3.5 py-2 rounded-[4px]">
+                <p className="text-[11px] font-bold tracking-[0.1em] text-[#E4B329] tabular-nums">
                   {STORY_STAGES[activeStage].code} · {Math.round(scrollPct * 100)}%
                 </p>
                 <p className="text-xs font-semibold text-white mt-0.5">
@@ -386,7 +386,7 @@ export function ScrollEngineeringStory() {
               </div>
 
               {/* Clean bottom progress rail */}
-              <div className="absolute bottom-0 left-0 right-0 bg-[#141217]/92 border-t border-white/10 px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-2">
+              <div className="absolute bottom-0 left-0 right-0 bg-[#0E1122]/92 border-t border-white/10 px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   {STORY_STAGES.map((st, idx) => (
                     <button
@@ -395,7 +395,7 @@ export function ScrollEngineeringStory() {
                       onClick={() => jumpToStage(idx)}
                       className={`min-h-[42px] min-w-[40px] sm:min-h-[32px] sm:min-w-[34px] px-2.5 text-xs sm:text-[11px] font-semibold rounded-[3px] cursor-pointer transition-colors ${
                         activeStage === idx
-                          ? 'bg-[#F3BF4C] text-[#1F1C22]'
+                          ? 'bg-[#E4B329] text-[#16192F]'
                           : 'bg-white/10 text-white/75 hover:text-white'
                       }`}
                     >
@@ -407,7 +407,7 @@ export function ScrollEngineeringStory() {
                   type="button"
                   onClick={() => jumpToStage(0)}
                   aria-label="Replay engineering sequence from start"
-                  className="min-h-[42px] min-w-[42px] sm:min-h-[32px] sm:min-w-0 px-2.5 inline-flex items-center justify-center gap-1.5 text-xs sm:text-[11px] font-semibold text-white/75 hover:text-[#F3BF4C] cursor-pointer"
+                  className="min-h-[42px] min-w-[42px] sm:min-h-[32px] sm:min-w-0 px-2.5 inline-flex items-center justify-center gap-1.5 text-xs sm:text-[11px] font-semibold text-white/75 hover:text-[#E4B329] cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
                   <span className="hidden sm:inline">Top</span>
@@ -429,8 +429,8 @@ export function ScrollEngineeringStory() {
                   onClick={() => jumpToStage(idx)}
                   className={`p-6 sm:p-7 rounded-[4px] border transition-colors duration-300 cursor-pointer ${
                     isCurrent
-                      ? 'bg-[#242129] border-[#F3BF4C]/70'
-                      : 'bg-[#1D1B22] border-white/10 hover:border-white/25'
+                      ? 'bg-[#1E2340] border-[#E4B329]/70'
+                      : 'bg-[#1B1F38] border-white/10 hover:border-white/25'
                   }`}
                 >
                   <div className="mb-4 rounded-[3px] overflow-hidden border border-white/10">
@@ -444,7 +444,7 @@ export function ScrollEngineeringStory() {
                       className="aspect-[16/7] w-full"
                     />
                   </div>
-                  <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#F3BF4C] tabular-nums">
+                  <p className="text-[11px] font-bold tracking-[0.12em] uppercase text-[#E4B329] tabular-nums">
                     {stage.code}
                   </p>
                   <h3 className="mt-2 text-xl sm:text-2xl font-bold text-white tracking-[-0.015em]">
@@ -456,7 +456,7 @@ export function ScrollEngineeringStory() {
                   <ul className="mt-5 pt-4 border-t border-white/10 space-y-2 text-xs sm:text-sm text-white/80">
                     {stage.details.map((d) => (
                       <li key={d} className="flex items-start gap-2.5">
-                        <span className="w-1.5 h-1.5 rounded-[1px] bg-[#F3BF4C] shrink-0 mt-2" />
+                        <span className="w-1.5 h-1.5 rounded-[1px] bg-[#E4B329] shrink-0 mt-2" />
                         <span>{d}</span>
                       </li>
                     ))}

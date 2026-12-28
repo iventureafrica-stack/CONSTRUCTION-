@@ -149,7 +149,7 @@ export function buildElevatorShaftAssembly(
   });
 
   const amberAccentMat = new THREE.MeshStandardMaterial({
-    color: 0xf3bf4c,
+    color: 0xe4b329,
     roughness: 0.3,
     metalness: 0.65,
     emissive: 0x6e4f12,
@@ -192,7 +192,7 @@ export function buildElevatorShaftAssembly(
   });
 
   const wireframeLineMat = new THREE.LineBasicMaterial({
-    color: 0xf3bf4c,
+    color: 0x19ace2,
     transparent: true,
     opacity: 0.0,
   });
@@ -204,14 +204,14 @@ export function buildElevatorShaftAssembly(
   });
 
   const laserLineMat = new THREE.LineBasicMaterial({
-    color: 0xf3bf4c,
+    color: 0x19ace2,
     transparent: true,
     opacity: 0.0,
   });
 
   const inspectionPinMat = new THREE.MeshStandardMaterial({
-    color: 0xf3bf4c,
-    emissive: 0xf3bf4c,
+    color: 0xe4b329,
+    emissive: 0xe4b329,
     emissiveIntensity: 0.9,
     roughness: 0.25,
     metalness: 0.3,

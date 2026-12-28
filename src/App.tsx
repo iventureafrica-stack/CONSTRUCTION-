@@ -1,22 +1,19 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp, Trash2 } from 'lucide-react';
-import { InsightItem, ProjectItem, ServiceItem } from './data/siteData';
+import { ProjectItem, ServiceItem } from './data/siteData';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Services } from './components/Services';
-import { AboutSection } from './components/AboutSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { FieldCraftBand } from './components/FieldCraftBand';
 import { CalloutStatsBand } from './components/CalloutStatsBand';
 import { TeamSection } from './components/TeamSection';
-import { InsightsSection } from './components/InsightsSection';
 import {
   ContactEstimatorSection,
   SavedInquiry,
 } from './components/ContactEstimatorSection';
 import { Footer } from './components/Footer';
 import {
-  InsightModal,
   ProjectModal,
   QuoteModal,
   ServiceModal,
@@ -36,7 +33,6 @@ const STORAGE_KEY = 'elevonic_inquiries_v1';
 export default function App() {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [selectedInsight, setSelectedInsight] = useState<InsightItem | null>(null);
   const [quoteContext, setQuoteContext] = useState<string | null>(null);
   const [inquiries, setInquiries] = useState<SavedInquiry[]>([]);
   const [showInquiries, setShowInquiries] = useState(false);
@@ -45,7 +41,7 @@ export default function App() {
   const toastTimerRef = useRef<number | null>(null);
 
   const hasOpenModal = Boolean(
-    selectedService || selectedProject || selectedInsight || quoteContext !== null
+    selectedService || selectedProject || quoteContext !== null
   );
 
   const notify = useCallback((text: string, tone: 'success' | 'info' = 'success') => {
@@ -112,7 +108,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-[#1F1C22]">
+    <div className="min-h-[100dvh] flex flex-col bg-[#16192F]">
       <Header onOpenQuote={(ctx) => setQuoteContext(ctx || 'General Elevator Inquiry')} />
 
       {/* Thin Gold spatial journey progress rail beneath sticky header */}
@@ -121,14 +117,14 @@ export default function App() {
         className="fixed safe-progress-top left-0 right-0 z-40 h-[2px] bg-transparent pointer-events-none"
       >
         <div
-          className="h-full bg-[#F3BF4C] origin-left"
+          className="h-full bg-[#E4B329] origin-left"
           style={{ transform: `scaleX(${scrollProgress})` }}
         />
       </div>
 
       {/* Main spatial canvas smoothly recedes when zooming into a detail modal */}
       <div
-        className={`canvas-stage flex-1 flex flex-col bg-[#FAF9FB] text-[#2C2830] ${
+        className={`canvas-stage flex-1 flex flex-col bg-[#F6F8FC] text-[#1F2340] ${
           hasOpenModal ? 'canvas-stage-receded' : ''
         }`}
       >
@@ -141,19 +137,19 @@ export default function App() {
           />
 
           {inquiries.length > 0 && (
-            <section className="bg-white border-y border-[#E3DEE8]" aria-label="Saved inquiries">
+            <section className="bg-white border-y border-[#DCE2EE]" aria-label="Saved inquiries">
               <div className="max-w-7xl mx-auto px-5 sm:px-8">
                 <button
                   type="button"
                   aria-expanded={showInquiries}
                   onClick={() => setShowInquiries((prev) => !prev)}
-                  className="w-full min-h-[52px] py-3 flex items-center justify-between gap-4 text-xs sm:text-sm text-[#2C2830] cursor-pointer"
+                  className="w-full min-h-[52px] py-3 flex items-center justify-between gap-4 text-xs sm:text-sm text-[#1F2340] cursor-pointer"
                 >
                   <span className="font-semibold">
                     Saved Inquiries{' '}
-                    <span className="text-[#6B587C] tabular-nums">({inquiries.length})</span>
+                    <span className="text-[#0E7AA6] tabular-nums">({inquiries.length})</span>
                   </span>
-                  <span className="inline-flex items-center gap-2 text-xs font-medium text-[#5A5461]">
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-[#4A5168]">
                     <span>{showInquiries ? 'Hide list' : 'View list'}</span>
                     {showInquiries ? (
                       <ChevronUp className="w-4 h-4" />
@@ -165,9 +161,9 @@ export default function App() {
 
                 {showInquiries && (
                   <div className="pb-6 panel-enter overflow-x-auto no-scrollbar">
-                    <table className="w-full text-left border-t border-[#E3DEE8] text-xs sm:text-sm min-w-[600px]">
+                    <table className="w-full text-left border-t border-[#DCE2EE] text-xs sm:text-sm min-w-[600px]">
                       <thead>
-                        <tr className="border-b border-[#E3DEE8] text-[#6E6775]">
+                        <tr className="border-b border-[#DCE2EE] text-[#5F6882]">
                           <th className="py-3 pr-4 font-semibold">Reference</th>
                           <th className="py-3 pr-4 font-semibold">Scope</th>
                           <th className="py-3 pr-4 font-semibold">Stops</th>
@@ -175,17 +171,17 @@ export default function App() {
                           <th className="py-3 text-right font-semibold">Action</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#E3DEE8]">
+                      <tbody className="divide-y divide-[#DCE2EE]">
                         {inquiries.map((inq) => (
                           <tr key={inq.id}>
-                            <td className="py-3 pr-4 font-semibold text-[#6B587C] tabular-nums">
+                            <td className="py-3 pr-4 font-semibold text-[#0E7AA6] tabular-nums">
                               {inq.id}
                             </td>
-                            <td className="py-3 pr-4 text-[#2C2830]">{inq.buildingType}</td>
-                            <td className="py-3 pr-4 text-[#5A5461] tabular-nums">
+                            <td className="py-3 pr-4 text-[#1F2340]">{inq.buildingType}</td>
+                            <td className="py-3 pr-4 text-[#4A5168] tabular-nums">
                               {inq.floors} floors
                             </td>
-                            <td className="py-3 pr-4 text-[#5A5461] tabular-nums">
+                            <td className="py-3 pr-4 text-[#4A5168] tabular-nums">
                               {inq.createdAt}
                             </td>
                             <td className="py-3 text-right">
@@ -193,7 +189,7 @@ export default function App() {
                                 type="button"
                                 onClick={() => handleDeleteInquiry(inq.id)}
                                 aria-label={`Remove inquiry ${inq.id}`}
-                                className="inline-flex items-center justify-center w-9 h-9 text-[#7D7588] hover:text-[#A52E46] rounded-[4px] cursor-pointer btn-tactile"
+                                className="inline-flex items-center justify-center w-9 h-9 text-[#717A94] hover:text-[#A52E46] rounded-[4px] cursor-pointer btn-tactile"
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -210,7 +206,7 @@ export default function App() {
 
           <Suspense
             fallback={
-              <div className="bg-[#18161C] py-20">
+              <div className="bg-[#13172B] py-20">
                 <ElevatorLoader floor="02" label="Loading Engineering Sequence" />
               </div>
             }
@@ -222,12 +218,10 @@ export default function App() {
             onSelectService={setSelectedService}
             onOpenQuote={(ctx) => setQuoteContext(ctx || 'Service Inquiry')}
           />
-          <AboutSection onOpenQuote={(ctx) => setQuoteContext(ctx || 'Engineering Consultation')} />
           <ProjectsSection onSelectProject={setSelectedProject} />
           <FieldCraftBand />
           <CalloutStatsBand onOpenQuote={(ctx) => setQuoteContext(ctx || 'Project Consultation')} />
           <TeamSection />
-          <InsightsSection onSelectInsight={setSelectedInsight} />
         </main>
 
         <Footer onNotify={notify} />
@@ -251,13 +245,6 @@ export default function App() {
           project={selectedProject}
           onClose={() => setSelectedProject(null)}
           onRequestQuote={(ctx) => setQuoteContext(ctx)}
-        />
-      )}
-
-      {selectedInsight && (
-        <InsightModal
-          insight={selectedInsight}
-          onClose={() => setSelectedInsight(null)}
         />
       )}
 

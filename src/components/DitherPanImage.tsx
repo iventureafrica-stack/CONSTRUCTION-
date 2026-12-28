@@ -82,11 +82,11 @@ export function DitherPanImage({
   return (
     <div
       ref={wrapperRef}
-      className={`dither-frame relative overflow-hidden bg-[#1F1C22] ${className}`}
+      className={`dither-frame relative overflow-hidden bg-[#16192F] ${className}`}
     >
       {failed ? (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-4 text-center bg-gradient-to-br from-[#2C2830] to-[#1F1C22] text-white/75">
-          <Building2 className="w-6 h-6 text-[#F3BF4C]" />
+        <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-4 text-center bg-gradient-to-br from-[#1F2340] to-[#16192F] text-white/75">
+          <Building2 className="w-6 h-6 text-[#E4B329]" />
           <span className="text-xs font-medium">{fallbackTitle || alt}</span>
         </div>
       ) : (

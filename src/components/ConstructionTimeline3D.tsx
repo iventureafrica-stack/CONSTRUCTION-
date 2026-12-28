@@ -79,7 +79,7 @@ export function ConstructionTimeline3D() {
     let bundle: ReturnType<typeof createStudioRenderer> | null = null;
     try {
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x1b1820);
+      scene.background = new THREE.Color(0x151a30);
       bundle = createStudioRenderer(container, scene);
       const { renderer, isSoftwareGl, isMobile, maxAnisotropy } = bundle;
       const textures = createProceduralTextures(maxAnisotropy);
@@ -91,7 +91,7 @@ export function ConstructionTimeline3D() {
         100
       );
 
-      scene.add(new THREE.HemisphereLight(0xb2c0d8, 0x262129, 0.8));
+      scene.add(new THREE.HemisphereLight(0xb2c0d8, 0x1d223f, 0.8));
       const key = new THREE.DirectionalLight(0xffe6bf, 2.1);
       key.position.set(10, 16, 12);
       scene.add(key);
@@ -209,9 +209,9 @@ export function ConstructionTimeline3D() {
   }, []);
 
   return (
-    <div className="mt-12 bg-[#1B1820] border border-[#34303B] rounded-[4px] overflow-hidden">
-      <div className="px-5 py-3.5 bg-[#24202B] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#F3BF4C]">
+    <div className="mt-12 bg-[#151A30] border border-[#2E3459] rounded-[4px] overflow-hidden">
+      <div className="px-5 py-3.5 bg-[#1E2340] border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#E4B329]">
           5-Stage Delivery Sequence
         </p>
         <p className="text-[11px] font-semibold text-white/70 tabular-nums">
@@ -230,13 +230,13 @@ export function ConstructionTimeline3D() {
                 type="button"
                 onClick={() => setActiveIdx(idx)}
                 className={`w-full text-left px-5 py-4 flex items-start gap-4 transition-colors cursor-pointer ${
-                  isSelected ? 'bg-[#2B2634]' : 'hover:bg-white/5'
+                  isSelected ? 'bg-[#252A4A]' : 'hover:bg-white/5'
                 }`}
               >
                 <span
                   className={`text-xs font-bold tabular-nums mt-0.5 px-2 py-0.5 rounded-[2px] shrink-0 ${
                     isSelected
-                      ? 'bg-[#F3BF4C] text-[#1F1C22]'
+                      ? 'bg-[#E4B329] text-[#16192F]'
                       : 'bg-white/10 text-white/65'
                   }`}
                 >
@@ -260,12 +260,12 @@ export function ConstructionTimeline3D() {
         </div>
 
         {/* Live 3D miniature shaft (5 cols) */}
-        <div className="lg:col-span-5 min-h-[260px] lg:min-h-[340px] border-t lg:border-t-0 lg:border-l border-white/10 bg-[#1B1820]">
+        <div className="lg:col-span-5 min-h-[260px] lg:min-h-[340px] border-t lg:border-t-0 lg:border-l border-white/10 bg-[#151A30]">
           {webglOk ? (
             <div ref={mountRef} className="w-full h-full min-h-[260px]" />
           ) : (
             <div className="w-full h-full min-h-[240px] flex items-center justify-center p-6 text-center text-xs text-white/65">
-              Conceptual 3D view requires WebGL. Select any stage on the left to review Elevonic delivery milestones.
+              Conceptual 3D view requires WebGL. Select any stage on the left to review Nehemiah Consults Limited delivery milestones.
             </div>
           )}
         </div>

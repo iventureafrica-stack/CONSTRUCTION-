@@ -370,16 +370,16 @@ export function createProceduralTextures(maxAnisotropy: number): ProceduralTextu
     lastDir = dir;
 
     const ctx = floorDisplayCtx;
-    ctx.fillStyle = '#0e0d11';
+    ctx.fillStyle = '#0E1122';
     ctx.fillRect(0, 0, 256, 128);
 
     // Subtle bezel line
-    ctx.strokeStyle = 'rgba(243, 191, 76, 0.35)';
+    ctx.strokeStyle = 'rgba(25, 172, 226, 0.5)';
     ctx.lineWidth = 4;
     ctx.strokeRect(4, 4, 248, 120);
 
     // Direction arrow
-    ctx.fillStyle = dir === 'idle' ? 'rgba(243,191,76,0.28)' : '#F3BF4C';
+    ctx.fillStyle = dir === 'idle' ? 'rgba(228,179,41,0.28)' : '#E4B329';
     ctx.beginPath();
     if (dir === 'down') {
       ctx.moveTo(42, 46);
@@ -394,7 +394,7 @@ export function createProceduralTextures(maxAnisotropy: number): ProceduralTextu
     ctx.fill();
 
     // Floor digits
-    ctx.fillStyle = '#F3BF4C';
+    ctx.fillStyle = '#E4B329';
     ctx.font = '700 68px Montserrat, system-ui, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';

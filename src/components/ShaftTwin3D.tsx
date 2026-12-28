@@ -99,8 +99,8 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
     let bundle: ReturnType<typeof createStudioRenderer> | null = null;
     try {
       const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x16141a);
-      scene.fog = new THREE.FogExp2(0x16141a, 0.022);
+      scene.background = new THREE.Color(0x111528);
+      scene.fog = new THREE.FogExp2(0x111528, 0.022);
 
       bundle = createStudioRenderer(container, scene);
       const { renderer, isSoftwareGl, isMobile, maxAnisotropy } = bundle;
@@ -128,7 +128,7 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
       renderer.domElement.style.touchAction = coarseInit ? 'pan-y' : 'none';
 
       // Studio lighting rig
-      const hemi = new THREE.HemisphereLight(0xb8c6df, 0x262129, 0.8);
+      const hemi = new THREE.HemisphereLight(0xb8c6df, 0x1d223f, 0.8);
       scene.add(hemi);
 
       const key = new THREE.DirectionalLight(0xffe7c2, 2.2);
@@ -151,7 +151,7 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
       rim.position.set(-10, 12, -10);
       scene.add(rim);
 
-      const grid = new THREE.GridHelper(32, 32, 0xf3bf4c, 0x35323c);
+      const grid = new THREE.GridHelper(32, 32, 0xe4b329, 0x283052);
       grid.position.y = -0.02;
       (grid.material as THREE.Material).transparent = true;
       (grid.material as THREE.Material).opacity = 0.24;
@@ -378,11 +378,11 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
   }, [resetTick]);
 
   return (
-    <div className="bg-[#16141A] border border-[#34303B] rounded-[4px] overflow-hidden flex flex-col">
+    <div className="bg-[#111528] border border-[#2E3459] rounded-[4px] overflow-hidden flex flex-col">
       {/* Compact minimal header readout */}
-      <div className="px-4 py-2.5 bg-[#1D1A22] border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="px-4 py-2.5 bg-[#1B1F38] border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-2 min-w-0">
-          <span className="font-bold uppercase tracking-[0.09em] text-[#F3BF4C]">
+          <span className="font-bold uppercase tracking-[0.09em] text-[#E4B329]">
             Live 3D Shaft Twin
           </span>
           <span aria-hidden="true" className="text-white/30">·</span>
@@ -394,12 +394,12 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
       </div>
 
       {/* Unobstructed 3D Canvas Viewport */}
-      <div className="relative h-[340px] sm:h-[400px] lg:h-[440px] w-full bg-[#16141A]">
+      <div className="relative h-[340px] sm:h-[400px] lg:h-[440px] w-full bg-[#111528]">
         {webglOk ? (
           <div ref={mountRef} className="w-full h-full" />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-white/80">
-            <p className="text-sm font-semibold text-[#F3BF4C]">3D Preview Unavailable</p>
+            <p className="text-sm font-semibold text-[#E4B329]">3D Preview Unavailable</p>
             <p className="mt-1.5 text-xs text-white/60 max-w-xs">
               WebGL is disabled in this browser. All validated sizing figures remain active in the estimator panel.
             </p>
@@ -417,7 +417,7 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
                     style={{
                       transform: `translate3d(${Math.round(lbl.x)}px, ${Math.round(lbl.y)}px, 0) translate(-50%, -50%)`,
                     }}
-                    className="absolute top-0 left-0 px-2 py-0.5 text-[10px] font-semibold tabular-nums whitespace-nowrap bg-[#141217]/90 text-[#F3BF4C] border border-[#F3BF4C]/40 rounded-[2px]"
+                    className="absolute top-0 left-0 px-2 py-0.5 text-[10px] font-semibold tabular-nums whitespace-nowrap bg-[#0E1122]/90 text-[#E4B329] border border-[#E4B329]/40 rounded-[2px]"
                   >
                     {lbl.text}
                   </span>
@@ -434,8 +434,8 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
             onClick={() => setTouchOrbitActive((v) => !v)}
             className={`absolute top-3 right-3 z-10 min-h-[40px] px-3 inline-flex items-center gap-1.5 text-xs font-semibold rounded-[4px] border cursor-pointer btn-tactile ${
               touchOrbitActive
-                ? 'bg-[#F3BF4C] text-[#1F1C22] border-[#F3BF4C]'
-                : 'bg-[#141217]/90 text-white border-white/25'
+                ? 'bg-[#E4B329] text-[#16192F] border-[#E4B329]'
+                : 'bg-[#0E1122]/90 text-white border-white/25'
             }`}
           >
             {touchOrbitActive ? (
@@ -445,7 +445,7 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
               </>
             ) : (
               <>
-                <Hand className="w-3.5 h-3.5 text-[#F3BF4C]" />
+                <Hand className="w-3.5 h-3.5 text-[#E4B329]" />
                 Orbit 3D
               </>
             )}
@@ -459,21 +459,21 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
               type="button"
               onClick={() => setDockOpen((p) => !p)}
               aria-expanded={dockOpen}
-              className="mb-1 min-h-[36px] sm:min-h-[28px] px-3.5 text-[11px] font-semibold uppercase tracking-[0.06em] bg-[#1F1C22]/94 text-white/85 hover:text-[#F3BF4C] border border-white/15 rounded-[3px] inline-flex items-center gap-1.5 cursor-pointer"
+              className="mb-1 min-h-[36px] sm:min-h-[28px] px-3.5 text-[11px] font-semibold uppercase tracking-[0.06em] bg-[#16192F]/94 text-white/85 hover:text-[#E4B329] border border-white/15 rounded-[3px] inline-flex items-center gap-1.5 cursor-pointer"
             >
               {dockOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
               {dockOpen ? 'Hide Controls' : 'Show Controls'}
             </button>
 
             {dockOpen && (
-              <div className="flex items-center gap-1 p-1.5 bg-[#1F1C22]/96 border border-white/15 rounded-[4px] overflow-x-auto no-scrollbar max-w-full">
+              <div className="flex items-center gap-1 p-1.5 bg-[#16192F]/96 border border-white/15 rounded-[4px] overflow-x-auto no-scrollbar max-w-full">
                 <button
                   type="button"
                   onClick={() => setViewMode((m) => (m === 'solid' ? 'wireframe' : 'solid'))}
                   aria-pressed={viewMode === 'wireframe'}
                   className={`min-h-[42px] sm:min-h-[34px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold rounded-[3px] whitespace-nowrap cursor-pointer ${
                     viewMode === 'wireframe'
-                      ? 'bg-[#F3BF4C] text-[#1F1C22]'
+                      ? 'bg-[#E4B329] text-[#16192F]'
                       : 'text-white/80 hover:bg-white/10'
                   }`}
                 >
@@ -486,7 +486,7 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
                   onClick={() => setCutaway((c) => !c)}
                   aria-pressed={cutaway}
                   className={`min-h-[42px] sm:min-h-[34px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold rounded-[3px] whitespace-nowrap cursor-pointer ${
-                    cutaway ? 'bg-[#6B587C] text-white' : 'text-white/80 hover:bg-white/10'
+                    cutaway ? 'bg-[#0E7AA6] text-white' : 'text-white/80 hover:bg-white/10'
                   }`}
                 >
                   <Scissors className="w-3.5 h-3.5" />
@@ -498,7 +498,7 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
                   onClick={() => setShowDimensions((d) => !d)}
                   aria-pressed={showDimensions}
                   className={`min-h-[42px] sm:min-h-[34px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold rounded-[3px] whitespace-nowrap cursor-pointer ${
-                    showDimensions ? 'bg-[#F3BF4C] text-[#1F1C22]' : 'text-white/80 hover:bg-white/10'
+                    showDimensions ? 'bg-[#E4B329] text-[#16192F]' : 'text-white/80 hover:bg-white/10'
                   }`}
                 >
                   <Ruler className="w-3.5 h-3.5" />
@@ -511,7 +511,7 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
                   aria-pressed={animateLift}
                   className="min-h-[42px] sm:min-h-[34px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold text-white/80 hover:bg-white/10 rounded-[3px] whitespace-nowrap cursor-pointer"
                 >
-                  {animateLift ? <Pause className="w-3.5 h-3.5 text-[#F3BF4C]" /> : <Play className="w-3.5 h-3.5 text-[#F3BF4C]" />}
+                  {animateLift ? <Pause className="w-3.5 h-3.5 text-[#E4B329]" /> : <Play className="w-3.5 h-3.5 text-[#E4B329]" />}
                   {animateLift ? 'Pause' : 'Run'}
                 </button>
 
@@ -519,7 +519,7 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
                   type="button"
                   onClick={() => setResetTick((t) => t + 1)}
                   aria-label="Reset 3D camera view"
-                  className="min-h-[42px] sm:min-h-[34px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold text-white/80 hover:text-[#F3BF4C] hover:bg-white/10 rounded-[3px] whitespace-nowrap cursor-pointer"
+                  className="min-h-[42px] sm:min-h-[34px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold text-white/80 hover:text-[#E4B329] hover:bg-white/10 rounded-[3px] whitespace-nowrap cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Reset
@@ -531,7 +531,7 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
       </div>
 
       {/* Clear engineering disclaimer */}
-      <div className="px-4 py-2 bg-[#1D1A22] border-t border-white/10 text-[11px] text-white/55">
+      <div className="px-4 py-2 bg-[#1B1F38] border-t border-white/10 text-[11px] text-white/55">
         Conceptual 3D geometry scaled to entered inputs (max 9 floors displayed proportionally). All dimensions remain subject to licensed structural verification.
       </div>
     </div>

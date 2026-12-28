@@ -1,21 +1,21 @@
 {
-  "name": "Elevonic — Elevator Engineering & Shaft Construction",
-  "short_name": "Elevonic",
+  "name": "Nehemiah Consults Limited — Elevator Engineering & Shaft Construction",
+  "short_name": "Nehemiah",
   "description": "Commercial and residential elevator installation, structural steel shaft construction, lift modernization, and preventive maintenance.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#2C2830",
-  "background_color": "#1F1C22",
+  "theme_color": "#1F2340",
+  "background_color": "#16192F",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='28' fill='%232C2830'/%3E%3Cpath d='M54 48h84v18H75v21h51v18H75v21h63v18H54V48z' fill='%23F3BF4C'/%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%231F2340'/%3E%3Cpath d='M44 140V90l24 22v12h22v16H44zm104-92v50l-24-22V64h-22V48h46z' fill='%23F4F7FC'/%3E%3Cpath d='M44 64l104 88v-26L44 38v26z' fill='%2319ACE2'/%3E%3Crect x='44' y='149' width='104' height='13' rx='2' fill='%23E4B329'/%3E%3C/svg%3E",
       "sizes": "192x192",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     },
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='72' fill='%232C2830'/%3E%3Cpath d='M144 128h224v48H200v56h136v48H200v56h168v48H144V128z' fill='%23F3BF4C'/%3E%3C/svg%3E",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='72' fill='%231F2340'/%3E%3Cpath d='M118 372V238l64 58v32h58v44H118zm276-244v134l-64-58v-32h-58v-44h122z' fill='%23F4F7FC'/%3E%3Cpath d='M118 170l276 234v-68L118 102v68z' fill='%2319ACE2'/%3E%3Crect x='118' y='396' width='276' height='34' rx='6' fill='%23E4B329'/%3E%3C/svg%3E",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any maskable"

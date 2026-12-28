@@ -53,13 +53,13 @@ export function FieldCraftBand() {
   return (
     <section
       id="field-craft"
-      className="py-20 lg:py-24 bg-[#1B1820] text-white border-y border-white/10"
+      className="py-20 lg:py-24 bg-[#151A30] text-white border-y border-white/10"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <Reveal variant="zoom">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 border-b border-white/12">
             <div>
-              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#F3BF4C] mb-2.5">
+              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#E4B329] mb-2.5">
                 Field Craft &amp; Core Details
               </p>
               <h2
@@ -87,7 +87,7 @@ export function FieldCraftBand() {
                       onClick={() => setDitherMode(opt.value)}
                       className={`min-h-[42px] sm:min-h-[36px] px-3.5 text-xs font-semibold rounded-[3px] whitespace-nowrap shrink-0 cursor-pointer btn-tactile ${
                         isActive
-                          ? 'bg-[#F3BF4C] text-[#1F1C22]'
+                          ? 'bg-[#E4B329] text-[#16192F]'
                           : 'text-white/75 hover:text-white'
                       }`}
                     >
@@ -101,7 +101,7 @@ export function FieldCraftBand() {
                 type="button"
                 aria-pressed={motionPaused}
                 onClick={() => setMotionPaused((p) => !p)}
-                className="min-h-[44px] px-3.5 inline-flex items-center gap-2 text-xs font-semibold text-white/85 hover:text-[#F3BF4C] bg-white/8 border border-white/14 rounded-[4px] whitespace-nowrap shrink-0 cursor-pointer btn-tactile"
+                className="min-h-[44px] px-3.5 inline-flex items-center gap-2 text-xs font-semibold text-white/85 hover:text-[#E4B329] bg-white/8 border border-white/14 rounded-[4px] whitespace-nowrap shrink-0 cursor-pointer btn-tactile"
               >
                 {motionPaused ? (
                   <Play className="w-3.5 h-3.5" />
@@ -126,7 +126,7 @@ export function FieldCraftBand() {
               <button
                 type="button"
                 onClick={() => setActiveIdx(idx)}
-                className={`group relative block w-full overflow-hidden rounded-[4px] border border-white/12 bg-[#141217] text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F3BF4C] ${item.aspectClass}`}
+                className={`group relative block w-full overflow-hidden rounded-[4px] border border-white/12 bg-[#0E1122] text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B329] ${item.aspectClass}`}
               >
                 <DitherPanImage
                   src={item.image}
@@ -143,22 +143,22 @@ export function FieldCraftBand() {
                 {/* Bottom contrast scrim so caption copy stays WCAG AA+ readable */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-3/5 z-[4] bg-gradient-to-t from-[#141217]/92 via-[#141217]/48 to-transparent pointer-events-none"
+                  className="absolute inset-x-0 bottom-0 h-3/5 z-[4] bg-gradient-to-t from-[#0E1122]/92 via-[#0E1122]/48 to-transparent pointer-events-none"
                 />
 
                 {/* Subtle expand cue on hover */}
                 <span
                   aria-hidden="true"
-                  className="absolute top-3.5 right-3.5 z-[5] w-9 h-9 inline-flex items-center justify-center rounded-[4px] bg-[#141217]/75 border border-white/20 text-white/85 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200"
+                  className="absolute top-3.5 right-3.5 z-[5] w-9 h-9 inline-flex items-center justify-center rounded-[4px] bg-[#0E1122]/75 border border-white/20 text-white/85 opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-200"
                 >
                   <Maximize2 className="w-4 h-4" />
                 </span>
 
                 <div className="absolute inset-x-0 bottom-0 z-[5] p-5 sm:p-6">
-                  <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-[#F3BF4C]">
+                  <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-[#E4B329]">
                     {item.discipline}
                   </p>
-                  <h3 className="mt-1 text-base sm:text-lg font-bold text-white leading-snug tracking-[-0.01em] group-hover:text-[#F3BF4C] transition-colors">
+                  <h3 className="mt-1 text-base sm:text-lg font-bold text-white leading-snug tracking-[-0.01em] group-hover:text-[#E4B329] transition-colors">
                     {item.title}
                   </h3>
                   <p className="mt-1 text-xs sm:text-[13px] text-white/75 leading-relaxed max-w-md line-clamp-2">
@@ -178,13 +178,13 @@ export function FieldCraftBand() {
           aria-modal="true"
           aria-label={activeItem.title}
           onClick={() => setActiveIdx(null)}
-          className="fixed inset-0 z-[70] bg-[#0F0D12]/92 backdrop-enter flex items-end sm:items-center justify-center p-0 sm:p-6"
+          className="fixed inset-0 z-[70] bg-[#0E1122]/92 backdrop-enter flex items-end sm:items-center justify-center p-0 sm:p-6"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="modal-enter w-full max-w-4xl bg-[#1B1820] border border-white/15 rounded-t-[14px] sm:rounded-[6px] overflow-hidden shadow-2xl pb-[env(safe-area-inset-bottom)]"
+            className="modal-enter w-full max-w-4xl bg-[#151A30] border border-white/15 rounded-t-[14px] sm:rounded-[6px] overflow-hidden shadow-2xl pb-[env(safe-area-inset-bottom)]"
           >
-            <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full bg-[#141217]">
+            <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full bg-[#0E1122]">
               <DitherPanImage
                 src={activeItem.image}
                 alt={activeItem.alt}
@@ -199,7 +199,7 @@ export function FieldCraftBand() {
                 type="button"
                 onClick={() => setActiveIdx(null)}
                 aria-label="Close photo preview"
-                className="absolute top-3.5 right-3.5 z-[10] w-11 h-11 inline-flex items-center justify-center rounded-[4px] bg-[#141217]/88 border border-white/20 text-white hover:text-[#F3BF4C] cursor-pointer btn-tactile"
+                className="absolute top-3.5 right-3.5 z-[10] w-11 h-11 inline-flex items-center justify-center rounded-[4px] bg-[#0E1122]/88 border border-white/20 text-white hover:text-[#E4B329] cursor-pointer btn-tactile"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -207,7 +207,7 @@ export function FieldCraftBand() {
 
             <div className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10">
               <div className="min-w-0">
-                <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#F3BF4C] tabular-nums">
+                <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#E4B329] tabular-nums">
                   {activeItem.discipline} · {String(activeIdx + 1).padStart(2, '0')} /{' '}
                   {String(FIELD_CRAFT_ITEMS.length).padStart(2, '0')}
                 </p>
@@ -229,7 +229,7 @@ export function FieldCraftBand() {
                     )
                   }
                   aria-label="Previous field photo"
-                  className="w-11 h-11 inline-flex items-center justify-center rounded-[4px] bg-white/8 border border-white/15 text-white hover:text-[#F3BF4C] cursor-pointer btn-tactile"
+                  className="w-11 h-11 inline-flex items-center justify-center rounded-[4px] bg-white/8 border border-white/15 text-white hover:text-[#E4B329] cursor-pointer btn-tactile"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -239,7 +239,7 @@ export function FieldCraftBand() {
                     setActiveIdx((activeIdx + 1) % FIELD_CRAFT_ITEMS.length)
                   }
                   aria-label="Next field photo"
-                  className="w-11 h-11 inline-flex items-center justify-center rounded-[4px] bg-white/8 border border-white/15 text-white hover:text-[#F3BF4C] cursor-pointer btn-tactile"
+                  className="w-11 h-11 inline-flex items-center justify-center rounded-[4px] bg-white/8 border border-white/15 text-white hover:text-[#E4B329] cursor-pointer btn-tactile"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>

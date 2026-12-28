@@ -163,7 +163,7 @@ export function ContactEstimatorSection({
   };
 
   const handleCopySpec = async () => {
-    const text = `Elevonic Preliminary Shaft Estimate\nType: ${buildingType}\nStops: ${floors} floors\nCapacity: ${capacityKg} kg\nDrive: ${recommendation.drive}\nSpeed: ${recommendation.speed}\nEst. Clear Shaft: ${recommendation.shaftSize}\nMin. Pit Depth: ${recommendation.pitDepth}`;
+    const text = `Nehemiah Consults Limited — Preliminary Shaft Estimate\nType: ${buildingType}\nStops: ${floors} floors\nCapacity: ${capacityKg} kg\nDrive: ${recommendation.drive}\nSpeed: ${recommendation.speed}\nEst. Clear Shaft: ${recommendation.shaftSize}\nMin. Pit Depth: ${recommendation.pitDepth}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -223,22 +223,22 @@ export function ContactEstimatorSection({
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-24 bg-[#FAF9FB]">
+    <section id="contact" className="py-20 lg:py-24 bg-[#F6F8FC]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <Reveal>
-          <div className="pb-10 border-b border-[#E3DEE8] flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="pb-10 border-b border-[#DCE2EE] flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#6B587C] mb-2.5">
+              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#0E7AA6] mb-2.5">
                 Planning &amp; Interactive Digital Twin
               </p>
               <h2
-                className="font-bold text-[#2C2830] leading-[1.1] tracking-[-0.02em]"
+                className="font-bold text-[#1F2340] leading-[1.1] tracking-[-0.02em]"
                 style={{ fontSize: 'var(--text-h2)' }}
               >
                 Shaft Estimator &amp; Project Inquiry
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-[#5A5461] max-w-md leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#4A5168] max-w-md leading-relaxed">
               Changes to building use, stops, rated load, or optional geometry inputs update the conceptual 3D shaft model in real time.
             </p>
           </div>
@@ -248,7 +248,7 @@ export function ContactEstimatorSection({
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Interactive Lift Spec Estimator (5 columns) */}
           <Reveal variant="pan-left" className="lg:col-span-5 flex flex-col">
-            <div className="bg-[#2C2830] text-white rounded-[4px] p-6 sm:p-8 flex flex-col justify-between">
+            <div className="bg-[#1F2340] text-white rounded-[4px] p-6 sm:p-8 flex flex-col justify-between">
               <div>
                 <h3 className="text-lg font-bold tracking-[-0.01em] text-white">
                   Preliminary Sizing Tool
@@ -259,7 +259,7 @@ export function ContactEstimatorSection({
 
                 {/* Building Type */}
                 <div className="mt-6">
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#F3BF4C] mb-2.5">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E4B329] mb-2.5">
                     Building Use
                   </span>
                   <div className="grid grid-cols-2 gap-2">
@@ -271,7 +271,7 @@ export function ContactEstimatorSection({
                         onClick={() => setBuildingType(type)}
                         className={`min-h-[44px] px-3 text-xs font-semibold text-left rounded-[4px] cursor-pointer btn-tactile ${
                           buildingType === type
-                            ? 'bg-[#F3BF4C] text-[#2C2830]'
+                            ? 'bg-[#E4B329] text-[#1F2340]'
                             : 'bg-white/10 text-white/85 hover:bg-white/15'
                         }`}
                       >
@@ -286,7 +286,7 @@ export function ContactEstimatorSection({
                   <div className="flex items-center justify-between text-xs mb-3">
                     <label
                       htmlFor="floors-range"
-                      className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#F3BF4C]"
+                      className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E4B329]"
                     >
                       Number of Stops
                     </label>
@@ -312,7 +312,7 @@ export function ContactEstimatorSection({
 
                 {/* Capacity selector */}
                 <div className="mt-6">
-                  <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#F3BF4C] mb-2.5">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#E4B329] mb-2.5">
                     Rated Load (kg)
                   </span>
                   <div className="grid grid-cols-4 gap-2">
@@ -324,7 +324,7 @@ export function ContactEstimatorSection({
                         onClick={() => setCapacityKg(kg)}
                         className={`min-h-[44px] text-xs font-semibold tabular-nums rounded-[4px] cursor-pointer btn-tactile ${
                           capacityKg === kg
-                            ? 'bg-[#6B587C] text-white ring-1 ring-[#F3BF4C]'
+                            ? 'bg-[#0E7AA6] text-white ring-1 ring-[#E4B329]'
                             : 'bg-white/10 text-white/80 hover:bg-white/15'
                         }`}
                       >
@@ -340,10 +340,10 @@ export function ContactEstimatorSection({
                     type="button"
                     aria-expanded={showFineTuning}
                     onClick={() => setShowFineTuning((v) => !v)}
-                    className="w-full flex items-center justify-between text-xs font-semibold text-white/85 hover:text-[#F3BF4C] cursor-pointer min-h-[44px]"
+                    className="w-full flex items-center justify-between text-xs font-semibold text-white/85 hover:text-[#E4B329] cursor-pointer min-h-[44px]"
                   >
                     <span className="inline-flex items-center gap-2">
-                      <Box className="w-3.5 h-3.5 text-[#F3BF4C]" />
+                      <Box className="w-3.5 h-3.5 text-[#E4B329]" />
                       3D Geometry Preview Tuning
                     </span>
                     {showFineTuning ? (
@@ -361,7 +361,7 @@ export function ContactEstimatorSection({
                           <button
                             type="button"
                             onClick={() => setCustomDims(null)}
-                            className="inline-flex items-center gap-1 text-[#F3BF4C] font-semibold cursor-pointer"
+                            className="inline-flex items-center gap-1 text-[#E4B329] font-semibold cursor-pointer"
                           >
                             <RotateCcw className="w-3 h-3" />
                             Reset
@@ -372,7 +372,7 @@ export function ContactEstimatorSection({
                       <div>
                         <div className="flex justify-between mb-1.5">
                           <label htmlFor="twin-width" className="text-white/75">Shaft Width</label>
-                          <span className="tabular-nums font-semibold text-[#F3BF4C]">
+                          <span className="tabular-nums font-semibold text-[#E4B329]">
                             {twinDimensions.widthMm.toLocaleString()} mm
                           </span>
                         </div>
@@ -391,7 +391,7 @@ export function ContactEstimatorSection({
                       <div>
                         <div className="flex justify-between mb-1.5">
                           <label htmlFor="twin-depth" className="text-white/75">Shaft Depth</label>
-                          <span className="tabular-nums font-semibold text-[#F3BF4C]">
+                          <span className="tabular-nums font-semibold text-[#E4B329]">
                             {twinDimensions.depthMm.toLocaleString()} mm
                           </span>
                         </div>
@@ -480,7 +480,7 @@ export function ContactEstimatorSection({
                   </div>
                   <div className="flex justify-between gap-4">
                     <dt className="text-white/60">Travel Speed</dt>
-                    <dd className="font-semibold text-[#F3BF4C] tabular-nums">
+                    <dd className="font-semibold text-[#E4B329] tabular-nums">
                       {recommendation.speed}
                     </dd>
                   </div>
@@ -501,11 +501,11 @@ export function ContactEstimatorSection({
                 <button
                   type="button"
                   onClick={handleCopySpec}
-                  className="mt-5 w-full min-h-[44px] px-4 inline-flex items-center justify-center gap-2 text-xs font-semibold text-white border border-white/25 hover:border-[#F3BF4C] hover:text-[#F3BF4C] rounded-[4px] cursor-pointer btn-tactile"
+                  className="mt-5 w-full min-h-[44px] px-4 inline-flex items-center justify-center gap-2 text-xs font-semibold text-white border border-white/25 hover:border-[#E4B329] hover:text-[#E4B329] rounded-[4px] cursor-pointer btn-tactile"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-4 h-4 text-[#F3BF4C]" />
+                      <Check className="w-4 h-4 text-[#E4B329]" />
                       Copied Spec Summary
                     </>
                   ) : (
@@ -526,10 +526,10 @@ export function ContactEstimatorSection({
                 type="button"
                 aria-expanded={showMobileTwin}
                 onClick={() => setShowMobileTwin((v) => !v)}
-                className="w-full min-h-[44px] px-4 flex items-center justify-between text-xs font-semibold bg-[#2C2830] text-white rounded-[4px] cursor-pointer"
+                className="w-full min-h-[44px] px-4 flex items-center justify-between text-xs font-semibold bg-[#1F2340] text-white rounded-[4px] cursor-pointer"
               >
                 <span className="inline-flex items-center gap-2">
-                  <Box className="w-4 h-4 text-[#F3BF4C]" />
+                  <Box className="w-4 h-4 text-[#E4B329]" />
                   Interactive 3D Shaft Visualization
                 </span>
                 {showMobileTwin ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -539,7 +539,7 @@ export function ContactEstimatorSection({
             <div className={`${showMobileTwin ? 'block' : 'hidden'} lg:block`}>
               <Suspense
                 fallback={
-                  <div className="h-[380px] rounded-[4px] overflow-hidden border border-[#34303B]">
+                  <div className="h-[380px] rounded-[4px] overflow-hidden border border-[#2E3459]">
                     <ElevatorLoader floor={String(floors).padStart(2, '0')} label="Building 3D Shaft Twin" />
                   </div>
                 }
@@ -555,53 +555,53 @@ export function ContactEstimatorSection({
 
         {/* Row 2: Validated Lead Capture Form (preserved intact, full width card) */}
         <Reveal variant="zoom" delayMs={80} className="mt-8">
-          <div className="bg-white border border-[#E3DEE8] rounded-[4px] p-7 sm:p-9">
+          <div className="bg-white border border-[#DCE2EE] rounded-[4px] p-7 sm:p-9">
             {submitted ? (
               <div className="py-4 panel-enter">
-                <div className="flex items-center gap-3 text-[#6B587C] mb-3">
+                <div className="flex items-center gap-3 text-[#0E7AA6] mb-3">
                   <CheckCircle2 className="w-6 h-6 shrink-0" />
-                  <h3 className="text-2xl font-bold text-[#2C2830] tracking-[-0.015em]">
+                  <h3 className="text-2xl font-bold text-[#1F2340] tracking-[-0.015em]">
                     Request Recorded
                   </h3>
                 </div>
-                <p className="text-sm sm:text-[15px] text-[#5A5461] leading-[1.65] max-w-2xl">
+                <p className="text-sm sm:text-[15px] text-[#4A5168] leading-[1.65] max-w-2xl">
                   Reference{' '}
-                  <span className="font-bold text-[#6B587C] tabular-nums">
+                  <span className="font-bold text-[#0E7AA6] tabular-nums">
                     {submitted.id}
                   </span>{' '}
                   has been saved for{' '}
-                  <span className="font-semibold text-[#2C2830]">{submitted.name}</span>{' '}
+                  <span className="font-semibold text-[#1F2340]">{submitted.name}</span>{' '}
                   ({submitted.floors}-stop {submitted.buildingType},{' '}
                   <span className="tabular-nums">{submitted.capacityKg} kg</span>). Our estimating desk responds within one business day.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(null)}
-                  className="btn-amber-sweep mt-7 min-h-[46px] px-6 text-sm font-semibold text-[#2C2830] bg-[#F3BF4C] hover:bg-[#E5AF36] rounded-[4px] cursor-pointer btn-tactile"
+                  className="btn-amber-sweep mt-7 min-h-[46px] px-6 text-sm font-semibold text-[#1F2340] bg-[#E4B329] hover:bg-[#CFA01B] rounded-[4px] cursor-pointer btn-tactile"
                 >
                   Submit Another Inquiry
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[#E3DEE8]">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-[#DCE2EE]">
                   <div>
-                    <h3 className="text-xl font-bold text-[#2C2830] tracking-[-0.015em]">
+                    <h3 className="text-xl font-bold text-[#1F2340] tracking-[-0.015em]">
                       Request Engineering Proposal
                     </h3>
-                    <p className="mt-1 text-xs sm:text-sm text-[#5A5461]">
+                    <p className="mt-1 text-xs sm:text-sm text-[#4A5168]">
                       Attached configuration: {buildingType} · {floors} stops ·{' '}
                       <span className="tabular-nums">{capacityKg} kg</span> · {recommendation.shaftSize}
                     </p>
                   </div>
-                  <p className="text-xs text-[#6E6775]">Typical response: 1 business day</p>
+                  <p className="text-xs text-[#5F6882]">Typical response: 1 business day</p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                   <div>
                     <label
                       htmlFor="quote-name"
-                      className="block text-xs font-semibold text-[#2C2830] mb-1.5"
+                      className="block text-xs font-semibold text-[#1F2340] mb-1.5"
                     >
                       Full Name
                     </label>
@@ -620,10 +620,10 @@ export function ContactEstimatorSection({
                         }
                       }}
                       placeholder="Your full name"
-                      className={`w-full min-h-[48px] sm:min-h-[46px] px-3.5 text-base sm:text-sm text-[#2C2830] bg-[#FAF9FB] border rounded-[4px] focus:outline-none focus:ring-2 transition-colors ${
+                      className={`w-full min-h-[48px] sm:min-h-[46px] px-3.5 text-base sm:text-sm text-[#1F2340] bg-[#F6F8FC] border rounded-[4px] focus:outline-none focus:ring-2 transition-colors ${
                         fieldErrors.name
                           ? 'border-[#A52E46] focus:border-[#A52E46] focus:ring-[#A52E46]/15'
-                          : 'border-[#D7D0DF] focus:border-[#6B587C] focus:ring-[#6B587C]/15'
+                          : 'border-[#CFD7E6] focus:border-[#0E7AA6] focus:ring-[#0E7AA6]/15'
                       }`}
                     />
                     {fieldErrors.name && (
@@ -636,7 +636,7 @@ export function ContactEstimatorSection({
                   <div>
                     <label
                       htmlFor="quote-phone"
-                      className="block text-xs font-semibold text-[#2C2830] mb-1.5"
+                      className="block text-xs font-semibold text-[#1F2340] mb-1.5"
                     >
                       Phone Number
                     </label>
@@ -655,10 +655,10 @@ export function ContactEstimatorSection({
                         }
                       }}
                       placeholder="Your phone number"
-                      className={`w-full min-h-[48px] sm:min-h-[46px] px-3.5 text-base sm:text-sm text-[#2C2830] bg-[#FAF9FB] border rounded-[4px] focus:outline-none focus:ring-2 transition-colors ${
+                      className={`w-full min-h-[48px] sm:min-h-[46px] px-3.5 text-base sm:text-sm text-[#1F2340] bg-[#F6F8FC] border rounded-[4px] focus:outline-none focus:ring-2 transition-colors ${
                         fieldErrors.phone
                           ? 'border-[#A52E46] focus:border-[#A52E46] focus:ring-[#A52E46]/15'
-                          : 'border-[#D7D0DF] focus:border-[#6B587C] focus:ring-[#6B587C]/15'
+                          : 'border-[#CFD7E6] focus:border-[#0E7AA6] focus:ring-[#0E7AA6]/15'
                       }`}
                     />
                     {fieldErrors.phone && (
@@ -671,7 +671,7 @@ export function ContactEstimatorSection({
                   <div>
                     <label
                       htmlFor="quote-email"
-                      className="block text-xs font-semibold text-[#2C2830] mb-1.5"
+                      className="block text-xs font-semibold text-[#1F2340] mb-1.5"
                     >
                       Work Email
                     </label>
@@ -693,10 +693,10 @@ export function ContactEstimatorSection({
                         }
                       }}
                       placeholder="name@company.com"
-                      className={`w-full min-h-[48px] sm:min-h-[46px] px-3.5 text-base sm:text-sm text-[#2C2830] bg-[#FAF9FB] border rounded-[4px] focus:outline-none focus:ring-2 transition-colors ${
+                      className={`w-full min-h-[48px] sm:min-h-[46px] px-3.5 text-base sm:text-sm text-[#1F2340] bg-[#F6F8FC] border rounded-[4px] focus:outline-none focus:ring-2 transition-colors ${
                         fieldErrors.email
                           ? 'border-[#A52E46] focus:border-[#A52E46] focus:ring-[#A52E46]/15'
-                          : 'border-[#D7D0DF] focus:border-[#6B587C] focus:ring-[#6B587C]/15'
+                          : 'border-[#CFD7E6] focus:border-[#0E7AA6] focus:ring-[#0E7AA6]/15'
                       }`}
                     />
                     {fieldErrors.email && (
@@ -710,7 +710,7 @@ export function ContactEstimatorSection({
                 <div>
                   <label
                     htmlFor="quote-message"
-                    className="block text-xs font-semibold text-[#2C2830] mb-1.5"
+                    className="block text-xs font-semibold text-[#1F2340] mb-1.5"
                   >
                     Project Scope or Site Status
                   </label>
@@ -720,19 +720,19 @@ export function ContactEstimatorSection({
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share current shaft stage, target handover date, or existing lift modernization details..."
-                    className="w-full px-3.5 py-2.5 text-base sm:text-sm text-[#2C2830] bg-[#FAF9FB] border border-[#D7D0DF] focus:border-[#6B587C] focus:outline-none focus:ring-2 focus:ring-[#6B587C]/15 rounded-[4px] resize-y"
+                    className="w-full px-3.5 py-2.5 text-base sm:text-sm text-[#1F2340] bg-[#F6F8FC] border border-[#CFD7E6] focus:border-[#0E7AA6] focus:outline-none focus:ring-2 focus:ring-[#0E7AA6]/15 rounded-[4px] resize-y"
                   />
                 </div>
 
                 <div className="pt-1 flex flex-wrap items-center justify-between gap-4">
                   <button
                     type="submit"
-                    className="btn-amber-sweep inline-flex items-center gap-2.5 min-h-[48px] px-7 text-sm font-semibold text-[#2C2830] bg-[#F3BF4C] hover:bg-[#E5AF36] rounded-[4px] cursor-pointer btn-tactile whitespace-nowrap"
+                    className="btn-amber-sweep inline-flex items-center gap-2.5 min-h-[48px] px-7 text-sm font-semibold text-[#1F2340] bg-[#E4B329] hover:bg-[#CFA01B] rounded-[4px] cursor-pointer btn-tactile whitespace-nowrap"
                   >
                     Submit Inquiry
                     <Send className="w-4 h-4" />
                   </button>
-                  <p className="text-[11px] text-[#6E6775]">
+                  <p className="text-[11px] text-[#5F6882]">
                     Preliminary figures remain subject to licensed engineering verification.
                   </p>
                 </div>

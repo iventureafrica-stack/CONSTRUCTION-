@@ -20,8 +20,8 @@ export function Toast({ toast, onDismiss }: ToastProps) {
       aria-live="polite"
       className="fixed safe-toast-pos z-[60] sm:max-w-sm toast-enter"
     >
-      <div className="bg-[#1F1C22] text-white border border-white/15 border-l-0 shadow-[var(--shadow-modal)] rounded-[4px] px-4 py-3.5 flex items-start gap-3">
-        <span className="mt-0.5 text-[#F3BF4C] shrink-0">
+      <div className="bg-[#16192F] text-white border border-white/15 border-l-0 shadow-[var(--shadow-modal)] rounded-[4px] px-4 py-3.5 flex items-start gap-3">
+        <span className="mt-0.5 text-[#E4B329] shrink-0">
           {toast.tone === 'success' ? (
             <Check className="w-4 h-4" strokeWidth={2.5} />
           ) : (

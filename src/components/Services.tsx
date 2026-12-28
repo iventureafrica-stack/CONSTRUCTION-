@@ -52,22 +52,22 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
   const show3D = viewMode === '3d' && webglOk;
 
   return (
-    <section ref={sectionRef} id="services" className="py-20 lg:py-24 bg-white border-b border-[#E3DEE8]">
+    <section ref={sectionRef} id="services" className="py-20 lg:py-24 bg-white border-b border-[#DCE2EE]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 border-b border-[#E3DEE8]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-10 border-b border-[#DCE2EE]">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#6B587C] mb-2.5">
+              <p className="text-xs font-semibold tracking-[0.12em] uppercase text-[#0E7AA6] mb-2.5">
                 Capabilities
               </p>
               <h2
-                className="font-bold text-[#2C2830] leading-[1.1] tracking-[-0.02em]"
+                className="font-bold text-[#1F2340] leading-[1.1] tracking-[-0.02em]"
                 style={{ fontSize: 'var(--text-h2)' }}
               >
                 Core Engineering Disciplines
               </h2>
             </div>
-            <p className="lg:col-span-5 text-sm sm:text-[15px] text-[#5A5461] leading-[1.618]">
+            <p className="lg:col-span-5 text-sm sm:text-[15px] text-[#4A5168] leading-[1.618]">
               Select a discipline to animate its 3D engineering system or switch to field photography at any time.
             </p>
           </div>
@@ -79,7 +79,7 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
           <div
             role="tablist"
             aria-label="Engineering disciplines"
-            className="lg:col-span-5 divide-y divide-[#E3DEE8] border-b border-[#E3DEE8]"
+            className="lg:col-span-5 divide-y divide-[#DCE2EE] border-b border-[#DCE2EE]"
           >
             {SERVICES.map((service) => {
               const isSelected = service.id === activeService.id;
@@ -90,13 +90,13 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveId(service.id)}
-                  className={`group w-full text-left py-5 px-3 -mx-3 flex items-start gap-4 transition-colors duration-150 cursor-pointer rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6B587C] ${
-                    isSelected ? 'bg-[#F2EFF5]' : 'hover:bg-[#FAF9FB]'
+                  className={`group w-full text-left py-5 px-3 -mx-3 flex items-start gap-4 transition-colors duration-150 cursor-pointer rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0E7AA6] ${
+                    isSelected ? 'bg-[#E8F6FC]' : 'hover:bg-[#F6F8FC]'
                   }`}
                 >
                   <span
                     className={`text-xs font-bold tabular-nums mt-1.5 shrink-0 transition-colors ${
-                      isSelected ? 'text-[#6B587C]' : 'text-[#8C8496]'
+                      isSelected ? 'text-[#0E7AA6]' : 'text-[#858FA8]'
                     }`}
                   >
                     {service.number}
@@ -106,13 +106,13 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
                     <h3
                       className={`text-base sm:text-lg font-bold leading-snug transition-colors ${
                         isSelected
-                          ? 'text-[#2C2830]'
-                          : 'text-[#4C4653] group-hover:text-[#2C2830]'
+                          ? 'text-[#1F2340]'
+                          : 'text-[#363D59] group-hover:text-[#1F2340]'
                       }`}
                     >
                       {service.title}
                     </h3>
-                    <p className="mt-1.5 text-xs sm:text-sm text-[#5A5461] leading-relaxed line-clamp-2">
+                    <p className="mt-1.5 text-xs sm:text-sm text-[#4A5168] leading-relaxed line-clamp-2">
                       {service.shortDesc}
                     </p>
                   </div>
@@ -120,8 +120,8 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
                   <ArrowUpRight
                     className={`w-4 h-4 shrink-0 mt-1.5 transition-transform duration-200 ${
                       isSelected
-                        ? 'text-[#6B587C] translate-x-0.5 -translate-y-0.5'
-                        : 'text-[#9B93A4] group-hover:text-[#2C2830]'
+                        ? 'text-[#0E7AA6] translate-x-0.5 -translate-y-0.5'
+                        : 'text-[#98A2B8] group-hover:text-[#1F2340]'
                     }`}
                   />
                 </button>
@@ -132,10 +132,10 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
           {/* Right: Golden-ratio spotlight frame (7 columns ≈ 61.8%) */}
           <div
             role="tabpanel"
-            className="lg:col-span-7 bg-[#FAF9FB] border border-[#E3DEE8] rounded-[4px] overflow-hidden"
+            className="lg:col-span-7 bg-[#F6F8FC] border border-[#DCE2EE] rounded-[4px] overflow-hidden"
           >
             {/* Media Viewport with 3D System / Site Photo switch */}
-            <div className="relative aspect-[16/10] w-full bg-[#19171E] overflow-hidden">
+            <div className="relative aspect-[16/10] w-full bg-[#14182C] overflow-hidden">
               {show3D ? (
                 <Suspense
                   fallback={
@@ -160,13 +160,13 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
               )}
 
               {webglOk && (
-                <div className="absolute top-3 right-3 z-10 flex items-center bg-[#141217]/92 border border-white/15 rounded-[4px] p-0.5">
+                <div className="absolute top-3 right-3 z-10 flex items-center bg-[#0E1122]/92 border border-white/15 rounded-[4px] p-0.5">
                   <button
                     type="button"
                     aria-pressed={show3D}
                     onClick={() => setViewMode('3d')}
                     className={`min-h-[40px] sm:min-h-[32px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold rounded-[3px] cursor-pointer ${
-                      show3D ? 'bg-[#F3BF4C] text-[#1F1C22]' : 'text-white/75 hover:text-white'
+                      show3D ? 'bg-[#E4B329] text-[#16192F]' : 'text-white/75 hover:text-white'
                     }`}
                   >
                     <Box className="w-3.5 h-3.5" />
@@ -177,7 +177,7 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
                     aria-pressed={!show3D}
                     onClick={() => setViewMode('photo')}
                     className={`min-h-[40px] sm:min-h-[32px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold rounded-[3px] cursor-pointer ${
-                      !show3D ? 'bg-[#F3BF4C] text-[#1F1C22]' : 'text-white/75 hover:text-white'
+                      !show3D ? 'bg-[#E4B329] text-[#16192F]' : 'text-white/75 hover:text-white'
                     }`}
                   >
                     <ImageIcon className="w-3.5 h-3.5" />
@@ -188,16 +188,16 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
             </div>
 
             <div key={activeService.id} className="p-6 sm:p-8 panel-enter">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[#6B587C] mb-2">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-[#0E7AA6] mb-2">
                 <span className="tabular-nums font-semibold">
                   Discipline {activeService.number}
                 </span>
-                <span aria-hidden="true" className="text-[#C6BDCE]">·</span>
-                <span className="text-[#5A5461]">{activeService.scopeLabel}</span>
+                <span aria-hidden="true" className="text-[#C2CCE0]">·</span>
+                <span className="text-[#4A5168]">{activeService.scopeLabel}</span>
               </div>
 
               <h3
-                className="font-bold text-[#2C2830] tracking-[-0.015em] leading-tight"
+                className="font-bold text-[#1F2340] tracking-[-0.015em] leading-tight"
                 style={{ fontSize: 'var(--text-h3)' }}
               >
                 <span className="mask-line">
@@ -207,35 +207,35 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
                 </span>
               </h3>
 
-              <p className="mt-3 text-sm sm:text-[15px] text-[#5A5461] leading-[1.65]">
+              <p className="mt-3 text-sm sm:text-[15px] text-[#4A5168] leading-[1.65]">
                 {activeService.fullDesc}
               </p>
 
-              <ul className="mt-6 pt-5 border-t border-[#E3DEE8] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+              <ul className="mt-6 pt-5 border-t border-[#DCE2EE] grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
                 {activeService.deliverables.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#2C2830]">
-                    <Check className="w-4 h-4 text-[#6B587C] shrink-0 mt-0.5" strokeWidth={2.25} />
+                  <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#1F2340]">
+                    <Check className="w-4 h-4 text-[#0E7AA6] shrink-0 mt-0.5" strokeWidth={2.25} />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-7 pt-5 border-t border-[#E3DEE8] flex flex-wrap items-center justify-between gap-4">
-                <span className="text-xs font-semibold text-[#5A5461] tabular-nums">
+              <div className="mt-7 pt-5 border-t border-[#DCE2EE] flex flex-wrap items-center justify-between gap-4">
+                <span className="text-xs font-semibold text-[#4A5168] tabular-nums">
                   {activeService.specs}
                 </span>
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={() => onSelectService(activeService)}
-                    className="min-h-[44px] px-4 text-xs sm:text-sm font-semibold text-[#2C2830] border border-[#D4CDDC] hover:border-[#6B587C] hover:text-[#6B587C] rounded-[4px] cursor-pointer btn-tactile"
+                    className="min-h-[44px] px-4 text-xs sm:text-sm font-semibold text-[#1F2340] border border-[#C6D0E0] hover:border-[#0E7AA6] hover:text-[#0E7AA6] rounded-[4px] cursor-pointer btn-tactile"
                   >
                     Full Spec Sheet
                   </button>
                   <button
                     type="button"
                     onClick={() => onOpenQuote(activeService.title)}
-                    className="btn-amber-sweep min-h-[44px] px-5 text-xs sm:text-sm font-semibold text-[#2C2830] bg-[#F3BF4C] hover:bg-[#E5AF36] rounded-[4px] cursor-pointer btn-tactile"
+                    className="btn-amber-sweep min-h-[44px] px-5 text-xs sm:text-sm font-semibold text-[#1F2340] bg-[#E4B329] hover:bg-[#CFA01B] rounded-[4px] cursor-pointer btn-tactile"
                   >
                     Request Proposal
                   </button>

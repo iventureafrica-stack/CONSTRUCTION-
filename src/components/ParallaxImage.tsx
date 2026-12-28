@@ -80,9 +80,9 @@ export function ParallaxImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[#2C2830] text-white/90 p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#1F2340] text-white/90 p-6 text-center ${className}`}
       >
-        <Building2 className="w-7 h-7 mb-2 text-[#F3BF4C]" strokeWidth={1.5} />
+        <Building2 className="w-7 h-7 mb-2 text-[#E4B329]" strokeWidth={1.5} />
         <span className="text-sm font-semibold tracking-tight">{fallbackTitle || alt}</span>
       </div>
     );

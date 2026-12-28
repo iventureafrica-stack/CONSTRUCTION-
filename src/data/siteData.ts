@@ -39,28 +39,6 @@ export interface ProjectItem {
   highlights: { label: string; value: string }[];
 }
 
-export interface TeamEntry {
-  id: string;
-  name: string;
-  role: string;
-  isNamedLeader: boolean;
-  image: string;
-  imageAlt: string;
-  bio: string;
-  focus: string;
-}
-
-export interface InsightItem {
-  id: string;
-  category: string;
-  title: string;
-  excerpt: string;
-  readTime: string;
-  image: string;
-  imageAlt: string;
-  body: string[];
-}
-
 export interface FieldCraftItem {
   id: string;
   image: string;
@@ -187,7 +165,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-alignment',
     image: PHOTOS.shaftAlignment,
-    alt: 'Elevonic engineers checking elevator landing door alignment with a laser level',
+    alt: 'Nehemiah Consults Limited engineers checking elevator landing door alignment with a laser level',
     tag: 'Shaft Alignment',
     caption: 'Optical landing frame verification prior to rail installation',
   },
@@ -201,7 +179,7 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-cab',
     image: PHOTOS.cabServicing,
-    alt: 'Elevonic technician servicing brushed stainless steel elevator cab ceiling and floor display',
+    alt: 'Nehemiah Consults Limited technician servicing brushed stainless steel elevator cab ceiling and floor display',
     tag: 'Cab Commissioning',
     caption: 'Stainless steel cab ceiling lighting and floor display fit-out',
   },
@@ -216,28 +194,8 @@ export const HERO_SLIDES: HeroSlide[] = [
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'passenger-commercial',
-    number: '01',
-    title: 'Passenger & Commercial Elevators',
-    shortDesc:
-      'Supply, rigging, and commissioning of machine-room-less and traction lifts for offices, hospitals, and residential buildings.',
-    fullDesc:
-      'From initial shaft layout review to cab interior installation and final safety load testing, our teams deliver dependable elevator systems matched to your building traffic and layout.',
-    image: PHOTOS.cabServicing,
-    imageAlt:
-      'Elevonic technician servicing brushed stainless steel elevator cab ceiling and floor display',
-    deliverables: [
-      'Shaft layout drawings and preliminary sizing',
-      'Traction and machine-room-less lift installation',
-      'Brushed stainless steel and custom cab interiors',
-      'Control programming and safety load testing',
-    ],
-    scopeLabel: 'New builds & core fit-outs',
-    specs: 'Passenger · Hospital bed · Residential · Commercial',
-  },
-  {
     id: 'shaft-steelwork',
-    number: '02',
+    number: '01',
     title: 'Shaft Construction & Steel Hoistways',
     shortDesc:
       'Fabrication and erection of self-supporting structural steel shafts, rail brackets, pit preparation, and lifting beams.',
@@ -257,7 +215,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'modernization',
-    number: '03',
+    number: '02',
     title: 'Modernization & Core Retrofits',
     shortDesc:
       'Upgrading masonry and concrete shafts with modern drives, safety landing doors, and refreshed cab controls.',
@@ -277,7 +235,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'alignment-maintenance',
-    number: '04',
+    number: '03',
     title: 'Alignment, Inspection & Maintenance',
     shortDesc:
       'Scheduled preventive servicing, guide-rail alignment checks, safety testing, and responsive repair support.',
@@ -305,7 +263,7 @@ export const PROJECTS: ProjectItem[] = [
     buildingType: 'Commercial Office',
     image: PHOTOS.cabServicing,
     imageAlt:
-      'Elevonic technician inspecting finished stainless steel elevator cab ceiling',
+      'Nehemiah Consults Limited technician inspecting finished stainless steel elevator cab ceiling',
     summary:
       'Brushed stainless steel passenger cab installation featuring digital floor displays, ceiling LED panels, and traction drive commissioning.',
     challenge:
@@ -438,112 +396,9 @@ export const CEO_PROFILE = {
   name: 'Bob Asiimwe',
   role: 'Chief Executive Officer',
   summary:
-    'Leads Elevonic strategy, engineering standards, and project delivery across commercial elevator installation, structural shaft construction, and preventive maintenance.',
+    'Leads Nehemiah Consults Limited strategy, engineering standards, and project delivery across commercial elevator installation, structural shaft construction, and preventive maintenance.',
   focus: 'Executive Leadership · Engineering Oversight · Client Delivery',
 };
-
-export const TEAM_ENTRIES: TeamEntry[] = [
-  {
-    id: 'field-engineering',
-    name: 'Field Engineering',
-    role: 'Site Inspection & Shaft Verification',
-    isNamedLeader: false,
-    image: PHOTOS.fieldEngineerPhoto,
-    imageAlt:
-      'Field engineer in yellow hard hat and high-visibility orange safety jacket at a construction site',
-    bio: 'On-site oversight of shaft readiness, safety compliance, and technical standards from foundation pit through commissioning.',
-    focus: 'Site Supervision · Safety Standards',
-  },
-  {
-    id: 'project-delivery-team',
-    name: 'Project Delivery',
-    role: 'Coordination & Commissioning',
-    isNamedLeader: false,
-    image: PHOTOS.siteCoordinatorPhoto,
-    imageAlt:
-      'Engineer in white hard hat and high-visibility vest holding site documentation',
-    bio: 'Coordinates architects, structural contractors, and lift crews from core handover through safety inspection and sign-off.',
-    focus: 'Scheduling · Quality Assurance',
-  },
-  {
-    id: 'fabrication-rigging-team',
-    name: 'Fabrication & Rigging',
-    role: 'Structural Steel & Shaft Works',
-    isNamedLeader: false,
-    image: PHOTOS.steelWelding,
-    imageAlt:
-      'Welder fabricating structural steel elevator hoistway beams on site',
-    bio: 'Builds steel hoistway towers, rail brackets, and welded support beams for new elevator shafts and legacy building retrofits.',
-    focus: 'Welding · Hoistway Erection',
-  },
-];
-
-export const INSIGHTS: InsightItem[] = [
-  {
-    id: 'insight-shaft-plumb',
-    category: 'Field Engineering',
-    title: 'How Laser Plumb Surveys Prevent Late Handovers',
-    excerpt:
-      'Measuring hoistway drift while the core is still under construction helps avoid custom bracket shimming and door alignment rework.',
-    readTime: 'Field note',
-    image: PHOTOS.shaftOverhead,
-    imageAlt:
-      'Technician inside concrete elevator shaft checking guide rail spacing',
-    body: [
-      'Concrete shafts rarely finish dead plumb from pit to headroom. Deviations caught late force crews to fabricate extended brackets, delaying rail erection and landing door anchoring.',
-      'Before releasing final landing frames, surveyors establish continuous laser axes from the pit slab to the lifting beam so bracket offsets are mapped clearly for every floor.',
-      'Scheduling a joint shaft check during structural framing helps site teams resolve clearance issues before elevator equipment arrives.',
-    ],
-  },
-  {
-    id: 'insight-modernize-vs-replace',
-    category: 'Modernization',
-    title: 'Modernizing a Lift Core vs. Full Replacement',
-    excerpt:
-      'Comparing retained structural steel, electrical upgrades, and downtime considerations when planning work on an aging elevator.',
-    readTime: 'Planning guide',
-    image: PHOTOS.cabServicing,
-    imageAlt:
-      'Technician upgrading ceiling lighting and digital floor display inside an Elevonic cab',
-    body: [
-      'Frequent door faults or rough leveling do not always mean replacing every component in the shaft. Guide rails, counterweights, and structural car slings can often be retained after thorough inspection.',
-      'Targeted upgrades—replacing legacy relay cabinets with modern drives, upgrading door operators, and refreshing cab lighting—improve reliability and ride comfort without tearing down the core.',
-      'Full replacement is appropriate when existing shaft dimensions cannot accommodate required accessibility clearances or updated building capacity.',
-    ],
-  },
-  {
-    id: 'insight-blueprint-review',
-    category: 'Pre-Construction',
-    title: 'Checking Shaft Drawings Before Structural Framing',
-    excerpt:
-      'Early coordination of pit depth, overhead clearance, and structural beam loads avoids costly rework once concrete is poured.',
-    readTime: 'Planning note',
-    image: PHOTOS.blueprintDesk,
-    imageAlt:
-      'Engineer hands checking elevator shaft blueprints with drafting compass and hard hat',
-    body: [
-      'Confirming finished hoistway clear dimensions on architectural drawings before structural framing saves weeks of chipping or bracket fabrication later in the build.',
-      'Key items checked together with architects and structural engineers include pit waterproofing depth, clear overhead travel, landing sill pockets, and lifting-beam load ratings.',
-      'A joint drawing sign-off ensures electrical riser locations and machine-room-less controller alcoves line up cleanly with lobby finishes.',
-    ],
-  },
-  {
-    id: 'insight-rebar-coordination',
-    category: 'Civil & Core Works',
-    title: 'Coordinating Pit Rebar & Anchor Plates With Civil Teams',
-    excerpt:
-      'Setting reinforcement cages and embed plates accurately during excavation streamlines subsequent rail and buffer installation.',
-    readTime: 'Site note',
-    image: PHOTOS.rebarTying,
-    imageAlt:
-      'Gloved worker tying structural steel reinforcement bar cage with yellow pliers',
-    body: [
-      'Lift pits carry concentrated loads from hydraulic buffers, guide-rail columns, and landing sill frames. Tying reinforcement cleanly to drawing tolerances prevents drilling conflicts into primary bars.',
-      'Where steel embed plates are cast directly into concrete shaft walls, bracket mounting becomes faster and keeps noise and dust down during mechanical installation.',
-      'Photographing completed rebar cages and confirming datum levels prior to concrete pour provides a reliable reference for both structural and mechanical inspectors.',
-    ],
-  },
-];
 
 export const PROCESS_PILLARS = [
   {
