@@ -29,23 +29,20 @@ const MODE_LABELS: Record<ServiceSceneMode, { title: string; note: string }> = {
   },
   modernization: {
     title: 'Before / After Core Modernization',
-    note: 'Drag the reveal slider below to compare legacy vs. modernized finish & lighting.',
+    note: 'Automatic comparison between legacy finish and modernized stainless cabin & lighting.',
   },
   'alignment-maintenance': {
     title: 'Laser Plumb & Inspection Cutaway',
-    note: 'Amber laser reference axes with highlighted sheave, rail, buffer & interlock pins.',
+    note: 'Cyan laser reference axes with highlighted sheave, rail, buffer & interlock pins.',
   },
 };
 
 export function ServiceScene3D({ mode }: ServiceScene3DProps) {
   const mountRef = useRef<HTMLDivElement>(null);
-  const [modernBlend, setModernBlend] = useState(0.85);
   const [webglOk, setWebglOk] = useState(true);
 
   const modeRef = useRef(mode);
-  const blendRef = useRef(modernBlend);
   modeRef.current = mode;
-  blendRef.current = modernBlend;
 
   useEffect(() => {
     if (!isWebGLAvailable()) {
@@ -175,7 +172,7 @@ export function ServiceScene3D({ mode }: ServiceScene3DProps) {
         } else if (m === 'modernization') {
           cabP = 0.45;
           doorO = 0.85;
-          modB = blendRef.current;
+          modB = 0.5 - 0.5 * Math.cos(elapsed * 0.55);
           tX = 1.4;
           tY = 4.3;
           tZ = 6.9;
@@ -258,23 +255,6 @@ export function ServiceScene3D({ mode }: ServiceScene3DProps) {
           </p>
         </div>
       </div>
-
-      {mode === 'modernization' && (
-        <div className="px-4 py-2.5 bg-[#1B1F38] border-t border-white/10 flex items-center gap-3 text-[11px] text-white">
-          <span className="font-semibold text-white/60 shrink-0">Legacy</span>
-          <input
-            type="range"
-            min={0}
-            max={1}
-            step={0.01}
-            value={modernBlend}
-            onChange={(e) => setModernBlend(Number(e.target.value))}
-            aria-label="Modernization before and after reveal slider"
-            className="flex-1 elevonic-range cursor-pointer"
-          />
-          <span className="font-semibold text-[#E4B329] shrink-0">Modernized</span>
-        </div>
-      )}
     </div>
   );
 }

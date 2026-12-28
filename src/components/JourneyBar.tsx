@@ -11,7 +11,6 @@ const STOPS: JourneyStop[] = [
   { id: 'contact', label: 'Estimator' },
   { id: 'engineering-story', label: '3D Story' },
   { id: 'services', label: 'Services' },
-  { id: 'projects', label: 'Work' },
   { id: 'field-craft', label: 'Field Craft' },
   { id: 'team', label: 'Leadership' },
 ];

@@ -52,7 +52,6 @@ export function Footer({ onNotify }: FooterProps) {
               {[
                 { label: 'Estimate', href: '#contact' },
                 { label: 'Services', href: '#services' },
-                { label: 'Work', href: '#projects' },
                 { label: 'Team', href: '#team' },
               ].map((link) => (
                 <li key={link.href}>

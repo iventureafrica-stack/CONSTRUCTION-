@@ -1,14 +1,8 @@
-import { FormEvent, lazy, ReactNode, Suspense, useEffect, useState } from 'react';
-import { Box, Check, CheckCircle2, Image as ImageIcon, X } from 'lucide-react';
-import { ProjectItem, ServiceItem } from '../data/siteData';
+import { FormEvent, ReactNode, useEffect, useState } from 'react';
+import { Check, CheckCircle2, X } from 'lucide-react';
+import { ServiceItem } from '../data/siteData';
 import { SafeImage } from './SafeImage';
 import { SavedInquiry } from './ContactEstimatorSection';
-import { ElevatorLoader } from './ElevatorLoader';
-import { isWebGLAvailable } from '../three/textures';
-
-const LazyModalServiceScene3D = lazy(() =>
-  import('./ServiceScene3D').then((m) => ({ default: m.ServiceScene3D }))
-);
 
 interface ModalShellProps {
   onClose: () => void;
@@ -117,125 +111,6 @@ export function ServiceModal({
             className="min-h-[46px] px-6 text-sm font-semibold text-[#1F2340] bg-[#E4B329] hover:bg-[#CFA01B] rounded-[4px] cursor-pointer btn-tactile"
           >
             Request Proposal
-          </button>
-          <button
-            type="button"
-            onClick={onClose}
-            className="min-h-[46px] px-5 text-sm font-semibold text-[#4A5168] hover:text-[#1F2340] cursor-pointer"
-          >
-            Close
-          </button>
-        </div>
-      </div>
-    </ModalShell>
-  );
-}
-
-export function ProjectModal({
-  project,
-  onClose,
-  onRequestQuote,
-}: {
-  project: ProjectItem;
-  onClose: () => void;
-  onRequestQuote: (context: string) => void;
-}) {
-  const [mediaMode, setMediaMode] = useState<'photo' | '3d'>('photo');
-  const sceneMode =
-    project.category === 'Shaft Works'
-      ? 'shaft-steelwork'
-      : project.category === 'Modernization'
-      ? 'modernization'
-      : project.category === 'Maintenance'
-      ? 'alignment-maintenance'
-      : 'passenger-commercial';
-
-  return (
-    <ModalShell title={project.title} onClose={onClose}>
-      <div className="relative aspect-[16/9] w-full bg-[#14182C] overflow-hidden">
-        {mediaMode === '3d' && isWebGLAvailable() ? (
-          <Suspense fallback={<ElevatorLoader floor="3D" label="Loading Concept View" />}>
-            <LazyModalServiceScene3D mode={sceneMode} />
-          </Suspense>
-        ) : (
-          <SafeImage
-            src={project.image}
-            alt={project.imageAlt}
-            className="w-full h-full object-cover object-center"
-            fallbackTitle={project.title}
-          />
-        )}
-
-        {isWebGLAvailable() && (
-          <div className="absolute bottom-3 left-3 z-10 flex items-center bg-[#0E1122]/92 border border-white/15 rounded-[4px] p-0.5">
-            <button
-              type="button"
-              aria-pressed={mediaMode === 'photo'}
-              onClick={() => setMediaMode('photo')}
-              className={`min-h-[40px] sm:min-h-[32px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold rounded-[3px] cursor-pointer ${
-                mediaMode === 'photo' ? 'bg-[#E4B329] text-[#16192F]' : 'text-white/75 hover:text-white'
-              }`}
-            >
-              <ImageIcon className="w-3.5 h-3.5" />
-              Photo
-            </button>
-            <button
-              type="button"
-              aria-pressed={mediaMode === '3d'}
-              onClick={() => setMediaMode('3d')}
-              className={`min-h-[40px] sm:min-h-[32px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold rounded-[3px] cursor-pointer ${
-                mediaMode === '3d' ? 'bg-[#E4B329] text-[#16192F]' : 'text-white/75 hover:text-white'
-              }`}
-            >
-              <Box className="w-3.5 h-3.5" />
-              3D Concept
-            </button>
-          </div>
-        )}
-      </div>
-      <div className="p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#5F6882] mb-1.5">
-          <span className="font-semibold text-[#0E7AA6]">{project.category}</span>
-          <span aria-hidden="true">·</span>
-          <span>{project.buildingType}</span>
-        </div>
-
-        <h3 className="text-2xl sm:text-[28px] font-bold text-[#1F2340] leading-tight tracking-[-0.02em]">
-          {project.title}
-        </h3>
-
-        <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-4 bg-[#F6F8FC] border border-[#DCE2EE] rounded-[4px] p-4">
-          {project.highlights.map((highlight) => (
-            <div key={highlight.label}>
-              <p className="text-[11px] font-medium text-[#5F6882]">{highlight.label}</p>
-              <p className="text-sm font-bold text-[#1F2340] mt-0.5">
-                {highlight.value}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-6 space-y-4 text-sm text-[#4A5168] leading-[1.65]">
-          <div>
-            <h4 className="font-bold text-[#1F2340] mb-1">Site Constraint</h4>
-            <p>{project.challenge}</p>
-          </div>
-          <div>
-            <h4 className="font-bold text-[#1F2340] mb-1">Engineering Delivery</h4>
-            <p>{project.solution}</p>
-          </div>
-        </div>
-
-        <div className="mt-7 flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              onRequestQuote(`Similar scope: ${project.title}`);
-            }}
-            className="btn-amber-sweep min-h-[46px] px-6 text-sm font-semibold text-[#1F2340] bg-[#E4B329] hover:bg-[#CFA01B] rounded-[4px] cursor-pointer btn-tactile"
-          >
-            Request Similar Scope
           </button>
           <button
             type="button"

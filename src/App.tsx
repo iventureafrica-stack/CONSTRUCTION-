@@ -1,10 +1,9 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp, Trash2 } from 'lucide-react';
-import { ProjectItem, ServiceItem } from './data/siteData';
+import { ServiceItem } from './data/siteData';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { Services } from './components/Services';
-import { ProjectsSection } from './components/ProjectsSection';
 import { FieldCraftBand } from './components/FieldCraftBand';
 import { CalloutStatsBand } from './components/CalloutStatsBand';
 import { TeamSection } from './components/TeamSection';
@@ -14,7 +13,6 @@ import {
 } from './components/ContactEstimatorSection';
 import { Footer } from './components/Footer';
 import {
-  ProjectModal,
   QuoteModal,
   ServiceModal,
 } from './components/Modals';
@@ -32,7 +30,6 @@ const STORAGE_KEY = 'elevonic_inquiries_v1';
 
 export default function App() {
   const [selectedService, setSelectedService] = useState<ServiceItem | null>(null);
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [quoteContext, setQuoteContext] = useState<string | null>(null);
   const [inquiries, setInquiries] = useState<SavedInquiry[]>([]);
   const [showInquiries, setShowInquiries] = useState(false);
@@ -41,7 +38,7 @@ export default function App() {
   const toastTimerRef = useRef<number | null>(null);
 
   const hasOpenModal = Boolean(
-    selectedService || selectedProject || quoteContext !== null
+    selectedService || quoteContext !== null
   );
 
   const notify = useCallback((text: string, tone: 'success' | 'info' = 'success') => {
@@ -129,7 +126,7 @@ export default function App() {
         }`}
       >
         <main id="main-content" className="flex-1">
-          <Hero onOpenQuote={(ctx) => setQuoteContext(ctx || 'New Site Survey')} />
+          <Hero />
 
           <ContactEstimatorSection
             onInquirySaved={handleInquirySaved}
@@ -218,7 +215,6 @@ export default function App() {
             onSelectService={setSelectedService}
             onOpenQuote={(ctx) => setQuoteContext(ctx || 'Service Inquiry')}
           />
-          <ProjectsSection onSelectProject={setSelectedProject} />
           <FieldCraftBand />
           <CalloutStatsBand onOpenQuote={(ctx) => setQuoteContext(ctx || 'Project Consultation')} />
           <TeamSection />
@@ -236,14 +232,6 @@ export default function App() {
         <ServiceModal
           service={selectedService}
           onClose={() => setSelectedService(null)}
-          onRequestQuote={(ctx) => setQuoteContext(ctx)}
-        />
-      )}
-
-      {selectedProject && (
-        <ProjectModal
-          project={selectedProject}
-          onClose={() => setSelectedProject(null)}
           onRequestQuote={(ctx) => setQuoteContext(ctx)}
         />
       )}

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Box, Check, Image as ImageIcon } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { SERVICES, ServiceItem } from '../data/siteData';
 import { SafeImage } from './SafeImage';
 import { Reveal } from './Reveal';
@@ -18,7 +18,6 @@ interface ServicesProps {
 
 export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
   const [activeId, setActiveId] = useState<string>(SERVICES[0].id);
-  const [viewMode, setViewMode] = useState<'3d' | 'photo'>('3d');
   const [webglOk, setWebglOk] = useState(true);
   const [inView, setInView] = useState(true);
   const [pageVisible, setPageVisible] = useState(true);
@@ -26,9 +25,7 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
   const activeService = SERVICES.find((s) => s.id === activeId) ?? SERVICES[0];
 
   useEffect(() => {
-    const capable = isWebGLAvailable();
-    setWebglOk(capable);
-    if (!capable) setViewMode('photo');
+    setWebglOk(isWebGLAvailable());
   }, []);
 
   useEffect(() => {
@@ -49,7 +46,7 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
   }, []);
 
   const pauseDrift = !inView || !pageVisible;
-  const show3D = viewMode === '3d' && webglOk;
+  const show3D = webglOk;
 
   return (
     <section ref={sectionRef} id="services" className="py-20 lg:py-24 bg-white border-b border-[#DCE2EE]">
@@ -157,33 +154,6 @@ export function Services({ onSelectService, onOpenQuote }: ServicesProps) {
                   }`}
                   fallbackTitle={activeService.title}
                 />
-              )}
-
-              {webglOk && (
-                <div className="absolute top-3 right-3 z-10 flex items-center bg-[#0E1122]/92 border border-white/15 rounded-[4px] p-0.5">
-                  <button
-                    type="button"
-                    aria-pressed={show3D}
-                    onClick={() => setViewMode('3d')}
-                    className={`min-h-[40px] sm:min-h-[32px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold rounded-[3px] cursor-pointer ${
-                      show3D ? 'bg-[#E4B329] text-[#16192F]' : 'text-white/75 hover:text-white'
-                    }`}
-                  >
-                    <Box className="w-3.5 h-3.5" />
-                    3D
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={!show3D}
-                    onClick={() => setViewMode('photo')}
-                    className={`min-h-[40px] sm:min-h-[32px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold rounded-[3px] cursor-pointer ${
-                      !show3D ? 'bg-[#E4B329] text-[#16192F]' : 'text-white/75 hover:text-white'
-                    }`}
-                  >
-                    <ImageIcon className="w-3.5 h-3.5" />
-                    Photo
-                  </button>
-                </div>
               )}
             </div>
 

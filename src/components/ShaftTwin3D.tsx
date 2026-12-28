@@ -1,19 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import {
-  ChevronDown,
-  ChevronUp,
-  Eye,
-  Grid3x3,
-  Hand,
-  Lock,
-  Pause,
-  Play,
-  RotateCcw,
-  Ruler,
-  Scissors,
-} from 'lucide-react';
 import {
   afterDraw,
   createProceduralTextures,
@@ -42,52 +28,15 @@ interface ProjectedLabel {
 
 export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps) {
   const mountRef = useRef<HTMLDivElement>(null);
-  const [viewMode, setViewMode] = useState<'solid' | 'wireframe'>('solid');
-  const [cutaway, setCutaway] = useState(true);
-  const [showDimensions, setShowDimensions] = useState(true);
-  const [animateLift, setAnimateLift] = useState(true);
-  const [dockOpen, setDockOpen] = useState(true);
   const [webglOk, setWebglOk] = useState(true);
   const [labels, setLabels] = useState<ProjectedLabel[]>([]);
-  const [resetTick, setResetTick] = useState(0);
-  const [isTouchViewport, setIsTouchViewport] = useState(false);
-  const [touchOrbitActive, setTouchOrbitActive] = useState(false);
 
-  // Refs for live scene updates without tearing down WebGL context
-  const stateRef = useRef({
-    dimensions,
-    viewMode,
-    cutaway,
-    showDimensions,
-    animateLift,
-  });
-  stateRef.current = { dimensions, viewMode, cutaway, showDimensions, animateLift };
+  const dimensionsRef = useRef(dimensions);
+  dimensionsRef.current = dimensions;
 
   const rebuildFnRef = useRef<((dims: ShaftDimensions) => void) | null>(null);
-  const resetCamFnRef = useRef<(() => void) | null>(null);
-  const controlsRef = useRef<OrbitControls | null>(null);
-  const canvasElRef = useRef<HTMLCanvasElement | null>(null);
 
-  useEffect(() => {
-    const check = () => {
-      const coarse = window.matchMedia('(pointer: coarse)').matches;
-      setIsTouchViewport(coarse || window.innerWidth < 1024);
-    };
-    check();
-    window.addEventListener('resize', check, { passive: true });
-    return () => window.removeEventListener('resize', check);
-  }, []);
-
-  useEffect(() => {
-    const controls = controlsRef.current;
-    const domEl = canvasElRef.current;
-    if (!controls || !domEl) return;
-    const allowOrbit = !isTouchViewport || touchOrbitActive;
-    controls.enabled = allowOrbit;
-    domEl.style.touchAction = allowOrbit ? 'none' : 'pan-y';
-  }, [isTouchViewport, touchOrbitActive]);
-
-  // Initialize Three.js Digital Twin once
+  // Initialize Three.js Digital Twin once — fully automatic orbit & lift motion
   useEffect(() => {
     if (!isWebGLAvailable()) {
       setWebglOk(false);
@@ -106,26 +55,15 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
       const { renderer, isSoftwareGl, isMobile, maxAnisotropy } = bundle;
       const textures: ProceduralTextureSet = createProceduralTextures(maxAnisotropy);
 
+      // Keep vertical page scrolling completely unobstructed on touch devices
+      renderer.domElement.style.touchAction = 'pan-y';
+
       const camera = new THREE.PerspectiveCamera(
         38,
         Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight),
         0.1,
         140
       );
-
-      const controls = new OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = !isSoftwareGl;
-      controls.dampingFactor = 0.06;
-      controls.minDistance = 4;
-      controls.maxDistance = 46;
-      controls.maxPolarAngle = Math.PI * 0.56;
-      controlsRef.current = controls;
-      canvasElRef.current = renderer.domElement;
-
-      const coarseInit =
-        window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 1024;
-      controls.enabled = !coarseInit;
-      renderer.domElement.style.touchAction = coarseInit ? 'pan-y' : 'none';
 
       // Studio lighting rig
       const hemi = new THREE.HemisphereLight(0xb8c6df, 0x1d223f, 0.8);
@@ -158,28 +96,20 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
       scene.add(grid);
 
       let shaft: ElevatorShaftAssembly | null = null;
-      let transitionActive = false;
-      const _targetCam = new THREE.Vector3();
-      const _targetLook = new THREE.Vector3();
       const _proj = new THREE.Vector3();
       const _mid = new THREE.Vector3();
+      let orbitRadius = 14;
+      let centerY = 5;
 
-      const frameCamera = (s: ElevatorShaftAssembly, immediate = false) => {
-        const centerY = s.totalHeight * 0.42 - s.pitDepth * 0.25;
-        const dist = Math.max(10.5, s.totalHeight * 0.92 + Math.max(s.width, s.depth) * 1.45);
-        _targetCam.set(dist * 0.62, centerY + dist * 0.24, dist * 0.86);
-        _targetLook.set(0, centerY, 0);
-        if (immediate) {
-          camera.position.copy(_targetCam);
-          controls.target.copy(_targetLook);
-          controls.update();
-          transitionActive = false;
-        } else {
-          transitionActive = true;
-        }
+      const updateFramingTargets = (s: ElevatorShaftAssembly) => {
+        centerY = s.totalHeight * 0.42 - s.pitDepth * 0.25;
+        orbitRadius = Math.max(
+          11,
+          s.totalHeight * 0.92 + Math.max(s.width, s.depth) * 1.45
+        );
       };
 
-      const buildOrRebuild = (dims: ShaftDimensions, immediateCam = false) => {
+      const buildOrRebuild = (dims: ShaftDimensions) => {
         if (shaft) {
           scene.remove(shaft.root);
           shaft.dispose();
@@ -191,22 +121,13 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
         shaft.root.position.y = shaft.pitDepth;
         scene.add(shaft.root);
         grid.position.y = -0.02;
-        if (immediateCam) {
-          frameCamera(shaft, true);
-        }
+        updateFramingTargets(shaft);
       };
 
-      buildOrRebuild(stateRef.current.dimensions, true);
+      buildOrRebuild(dimensionsRef.current);
       if (!isSoftwareGl) renderer.compile(scene, camera);
 
-      rebuildFnRef.current = (dims) => buildOrRebuild(dims, false);
-      resetCamFnRef.current = () => {
-        if (shaft) frameCamera(shaft, false);
-      };
-
-      controls.addEventListener('start', () => {
-        transitionActive = false;
-      });
+      rebuildFnRef.current = (dims) => buildOrRebuild(dims);
 
       const handleResize = () => {
         if (!container) return;
@@ -234,8 +155,10 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
       document.addEventListener('visibilitychange', onVis);
 
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let wireBlend = 0;
       let liftTime = 0;
+      let orbitTime = 0;
+      let curRadius = orbitRadius;
+      let curCenterY = centerY;
       let lastNow = performance.now();
       let lastLabelSync = 0;
       let frameId = 0;
@@ -248,7 +171,13 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
         return {
           x: (_proj.x * 0.5 + 0.5) * w,
           y: (-_proj.y * 0.5 + 0.5) * h,
-          visible: _proj.z > -1 && _proj.z < 1 && _proj.x >= -1.05 && _proj.x <= 1.05 && _proj.y >= -1.05 && _proj.y <= 1.05,
+          visible:
+            _proj.z > -1 &&
+            _proj.z < 1 &&
+            _proj.x >= -1.05 &&
+            _proj.x <= 1.05 &&
+            _proj.y >= -1.05 &&
+            _proj.y <= 1.05,
         };
       };
 
@@ -258,55 +187,58 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
         lastNow = now;
         if (!shaft) return;
 
-        const st = stateRef.current;
-        const targetWire = st.viewMode === 'wireframe' ? 1 : 0;
-        wireBlend = THREE.MathUtils.damp(wireBlend, targetWire, 8, delta);
-
-        if (st.animateLift && !prefersReduced) {
+        if (!prefersReduced) {
           liftTime += delta * 0.42;
+          orbitTime += delta * 0.22;
         }
+
         // Smooth dwell-cycle cab travel between bottom and top
         const wave = 0.5 - 0.5 * Math.cos(liftTime);
-        const doorOpen = wave > 0.92 ? (wave - 0.92) / 0.08 : wave < 0.08 ? (0.08 - wave) / 0.08 : 0;
+        const doorOpen =
+          wave > 0.92 ? (wave - 0.92) / 0.08 : wave < 0.08 ? (0.08 - wave) / 0.08 : 0;
 
         shaft.update({
           cabProgress: wave,
           doorOpen: THREE.MathUtils.clamp(doorOpen, 0, 1),
           buildProgress: 1,
-          wireframeBlend: wireBlend,
-          cutaway: st.cutaway,
+          wireframeBlend: 0,
+          cutaway: true,
           modernizationBlend: 1,
-          inspectionHighlight: st.viewMode === 'wireframe' ? 0.65 : 0,
+          inspectionHighlight: 0,
           showBuildingSlabs: true,
           showPitFoundation: true,
         });
 
-        if (transitionActive) {
-          camera.position.x = THREE.MathUtils.damp(camera.position.x, _targetCam.x, 5, delta);
-          camera.position.y = THREE.MathUtils.damp(camera.position.y, _targetCam.y, 5, delta);
-          camera.position.z = THREE.MathUtils.damp(camera.position.z, _targetCam.z, 5, delta);
-          controls.target.x = THREE.MathUtils.damp(controls.target.x, _targetLook.x, 5, delta);
-          controls.target.y = THREE.MathUtils.damp(controls.target.y, _targetLook.y, 5, delta);
-          controls.target.z = THREE.MathUtils.damp(controls.target.z, _targetLook.z, 5, delta);
-          if (camera.position.distanceTo(_targetCam) < 0.08) {
-            transitionActive = false;
-          }
-        }
+        // Smooth automatic camera arc keeping the cutaway front open toward the viewer
+        curRadius = THREE.MathUtils.damp(curRadius, orbitRadius, 4, delta);
+        curCenterY = THREE.MathUtils.damp(curCenterY, centerY, 4, delta);
+        const angle = 0.58 + Math.sin(orbitTime) * 0.48;
+        const elev = 0.22 + Math.sin(orbitTime * 0.65) * 0.05;
+        camera.position.set(
+          Math.sin(angle) * curRadius,
+          curCenterY + curRadius * elev,
+          Math.cos(angle) * curRadius
+        );
+        camera.lookAt(0, curCenterY, 0);
 
-        controls.update();
         renderer.render(scene, camera);
 
         // Throttle DOM dimension label updates to ~15fps to keep React lightweight
-        if (st.showDimensions && now - lastLabelSync > 65) {
+        if (now - lastLabelSync > 65) {
           lastLabelSync = now;
           const cw = container.clientWidth;
           const ch = container.clientHeight;
           const anchors = shaft.getDimensionAnchors();
           const yOff = shaft.root.position.y;
-          const d = st.dimensions;
+          const d = dimensionsRef.current;
           const travelM = ((d.floors - 1) * (d.floorHeightMm / 1000)).toFixed(1);
 
-          const makeLabel = (id: string, text: string, a: THREE.Vector3, b: THREE.Vector3): ProjectedLabel => {
+          const makeLabel = (
+            id: string,
+            text: string,
+            a: THREE.Vector3,
+            b: THREE.Vector3
+          ): ProjectedLabel => {
             _mid.copy(a).add(b).multiplyScalar(0.5);
             _mid.y += yOff;
             const p = projectPoint(_mid, cw, ch);
@@ -320,9 +252,6 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
             makeLabel('oh', `OH ${d.overheadMm.toLocaleString()} mm`, anchors.overheadBottom, anchors.overheadTop),
             makeLabel('tr', `Travel ~${travelM} m (${d.floors} stops)`, anchors.travelBottom, anchors.travelTop),
           ]);
-        } else if (!st.showDimensions && lastLabelSync !== -1) {
-          lastLabelSync = -1;
-          setLabels([]);
         }
       };
 
@@ -345,14 +274,10 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
         ro.disconnect();
         io.disconnect();
         document.removeEventListener('visibilitychange', onVis);
-        controls.dispose();
-        controlsRef.current = null;
-        canvasElRef.current = null;
         if (shaft) shaft.dispose();
         textures.dispose();
         bundle?.dispose();
         rebuildFnRef.current = null;
-        resetCamFnRef.current = null;
       };
     } catch {
       bundle?.dispose();
@@ -373,10 +298,6 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
     dimensions.floorHeightMm,
   ]);
 
-  useEffect(() => {
-    if (resetTick > 0) resetCamFnRef.current?.();
-  }, [resetTick]);
-
   return (
     <div className="bg-[#111528] border border-[#2E3459] rounded-[4px] overflow-hidden flex flex-col">
       {/* Compact minimal header readout */}
@@ -388,12 +309,9 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
           <span aria-hidden="true" className="text-white/30">·</span>
           <span className="text-white/75 truncate">{configurationLabel}</span>
         </div>
-        <span className="text-[11px] font-medium text-white/55 tabular-nums">
-          Drag to orbit · Scroll / pinch to zoom
-        </span>
       </div>
 
-      {/* Unobstructed 3D Canvas Viewport */}
+      {/* Unobstructed automatic 3D Canvas Viewport */}
       <div className="relative h-[340px] sm:h-[400px] lg:h-[440px] w-full bg-[#111528]">
         {webglOk ? (
           <div ref={mountRef} className="w-full h-full" />
@@ -407,7 +325,7 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
         )}
 
         {/* Projected 3D dimensional annotations */}
-        {webglOk && showDimensions && (
+        {webglOk && (
           <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
             {labels.map(
               (lbl) =>
@@ -422,109 +340,6 @@ export function ShaftTwin3D({ dimensions, configurationLabel }: ShaftTwin3DProps
                     {lbl.text}
                   </span>
                 )
-            )}
-          </div>
-        )}
-
-        {/* Touch-device Scroll-Safe Orbit Toggle */}
-        {webglOk && isTouchViewport && (
-          <button
-            type="button"
-            aria-pressed={touchOrbitActive}
-            onClick={() => setTouchOrbitActive((v) => !v)}
-            className={`absolute top-3 right-3 z-10 min-h-[40px] px-3 inline-flex items-center gap-1.5 text-xs font-semibold rounded-[4px] border cursor-pointer btn-tactile ${
-              touchOrbitActive
-                ? 'bg-[#E4B329] text-[#16192F] border-[#E4B329]'
-                : 'bg-[#0E1122]/90 text-white border-white/25'
-            }`}
-          >
-            {touchOrbitActive ? (
-              <>
-                <Lock className="w-3.5 h-3.5" />
-                Done Orbiting
-              </>
-            ) : (
-              <>
-                <Hand className="w-3.5 h-3.5 text-[#E4B329]" />
-                Orbit 3D
-              </>
-            )}
-          </button>
-        )}
-
-        {/* Collapsible Unified Bottom Control Dock (no backdrop-filter over WebGL!) */}
-        {webglOk && (
-          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 max-w-[calc(100%-1rem)] flex flex-col items-center z-10">
-            <button
-              type="button"
-              onClick={() => setDockOpen((p) => !p)}
-              aria-expanded={dockOpen}
-              className="mb-1 min-h-[36px] sm:min-h-[28px] px-3.5 text-[11px] font-semibold uppercase tracking-[0.06em] bg-[#16192F]/94 text-white/85 hover:text-[#E4B329] border border-white/15 rounded-[3px] inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              {dockOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronUp className="w-3.5 h-3.5" />}
-              {dockOpen ? 'Hide Controls' : 'Show Controls'}
-            </button>
-
-            {dockOpen && (
-              <div className="flex items-center gap-1 p-1.5 bg-[#16192F]/96 border border-white/15 rounded-[4px] overflow-x-auto no-scrollbar max-w-full">
-                <button
-                  type="button"
-                  onClick={() => setViewMode((m) => (m === 'solid' ? 'wireframe' : 'solid'))}
-                  aria-pressed={viewMode === 'wireframe'}
-                  className={`min-h-[42px] sm:min-h-[34px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold rounded-[3px] whitespace-nowrap cursor-pointer ${
-                    viewMode === 'wireframe'
-                      ? 'bg-[#E4B329] text-[#16192F]'
-                      : 'text-white/80 hover:bg-white/10'
-                  }`}
-                >
-                  {viewMode === 'wireframe' ? <Grid3x3 className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                  {viewMode === 'wireframe' ? 'Wireframe' : 'Solid'}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setCutaway((c) => !c)}
-                  aria-pressed={cutaway}
-                  className={`min-h-[42px] sm:min-h-[34px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold rounded-[3px] whitespace-nowrap cursor-pointer ${
-                    cutaway ? 'bg-[#0E7AA6] text-white' : 'text-white/80 hover:bg-white/10'
-                  }`}
-                >
-                  <Scissors className="w-3.5 h-3.5" />
-                  Cutaway
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setShowDimensions((d) => !d)}
-                  aria-pressed={showDimensions}
-                  className={`min-h-[42px] sm:min-h-[34px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold rounded-[3px] whitespace-nowrap cursor-pointer ${
-                    showDimensions ? 'bg-[#E4B329] text-[#16192F]' : 'text-white/80 hover:bg-white/10'
-                  }`}
-                >
-                  <Ruler className="w-3.5 h-3.5" />
-                  Dims
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setAnimateLift((a) => !a)}
-                  aria-pressed={animateLift}
-                  className="min-h-[42px] sm:min-h-[34px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold text-white/80 hover:bg-white/10 rounded-[3px] whitespace-nowrap cursor-pointer"
-                >
-                  {animateLift ? <Pause className="w-3.5 h-3.5 text-[#E4B329]" /> : <Play className="w-3.5 h-3.5 text-[#E4B329]" />}
-                  {animateLift ? 'Pause' : 'Run'}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setResetTick((t) => t + 1)}
-                  aria-label="Reset 3D camera view"
-                  className="min-h-[42px] sm:min-h-[34px] px-3 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold text-white/80 hover:text-[#E4B329] hover:bg-white/10 rounded-[3px] whitespace-nowrap cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  Reset
-                </button>
-              </div>
             )}
           </div>
         )}

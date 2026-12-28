@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { ArrowRight, Box, ChevronLeft, ChevronRight, Image as ImageIcon, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { HERO_SLIDES } from '../data/siteData';
 import { isWebGLAvailable } from '../three/textures';
 import { HERO_PHASES } from './HeroScene3D';
@@ -10,14 +10,10 @@ const LazyHeroScene3D = lazy(() =>
   import('./HeroScene3D').then((m) => ({ default: m.HeroScene3D }))
 );
 
-interface HeroProps {
-  onOpenQuote: (context?: string) => void;
-}
-
 const SLIDE_POSITIONS = ['46% 32%', '50% 42%', '50% 58%', '50% 35%', '50% 32%'];
 const SLIDE_DURATION_MS = 8500;
 
-export function Hero({ onOpenQuote }: HeroProps) {
+export function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [paused, setPaused] = useState(false);
@@ -223,28 +219,6 @@ export function Hero({ onOpenQuote }: HeroProps) {
               </span>
             </span>
           </h1>
-
-          <p className="hero-seq-3 mt-5 text-[15px] sm:text-base leading-[1.65] text-white/85 max-w-lg font-normal">
-            In-house structural steel hoistways, passenger and freight lift installation, laser rail alignment, and preventive maintenance.
-          </p>
-
-          <div className="hero-seq-4 mt-8 flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={() => onOpenQuote('New Site Survey & Shaft Assessment')}
-              className="btn-amber-sweep inline-flex items-center gap-2.5 min-h-[48px] px-7 text-sm font-semibold text-[#16192F] bg-[#E4B329] hover:bg-[#CFA01B] rounded-[4px] whitespace-nowrap shrink-0 cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              Book a Shaft Survey
-              <ArrowRight className="w-4 h-4" />
-            </button>
-
-            <a
-              href="#contact"
-              className="inline-flex items-center min-h-[48px] px-5 text-sm font-semibold text-white bg-[#16192F]/75 border border-[#19ACE2]/45 hover:border-[#19ACE2] hover:text-[#19ACE2] rounded-[4px] whitespace-nowrap shrink-0 btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#19ACE2]"
-            >
-              Launch 3D Estimator
-            </a>
-          </div>
         </div>
       </div>
 
@@ -289,48 +263,26 @@ export function Hero({ onOpenQuote }: HeroProps) {
             </div>
           )}
 
-          <div className="flex items-center gap-1.5 shrink-0">
-            {webglCapable && !reducedMotion && (
+          {!show3DScene && (
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
-                onClick={() => setUse3D((v) => !v)}
-                className="min-h-[44px] sm:min-h-[38px] px-3.5 inline-flex items-center gap-1.5 text-xs sm:text-[11px] font-semibold text-white/85 hover:text-[#E4B329] bg-white/8 hover:bg-white/14 border border-white/15 rounded-[4px] whitespace-nowrap shrink-0 cursor-pointer btn-tactile"
+                onClick={handlePrev}
+                aria-label="Previous featured site photo"
+                className="w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center text-white/80 hover:text-[#E4B329] hover:bg-white/10 rounded-[4px] cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B329]"
               >
-                {show3DScene ? <ImageIcon className="w-3.5 h-3.5" /> : <Box className="w-3.5 h-3.5" />}
-                {show3DScene ? 'Site Photos' : '3D Shaft'}
+                <ChevronLeft className="w-4 h-4" />
               </button>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setPaused((p) => !p)}
-              aria-label={paused ? 'Resume animation' : 'Pause animation'}
-              className="w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center text-white/80 hover:text-[#E4B329] hover:bg-white/10 rounded-[4px] cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B329]"
-            >
-              {paused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
-            </button>
-
-            {!show3DScene && (
-              <>
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label="Previous featured site photo"
-                  className="w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center text-white/80 hover:text-[#E4B329] hover:bg-white/10 rounded-[4px] cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B329]"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label="Next featured site photo"
-                  className="w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center text-white/80 hover:text-[#E4B329] hover:bg-white/10 rounded-[4px] cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B329]"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </>
-            )}
-          </div>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next featured site photo"
+                className="w-11 h-11 sm:w-10 sm:h-10 inline-flex items-center justify-center text-white/80 hover:text-[#E4B329] hover:bg-white/10 rounded-[4px] cursor-pointer btn-tactile focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E4B329]"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </section>

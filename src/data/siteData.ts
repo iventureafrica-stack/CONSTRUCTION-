@@ -1,10 +1,3 @@
-export type ProjectCategory =
-  | 'All'
-  | 'Installation'
-  | 'Shaft Works'
-  | 'Modernization'
-  | 'Maintenance';
-
 export interface HeroSlide {
   id: string;
   image: string;
@@ -24,19 +17,6 @@ export interface ServiceItem {
   deliverables: string[];
   scopeLabel: string;
   specs: string;
-}
-
-export interface ProjectItem {
-  id: string;
-  title: string;
-  category: Exclude<ProjectCategory, 'All'>;
-  buildingType: string;
-  image: string;
-  imageAlt: string;
-  summary: string;
-  challenge: string;
-  solution: string;
-  highlights: { label: string; value: string }[];
 }
 
 export interface FieldCraftItem {
@@ -253,143 +233,6 @@ export const SERVICES: ServiceItem[] = [
     scopeLabel: 'Ongoing service agreements',
     specs: 'Preventive care · Fault diagnostics · Safety checks',
   },
-];
-
-export const PROJECTS: ProjectItem[] = [
-  {
-    id: 'commercial-lift-bank',
-    title: 'Commercial Tower Lift Bank',
-    category: 'Installation',
-    buildingType: 'Commercial Office',
-    image: PHOTOS.cabServicing,
-    imageAlt:
-      'Nehemiah Consults Limited technician inspecting finished stainless steel elevator cab ceiling',
-    summary:
-      'Brushed stainless steel passenger cab installation featuring digital floor displays, ceiling LED panels, and traction drive commissioning.',
-    challenge:
-      'Compact core clearances inside a multi-story commercial building required slimline door headers and staged hoistway deliveries.',
-    solution:
-      'Pre-assembled landing frames off-site and plumbed counterweighted rails using laser reference lines before final cab fit-out.',
-    highlights: [
-      { label: 'Scope', value: 'Supply & install' },
-      { label: 'Cab Finish', value: 'Brushed steel' },
-      { label: 'Drive', value: 'Traction' },
-      { label: 'Testing', value: 'Load certified' },
-    ],
-  },
-  {
-    id: 'clinical-core-alignment',
-    title: 'Healthcare Shaft Alignment',
-    category: 'Shaft Works',
-    buildingType: 'Hospital / Clinical',
-    image: PHOTOS.shaftAlignment,
-    imageAlt:
-      'Two engineers using a laser level to verify elevator shaft landing alignment',
-    summary:
-      'Laser-plumb landing door alignment and guide-rail bracket setting for deep clinical elevator shafts.',
-    challenge:
-      'Hospital bed-lift thresholds require smooth, level sills and quiet rail mounting adjacent to patient care areas.',
-    solution:
-      'Verified every landing opening with optical lasers and mounted vibration-isolated rail brackets prior to final threshold grouting.',
-    highlights: [
-      { label: 'Scope', value: 'Alignment & framing' },
-      { label: 'Threshold', value: 'Level sill' },
-      { label: 'Survey', value: 'Optical laser' },
-      { label: 'Use', value: 'Clinical lift' },
-    ],
-  },
-  {
-    id: 'masonry-shaft-retrofit',
-    title: 'Masonry Core Modernization',
-    category: 'Modernization',
-    buildingType: 'Hospitality / Residential',
-    image: PHOTOS.brickRetrofit,
-    imageAlt:
-      'Technician inside brick elevator shaft installing upgraded doors and rail assemblies',
-    summary:
-      'Door operator, guide-rail, and control upgrades carried out inside an existing brick elevator hoistway.',
-    challenge:
-      'Uneven legacy masonry walls and obsolete relay controls caused leveling drift and recurring door faults.',
-    solution:
-      'Installed custom steel shim channels, replaced landing door assemblies, and modernized electrical controls in planned stages.',
-    highlights: [
-      { label: 'Scope', value: 'Core retrofit' },
-      { label: 'Structure', value: 'Existing brick' },
-      { label: 'Controls', value: 'VVVF upgrade' },
-      { label: 'Doors', value: 'New interlocks' },
-    ],
-  },
-  {
-    id: 'steel-freight-hoistway',
-    title: 'Industrial Steel Hoistway',
-    category: 'Shaft Works',
-    buildingType: 'Industrial Freight',
-    image: PHOTOS.steelWelding,
-    imageAlt:
-      'Welder fabricating heavy-gauge steel hoistway structural beams with safety mask',
-    summary:
-      'Heavy-gauge welded structural steel hoistway framing erected for industrial and warehouse freight movement.',
-    challenge:
-      'Existing floor slabs were not designed to carry heavy hoistway loads or pallet-loading impacts at landing bays.',
-    solution:
-      'Fabricated an independent structural steel shaft tower tied to dedicated footings and reinforced loading thresholds.',
-    highlights: [
-      { label: 'Scope', value: 'Steel fabrication' },
-      { label: 'Structure', value: 'Self-supporting' },
-      { label: 'Joints', value: 'Inspected welds' },
-      { label: 'Use', value: 'Freight bay' },
-    ],
-  },
-  {
-    id: 'concrete-shaft-service',
-    title: 'Concrete Shaft Maintenance',
-    category: 'Maintenance',
-    buildingType: 'Residential Tower',
-    image: PHOTOS.shaftOverhead,
-    imageAlt:
-      'Maintenance specialist inspecting guide rails inside a concrete lift shaft',
-    summary:
-      'Routine guide-rail inspection, bracket checks, and hoist-rope servicing inside a multi-level concrete elevator shaft.',
-    challenge:
-      'High daily usage accelerates door-sensor drift, rail wear, and hardware loosening if preventive checks lapse.',
-    solution:
-      'Scheduled recurring mechanical inspections, rail lubrication, and protective hardware servicing to support steady operation.',
-    highlights: [
-      { label: 'Scope', value: 'Preventive service' },
-      { label: 'Structure', value: 'Concrete core' },
-      { label: 'Checks', value: 'Rails & ropes' },
-      { label: 'Reporting', value: 'Inspection logs' },
-    ],
-  },
-  {
-    id: 'mixed-use-core-planning',
-    title: 'Mixed-Use Core Planning',
-    category: 'Installation',
-    buildingType: 'Mixed-Use Building',
-    image: PHOTOS.siteEngineers,
-    imageAlt:
-      'Two engineers reviewing vertical transport blueprints and floor specs on site',
-    summary:
-      'On-site drawing coordination, hoistway dimension checks, and vertical transport layout planning prior to installation.',
-    challenge:
-      'Balancing public lobby circulation, parking levels, and upper-floor access from a compact shared core.',
-    solution:
-      'Reviewed structural drawings on site with architects and contractors to align shaft openings, pit depth, and headroom before equipment staging.',
-    highlights: [
-      { label: 'Scope', value: 'Core planning' },
-      { label: 'Phase', value: 'Pre-install' },
-      { label: 'Coordination', value: 'Site & drawings' },
-      { label: 'Use', value: 'Mixed-use' },
-    ],
-  },
-];
-
-export const PROJECT_CATEGORIES: ProjectCategory[] = [
-  'All',
-  'Installation',
-  'Shaft Works',
-  'Modernization',
-  'Maintenance',
 ];
 
 export const CEO_PROFILE = {

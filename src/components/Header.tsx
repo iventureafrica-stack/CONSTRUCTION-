@@ -9,7 +9,6 @@ interface HeaderProps {
 const NAV_LINKS = [
   { id: 'contact', label: 'Estimate', href: '#contact' },
   { id: 'services', label: 'Services', href: '#services' },
-  { id: 'projects', label: 'Work', href: '#projects' },
   { id: 'team', label: 'Team', href: '#team' },
 ];
 
